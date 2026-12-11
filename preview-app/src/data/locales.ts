@@ -180,10 +180,10 @@ export const LOCALES: Record<Locale, LocaleContent> = {
       glassCredit: 'Liquid Glass UI (MIT) · Bilal Abdullah Gürşen',
     },
     home: {
-      title: '课灵 ClassLoop — 复习优先的个人学习助手',
+      title: '课灵 ClassLoop — 个人学习助手',
       description:
-        '课灵 ClassLoop 是复习优先的个人学习助手。用课表和任务安排每天的学习，用专注计时投入当下，再通过记忆卡与间隔复习巩固所学。支持 iPhone、iPad 和 Mac。',
-      kicker: '复习优先的个人学习助手',
+        '课灵 ClassLoop 是个人学习助手。用课表和任务安排每天的学习，用专注计时投入当下，再通过记忆卡与间隔复习巩固所学。支持 iPhone、iPad 和 Mac。',
+      kicker: '个人学习助手',
       h1Line1: '把学过的，',
       h1Line2: '记得更久。',
       intro: '用 ClassLoop 理清今天的任务，留出专注时间，再用记忆卡和间隔复习，把学过的知识慢慢记牢。',
@@ -381,10 +381,10 @@ export const LOCALES: Record<Locale, LocaleContent> = {
       glassCredit: 'Liquid Glass UI (MIT) · Bilal Abdullah Gürşen',
     },
     home: {
-      title: '課靈 ClassLoop — 複習優先的個人學習助手',
+      title: '課靈 ClassLoop — 個人學習助手',
       description:
-        '課靈 ClassLoop 是複習優先的個人學習助手。用課表和任務安排每天的學習，用專注計時投入當下，再透過記憶卡與間隔複習鞏固所學。支援 iPhone、iPad 和 Mac。',
-      kicker: '複習優先的個人學習助手',
+        '課靈 ClassLoop 是個人學習助手。用課表和任務安排每天的學習，用專注計時投入當下，再透過記憶卡與間隔複習鞏固所學。支援 iPhone、iPad 和 Mac。',
+      kicker: '個人學習助手',
       h1Line1: '把學過的，',
       h1Line2: '記得更久。',
       intro: '用 ClassLoop 理清今天的任務，留出專注時間，再用記憶卡和間隔複習，把學過的知識慢慢記牢。',
@@ -582,10 +582,10 @@ export const LOCALES: Record<Locale, LocaleContent> = {
       glassCredit: 'Liquid Glass UI (MIT) · Bilal Abdullah Gürşen',
     },
     home: {
-      title: 'ClassLoop — Review-first personal learning assistant',
+      title: 'ClassLoop — Personal learning assistant',
       description:
-        'ClassLoop is a review-first personal learning assistant for iPhone, iPad, and Mac. Plan your day, make time to focus, and remember what you learn with flashcards and spaced review.',
-      kicker: 'Review-first personal learning assistant',
+        'ClassLoop is a personal learning assistant for iPhone, iPad, and Mac. Plan your day, make time to focus, and remember what you learn with flashcards and spaced review.',
+      kicker: 'Personal learning assistant',
       h1Line1: 'Learn it today.',
       h1Line2: 'Remember it longer.',
       intro: 'Organize today’s tasks, make time to focus, and retain what you learn with flashcards and spaced review.',
