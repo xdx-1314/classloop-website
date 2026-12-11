@@ -1,0 +1,11 @@
+{
+  "applinks": {
+    "apps": [],
+    "details": [
+      {
+        "appID": "3U9L2FB449.com.xindexin.appclassloop",
+        "paths": ["/import", "/import/*"]
+      }
+    ]
+  }
+}

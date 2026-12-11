@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#000000">
+  <title>Import schedule · ClassLoop</title>
+  <meta name="description" content="Open a ClassLoop schedule shared by a classmate. 同学分享的课表，一键导入 ClassLoop。">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body class="import-body">
+  <header class="global-nav">
+    <div class="nav-inner">
+      <a class="brand" href="/"><img src="/assets/classloop-icon.webp" alt="">ClassLoop</a>
+      <nav aria-label="Primary">
+        <a class="nav-download" href="https://apps.apple.com/us/app/classloop-study-planner/id6762817263">App Store</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="import-main">
+    <section class="import-panel">
+      <img class="import-icon" src="/assets/classloop-icon.webp" width="76" height="76" alt="ClassLoop">
+      <p class="import-eyebrow">CLASSLOOP SCHEDULE</p>
+      <h1 id="title">同学给你分享了一张课表</h1>
+      <p class="import-summary" id="summary">
+        如果已安装 ClassLoop，请在系统提示中选择打开。未安装时，先从 App Store 下载，再重新点开本链接。
+      </p>
+      <p class="import-detected" id="detected" hidden></p>
+      <div class="import-actions">
+        <a class="button blue" id="openApp" href="#">打开 ClassLoop</a>
+        <a class="button store" href="https://apps.apple.com/us/app/classloop-study-planner/id6762817263">下载 ClassLoop</a>
+        <a class="import-secondary" href="/">了解 ClassLoop</a>
+      </div>
+      <p class="import-note">无需账号 · 无广告 · 课表内容不会上传到本网站</p>
+      <p class="import-note-en">No account · No ads · Schedule data stays on your device</p>
+    </section>
+  </main>
+
+  <script>
+(function () {
+  var STORE = 'https://apps.apple.com/us/app/classloop-study-planner/id6762817263';
+  var PREFIX = 'CLSCHED1:';
+
+  function params() {
+    var out = { code: null, c: null, hash: null };
+    try {
+      var q = new URLSearchParams(location.search);
+      out.code = q.get('code');
+      out.c = q.get('c');
+    } catch (e) {}
+    if (location.hash && location.hash.length > 1) {
+      out.hash = decodeURIComponent(location.hash.slice(1));
+    }
+    return out;
+  }
+
+  function detect(p) {
+    var token = p.code || p.c || p.hash || '';
+    if (!token) return null;
+    try { token = decodeURIComponent(token); } catch (e) {}
+    if (token.indexOf(PREFIX) === 0) return token;
+    if (p.code && String(p.code).indexOf(PREFIX) === 0) return p.code;
+    if (token.length > 8) return PREFIX + (token.indexOf(PREFIX) === 0 ? token.slice(PREFIX.length) : token);
+    return null;
+  }
+
+  var p = params();
+  var full = detect(p);
+  var open = document.getElementById('openApp');
+  var detected = document.getElementById('detected');
+  var title = document.getElementById('title');
+  var summary = document.getElementById('summary');
+
+  // Always point "Open" at the canonical https link (query preferred) so Universal Links can fire.
+  var openHref = location.href;
+  if (full) {
+    try {
+      var u = new URL(location.origin + '/import');
+      u.searchParams.set('code', full);
+      openHref = u.toString();
+    } catch (e) {}
+  }
+  open.setAttribute('href', openHref);
+
+  if (full) {
+    detected.hidden = false;
+    detected.textContent = '已检测到分享课表（' + PREFIX + '…）· Shared schedule detected';
+    title.textContent = '准备导入同学的课表';
+    summary.textContent = '已安装 ClassLoop 时，点「打开 ClassLoop」进入导入预览。未安装请先下载，再回来点本链接。';
+  } else {
+    open.setAttribute('href', STORE);
+  }
+})();
+  </script>
+</body>
+</html>
