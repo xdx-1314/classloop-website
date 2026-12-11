@@ -4,8 +4,8 @@ export type PageKind = 'home' | 'support' | 'privacy' | 'terms'
 
 export const SUPPORTED_LOCALES: readonly Locale[] = ['zh-CN', 'zh-Hant', 'en'] as const
 
-export const APP_STORE_URL = 'https://apps.apple.com/cn/app/classloop-study-planner/id6762817263'
-export const APP_STORE_MAC_URL = 'https://apps.apple.com/cn/app/classloop-study-planner/id6762817263?platform=mac'
+export const APP_STORE_URL = 'https://apps.apple.com/us/app/classloop-study-planner/id6762817263'
+export const APP_STORE_MAC_URL = 'https://apps.apple.com/us/app/classloop-study-planner/id6762817263?platform=mac'
 export const APPLE_EULA_URL = 'https://www.apple.com/legal/internet-services/itunes/dev/stdeula/'
 export const SUPPORT_EMAIL = 'Pitbullgej@outlook.com'
 
@@ -180,10 +180,10 @@ export const LOCALES: Record<Locale, LocaleContent> = {
       glassCredit: 'Liquid Glass UI (MIT) · Bilal Abdullah Gürşen',
     },
     home: {
-      title: '课灵 ClassLoop — 你的个人学习助手',
+      title: '课灵 ClassLoop — 复习优先的个人学习助手',
       description:
-        '课灵 ClassLoop 是你的个人学习助手。用课表和任务安排每天的学习，用专注计时投入当下，再通过记忆卡与间隔复习巩固所学。支持 iPhone、iPad 和 Mac。',
-      kicker: '你的个人学习助手',
+        '课灵 ClassLoop 是复习优先的个人学习助手。用课表和任务安排每天的学习，用专注计时投入当下，再通过记忆卡与间隔复习巩固所学。支持 iPhone、iPad 和 Mac。',
+      kicker: '复习优先的个人学习助手',
       h1Line1: '把学过的，',
       h1Line2: '记得更久。',
       intro: '用 ClassLoop 理清今天的任务，留出专注时间，再用记忆卡和间隔复习，把学过的知识慢慢记牢。',
@@ -192,7 +192,7 @@ export const LOCALES: Record<Locale, LocaleContent> = {
       downloadMac: '下载 Mac 版',
       heroHomeAlt: 'iPhone 上的记忆首页，显示到期卡片和卡组',
       heroCardAlt: 'iPhone 上的记忆卡，翻面后可从四档中选择评分',
-      heroCaption: 'ClassLoop for iPhone · 实际界面',
+      heroCaption: 'ClassLoop for iPhone · 旧样板图（非 3.1 实机；即将开放文案未替换）',
       curveKicker: '艾宾浩斯遗忘曲线',
       curveTitleLine1: '每次回想，',
       curveTitleLine2: '都在巩固记忆。',
@@ -268,11 +268,11 @@ export const LOCALES: Record<Locale, LocaleContent> = {
       billingFinePrintAfter: '。',
       devicesKicker: 'iPhone、iPad 与 Mac',
       devicesTitle: '手边有哪台，就用哪台复习。',
-      devicesBody: '路上用 iPhone 过几张卡，回到桌前，用 iPad 或 Mac 的大屏整理卡组、查看复习安排。',
+      devicesBody: '路上用 iPhone 过几张卡；回到桌前，用 iPad 或 Mac 的大屏查看课表、任务与复习安排。复习卡组保存在本机，换设备请用复习备份。',
       devicesStoreHelp: '也可在设备上的 App Store 搜索「课灵 ClassLoop」。',
       deviceMacAlt: 'Mac 上的 ClassLoop 今日界面',
       deviceIpadAlt: 'iPad 上的 ClassLoop 今日界面',
-      devicesCaption: 'ClassLoop for Mac 与 iPad · 实际界面',
+      devicesCaption: 'ClassLoop for Mac 与 iPad · 旧样板图（非 3.1 实机）',
     },
     support: {
       title: '获取支持 · 课灵｜ClassLoop',
@@ -381,10 +381,10 @@ export const LOCALES: Record<Locale, LocaleContent> = {
       glassCredit: 'Liquid Glass UI (MIT) · Bilal Abdullah Gürşen',
     },
     home: {
-      title: '課靈 ClassLoop — 你的個人學習助手',
+      title: '課靈 ClassLoop — 複習優先的個人學習助手',
       description:
-        '課靈 ClassLoop 是你的個人學習助手。用課表和任務安排每天的學習，用專注計時投入當下，再透過記憶卡與間隔複習鞏固所學。支援 iPhone、iPad 和 Mac。',
-      kicker: '你的個人學習助手',
+        '課靈 ClassLoop 是複習優先的個人學習助手。用課表和任務安排每天的學習，用專注計時投入當下，再透過記憶卡與間隔複習鞏固所學。支援 iPhone、iPad 和 Mac。',
+      kicker: '複習優先的個人學習助手',
       h1Line1: '把學過的，',
       h1Line2: '記得更久。',
       intro: '用 ClassLoop 理清今天的任務，留出專注時間，再用記憶卡和間隔複習，把學過的知識慢慢記牢。',
@@ -393,7 +393,7 @@ export const LOCALES: Record<Locale, LocaleContent> = {
       downloadMac: '下載 Mac 版',
       heroHomeAlt: 'iPhone 上的記憶首頁，顯示到期卡片和卡組',
       heroCardAlt: 'iPhone 上的記憶卡，翻面後可從四檔中選擇評分',
-      heroCaption: 'ClassLoop for iPhone · 實際界面',
+      heroCaption: 'ClassLoop for iPhone · 舊樣板圖（非 3.1 實機；即將開放文案未替換）',
       curveKicker: '艾賓浩斯遺忘曲線',
       curveTitleLine1: '每次回想，',
       curveTitleLine2: '都在鞏固記憶。',
@@ -469,11 +469,11 @@ export const LOCALES: Record<Locale, LocaleContent> = {
       billingFinePrintAfter: '。',
       devicesKicker: 'iPhone、iPad 與 Mac',
       devicesTitle: '手邊有哪台，就用哪台複習。',
-      devicesBody: '路上用 iPhone 過幾張卡，回到桌前，用 iPad 或 Mac 的大屏整理卡組、查看複習安排。',
+      devicesBody: '路上用 iPhone 過幾張卡；回到桌前，用 iPad 或 Mac 的大屏查看課表、任務與複習安排。複習卡組保存在本機，換設備請用複習備份。',
       devicesStoreHelp: '也可在裝置上的 App Store 搜索「課靈 ClassLoop」。',
       deviceMacAlt: 'Mac 上的 ClassLoop 今日界面',
       deviceIpadAlt: 'iPad 上的 ClassLoop 今日界面',
-      devicesCaption: 'ClassLoop for Mac 與 iPad · 實際界面',
+      devicesCaption: 'ClassLoop for Mac 與 iPad · 舊樣板圖（非 3.1 實機）',
     },
     support: {
       title: '獲取支援 · 課靈｜ClassLoop',
@@ -582,10 +582,10 @@ export const LOCALES: Record<Locale, LocaleContent> = {
       glassCredit: 'Liquid Glass UI (MIT) · Bilal Abdullah Gürşen',
     },
     home: {
-      title: 'ClassLoop — Your personal learning assistant',
+      title: 'ClassLoop — Review-first personal learning assistant',
       description:
-        'ClassLoop is your personal learning assistant for iPhone, iPad, and Mac. Plan your day, make time to focus, and remember what you learn with flashcards and spaced review.',
-      kicker: 'Your personal learning assistant',
+        'ClassLoop is a review-first personal learning assistant for iPhone, iPad, and Mac. Plan your day, make time to focus, and remember what you learn with flashcards and spaced review.',
+      kicker: 'Review-first personal learning assistant',
       h1Line1: 'Learn it today.',
       h1Line2: 'Remember it longer.',
       intro: 'Organize today’s tasks, make time to focus, and retain what you learn with flashcards and spaced review.',
@@ -594,7 +594,7 @@ export const LOCALES: Record<Locale, LocaleContent> = {
       downloadMac: 'Download for Mac',
       heroHomeAlt: 'The ClassLoop review dashboard on iPhone, showing due cards and decks',
       heroCardAlt: 'A flashcard on iPhone with four rating options after revealing the answer',
-      heroCaption: 'ClassLoop for iPhone · App screenshots',
+      heroCaption: 'ClassLoop for iPhone · Older sample UI (not a 3.1 capture; coming-soon copy not replaced)',
       curveKicker: 'The Ebbinghaus forgetting curve',
       curveTitleLine1: 'Every recall',
       curveTitleLine2: 'strengthens your memory.',
@@ -684,11 +684,11 @@ export const LOCALES: Record<Locale, LocaleContent> = {
       devicesKicker: 'iPhone, iPad, and Mac',
       devicesTitle: 'Review wherever you are.',
       devicesBody:
-        'Review a few cards on iPhone while you’re out. At your desk, use the larger screen on iPad or Mac to organize decks and check what’s due.',
+        'Review a few cards on iPhone while you’re out. At your desk, use the larger screen on iPad or Mac for your schedule, tasks, and what’s due. Review decks stay on this device—use a review backup when you switch devices.',
       devicesStoreHelp: 'You can also search for “ClassLoop” in the App Store on your device.',
       deviceMacAlt: 'The ClassLoop Today view on Mac',
       deviceIpadAlt: 'The ClassLoop Today view on iPad',
-      devicesCaption: 'ClassLoop for Mac and iPad · App screenshots',
+      devicesCaption: 'ClassLoop for Mac and iPad · Older sample UI (not a 3.1 capture)',
     },
     support: {
       title: 'Get Support · ClassLoop',
