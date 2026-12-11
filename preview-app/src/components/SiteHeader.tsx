@@ -56,7 +56,7 @@ export function SiteHeader({ content, locale, mode, page, onNavigate, onSelectLa
           className="brand inline-flex items-center gap-2.5 text-[18px] font-bold tracking-tight whitespace-nowrap text-[var(--ink)] no-underline hover:no-underline"
         >
           <img
-            src={isHome ? '/assets/classloop-icon.webp' : '/assets/icon.webp'}
+            src="/assets/classloop-icon.webp"
             width={36}
             height={36}
             alt=""
@@ -111,10 +111,10 @@ export function SiteHeader({ content, locale, mode, page, onNavigate, onSelectLa
 
               <GlassButton
                 asChild
-                data-glass-accent=""
-                material="tinted"
+                material="clear"
+                tint={0.28}
                 size="md"
-                className="bg-[#e9c5a6] text-[#201d19] no-underline hover:no-underline"
+                className="no-underline hover:no-underline"
               >
                 <a href={APP_STORE_URL} target="_blank" rel="noreferrer">
                   {content.nav.download}

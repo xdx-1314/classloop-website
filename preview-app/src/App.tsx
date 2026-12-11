@@ -48,7 +48,7 @@ export function App() {
 
     const iconLink = document.querySelector('link[rel="icon"]')
     if (iconLink) {
-      iconLink.setAttribute('href', route.page === 'home' ? '/assets/classloop-icon.webp' : '/assets/icon.webp')
+      iconLink.setAttribute('href', '/assets/classloop-icon.webp')
     }
   }, [route.locale, route.page, content])
 

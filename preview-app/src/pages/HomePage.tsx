@@ -113,9 +113,9 @@ export function HomePage({ content, locale, mode, onNavigate }: HomePageProps) {
               <div className="stage-line" aria-hidden="true" />
               <img
                 className="hero-home"
-                src="/assets/review-home.webp"
-                width={650}
-                height={1413}
+                src="/assets/review-english.webp"
+                width={560}
+                height={1218}
                 alt={home.heroHomeAlt}
                 loading="eager"
               />
