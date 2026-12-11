@@ -790,3 +790,25 @@ td {
     -webkit-backdrop-filter: none !important;
   }
 }
+
+/* Language menu contrast (Critiquito issue 1): darken only this menu panel. The glass
+   canvas paints over the popup's own background, so the dark tint is an overlay placed
+   above the canvas and below the menu labels. Appearance only; the reference glass
+   engine is unchanged. */
+[data-glass-popup].language-menu-panel::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  border-radius: inherit;
+  background: rgb(14 12 10 / 0.7);
+  border: 1px solid rgb(255 255 255 / 0.14);
+  box-shadow: 0 18px 40px rgb(0 0 0 / 0.35);
+  pointer-events: none;
+}
+[data-glass-popup].language-menu-panel > [data-glass-list] {
+  position: relative;
+  z-index: 1;
+  color: #f6f2ea;
+  text-shadow: 0 1px 2px rgb(0 0 0 / 0.55);
+}

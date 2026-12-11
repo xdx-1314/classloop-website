@@ -144,7 +144,7 @@ export function SiteHeader({ content, locale, mode, page, onNavigate, onSelectLa
               <GlassSwap>{currentLangLabel}</GlassSwap>
               <ChevronDown className="size-3.5 opacity-65" />
             </GlassDropdownMenuTrigger>
-            <GlassDropdownMenuContent align="end" className="min-w-44">
+            <GlassDropdownMenuContent align="end" className="min-w-44 language-menu-panel">
               <GlassDropdownMenuItem
                 onSelect={() => onSelectLanguage('auto')}
                 className="justify-between"

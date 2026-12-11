@@ -469,7 +469,7 @@ export const LOCALES: Record<Locale, LocaleContent> = {
       billingFinePrintAfter: '。',
       devicesKicker: 'iPhone、iPad 與 Mac',
       devicesTitle: '手邊有哪台，就用哪台複習。',
-      devicesBody: '路上用 iPhone 過幾張卡；回到桌前，用 iPad 或 Mac 的大屏查看課表、任務與複習安排。複習卡組保存在本機，換設備請用複習備份。',
+      devicesBody: '路上用 iPhone 過幾張卡；回到桌前，用 iPad 或 Mac 的大屏查看課表、任務與複習安排。複習卡組保存在本機，換裝置請用複習備份。',
       devicesStoreHelp: '也可在裝置上的 App Store 搜索「課靈 ClassLoop」。',
       deviceMacAlt: 'Mac 上的 ClassLoop 今日界面',
       deviceIpadAlt: 'iPad 上的 ClassLoop 今日界面',
