@@ -1,0 +1,10 @@
+{
+  "name": "classloop-website-liquid-glass",
+  "private": true,
+  "scripts": {
+    "dev": "pnpm --dir preview-app dev",
+    "build": "pnpm --dir preview-app build",
+    "preview": "pnpm --dir preview-app preview",
+    "install:preview": "pnpm --dir preview-app install"
+  }
+}

@@ -1,0 +1,6 @@
+node_modules/
+preview-app/node_modules/
+preview-app/dist/
+dist/
+.vite/
+*.local
