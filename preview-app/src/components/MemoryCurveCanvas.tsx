@@ -6,9 +6,17 @@ interface MemoryCurveCanvasProps {
   lang: Locale
   reviewLabel: string
   ariaLabel: string
+  targetRetention: number
+  accentColor?: string
 }
 
-export function MemoryCurveCanvas({ lang, reviewLabel, ariaLabel }: MemoryCurveCanvasProps) {
+export function MemoryCurveCanvas({
+  lang,
+  reviewLabel,
+  ariaLabel,
+  targetRetention,
+  accentColor,
+}: MemoryCurveCanvasProps) {
   const canvasRef = useRef<HTMLCanvasElement>(null)
 
   useEffect(() => {
@@ -19,7 +27,7 @@ export function MemoryCurveCanvas({ lang, reviewLabel, ariaLabel }: MemoryCurveC
 
     const drawCurve = () => {
       const palette = getComputedStyle(chart)
-      const accent = palette.getPropertyValue('--accent').trim() || '#e9c5a6'
+      const accent = accentColor || palette.getPropertyValue('--accent').trim() || '#e9c5a6'
       const muted = palette.getPropertyValue('--muted').trim() || '#ccc4b8'
       const line = palette.getPropertyValue('--chart-grid').trim() || '#4e4238'
       const pixelRatio = Math.max(1, window.devicePixelRatio || 1)
@@ -32,8 +40,9 @@ export function MemoryCurveCanvas({ lang, reviewLabel, ariaLabel }: MemoryCurveC
       context.clearRect(0, 0, width, height)
       context.lineCap = 'round'
 
+      // Background horizontal grid
       context.strokeStyle = line
-      context.lineWidth = 1.5
+      context.lineWidth = 1.25
       for (const y of [34, 79, 124, 169, 212]) {
         context.beginPath()
         context.moveTo(12, y)
@@ -41,14 +50,52 @@ export function MemoryCurveCanvas({ lang, reviewLabel, ariaLabel }: MemoryCurveC
         context.stroke()
       }
 
+      // Compute threshold Y coordinate from targetRetention (80..97%)
+      // Top chart range (34..212) maps roughly 100% -> 28, 80% -> 148, 0% -> 212
+      const clamped = Math.min(97, Math.max(80, targetRetention))
+      const t = (clamped - 80) / 17 // 0 at 80%, 1 at 97%
+      const thresholdY = 148 - t * 94 // 148 at 80%, 54 at 97%
+
+      // Target retention horizontal guide line
+      context.save()
+      context.strokeStyle = accent
+      context.globalAlpha = 0.35
+      context.lineWidth = 1.5
+      context.setLineDash([6, 6])
+      context.beginPath()
+      context.moveTo(12, thresholdY)
+      context.lineTo(588, thresholdY)
+      context.stroke()
+      context.setLineDash([])
+      context.globalAlpha = 0.85
+      context.fillStyle = accent
+      context.font = '600 12px system-ui, -apple-system, sans-serif'
+      context.textAlign = 'left'
+      context.fillText(`${clamped}%`, 16, Math.max(18, thresholdY - 7))
+      context.restore()
+
+      // Dashed unreviewed decay baseline
       context.strokeStyle = muted
+      context.globalAlpha = 0.6
       context.lineWidth = 2
       context.setLineDash([5, 7])
       context.beginPath()
-      context.moveTo(16, 43)
-      context.bezierCurveTo(75, 166, 146, 202, 586, 203)
+      context.moveTo(16, 40)
+      context.bezierCurveTo(75, 162, 150, 200, 586, 203)
       context.stroke()
       context.setLineDash([])
+      context.globalAlpha = 1
+
+      // Dynamic FSRS-5 review points driven by targetRetention:
+      // higher retention -> triggers reviews sooner (closer x) & higher floor
+      const factor = 1.18 - t * 0.42 // 1.18 at 80%, 0.76 at 97%
+      const x1 = Math.round(16 + 102 * factor)
+      const x2 = Math.round(x1 + 150 * factor)
+      const x3 = Math.min(542, Math.round(x2 + 195 * factor))
+
+      const y1 = thresholdY
+      const y2 = Math.max(thresholdY - 12, thresholdY * 0.9)
+      const y3 = Math.max(thresholdY - 24, thresholdY * 0.8)
 
       const segments: {
         start: [number, number]
@@ -56,16 +103,35 @@ export function MemoryCurveCanvas({ lang, reviewLabel, ariaLabel }: MemoryCurveC
         end: [number, number]
         reset?: number
       }[] = [
-        { start: [16, 43], control: [52, 112, 76, 130], end: [121, 144], reset: 38 },
-        { start: [121, 38], control: [161, 84, 202, 109], end: [273, 129], reset: 31 },
-        { start: [273, 31], control: [334, 69, 399, 92], end: [484, 111], reset: 25 },
-        { start: [484, 25], control: [510, 42, 550, 55], end: [586, 64] },
+        {
+          start: [16, 40],
+          control: [16 + (x1 - 16) * 0.34, 40 + (y1 - 40) * 0.68, 16 + (x1 - 16) * 0.62, y1 - 8],
+          end: [x1, y1],
+          reset: 35,
+        },
+        {
+          start: [x1, 35],
+          control: [x1 + (x2 - x1) * 0.3, 35 + (y2 - 35) * 0.56, x1 + (x2 - x1) * 0.62, y2 - 12],
+          end: [x2, y2],
+          reset: 29,
+        },
+        {
+          start: [x2, 29],
+          control: [x2 + (x3 - x2) * 0.34, 29 + (y3 - 29) * 0.52, x2 + (x3 - x2) * 0.64, y3 - 12],
+          end: [x3, y3],
+          reset: 24,
+        },
+        {
+          start: [x3, 24],
+          control: [x3 + (586 - x3) * 0.35, 34, x3 + (586 - x3) * 0.7, 46 + (1 - t) * 26],
+          end: [586, 52 + (1 - t) * 30],
+        },
       ]
 
       context.strokeStyle = accent
       context.fillStyle = accent
-      context.lineWidth = 3.5
-      context.font = '20px system-ui, -apple-system, sans-serif'
+      context.lineWidth = 3.25
+      context.font = '600 13px system-ui, -apple-system, sans-serif'
       context.textAlign = 'center'
 
       for (const { start, control, end, reset } of segments) {
@@ -83,9 +149,9 @@ export function MemoryCurveCanvas({ lang, reviewLabel, ariaLabel }: MemoryCurveC
           context.stroke()
           context.setLineDash([])
           context.beginPath()
-          context.arc(x, y, 5, 0, Math.PI * 2)
+          context.arc(x, y, 4.8, 0, Math.PI * 2)
           context.fill()
-          context.fillText(reviewLabel, x, 190)
+          context.fillText(reviewLabel, x, Math.min(204, y + 22))
         }
       }
     }
@@ -98,7 +164,7 @@ export function MemoryCurveCanvas({ lang, reviewLabel, ariaLabel }: MemoryCurveC
       mq.removeEventListener('change', drawCurve)
       window.removeEventListener('resize', drawCurve)
     }
-  }, [lang, reviewLabel])
+  }, [lang, reviewLabel, targetRetention, accentColor])
 
   return (
     <canvas

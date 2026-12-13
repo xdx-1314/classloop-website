@@ -28,7 +28,7 @@
   --ink: #24231f;
   --muted: #625e56;
   --line: #dcd8ce;
-  --accent: #795840;
+  --accent: var(--theme-light-accent, #795840);
   --on-accent: #fffaf5;
   --tint: #eee6da;
   --shadow: #4a312533;
@@ -45,8 +45,8 @@
     --ink: #f6f2ea;
     --muted: #ccc4b8;
     --line: #483b31;
-    --accent: #e9c5a6;
-    --on-accent: #201d19;
+    --accent: var(--theme-dark-accent, #e9c5a6);
+    --on-accent: var(--theme-dark-on-accent, #201d19);
     --tint: #332c25;
     --shadow: #130e0a70;
   }
@@ -136,9 +136,8 @@ p {
 /* Enriched ambient backdrops behind glass surfaces for authentic WebGL2 refraction & dispersion */
 .hero-band {
   background:
-    radial-gradient(ellipse 68% 62% at 74% 38%, rgba(196, 146, 111, 0.3), transparent 70%),
-    radial-gradient(ellipse 46% 48% at 18% 72%, rgba(233, 197, 166, 0.22), transparent 66%),
-    radial-gradient(circle at 42% 16%, rgba(106, 140, 175, 0.18), transparent 54%),
+    radial-gradient(ellipse 68% 62% at 74% 38%, var(--orb-primary, rgba(196, 146, 111, 0.3)), transparent 70%),
+    radial-gradient(ellipse 46% 48% at 18% 72%, var(--orb-secondary, rgba(106, 140, 175, 0.2)), transparent 66%),
     var(--paper);
 }
 
@@ -162,12 +161,12 @@ p {
 
 .glass-orb-clay {
   pointer-events: none;
-  background: radial-gradient(circle, rgba(206, 139, 94, 0.34) 0%, rgba(206, 139, 94, 0.14) 46%, rgba(206, 139, 94, 0) 74%);
+  background: radial-gradient(circle, var(--orb-primary, rgba(206, 139, 94, 0.34)) 0%, transparent 74%);
 }
 
 .glass-orb-blue {
   pointer-events: none;
-  background: radial-gradient(circle, rgba(100, 138, 176, 0.3) 0%, rgba(100, 138, 176, 0.12) 46%, rgba(100, 138, 176, 0) 74%);
+  background: radial-gradient(circle, var(--orb-secondary, rgba(100, 138, 176, 0.3)) 0%, transparent 74%);
 }
 
 @media (prefers-color-scheme: dark) {
@@ -377,14 +376,44 @@ figcaption {
 
 .tools-band h2 {
   font-size: clamp(25px, 3vw, 36px);
-  margin-bottom: 24px;
+  margin-bottom: 10px;
 }
 
-.tools-grid,
+.tools-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
 .billing {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 18px;
+}
+
+.studio-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.18fr) minmax(0, 0.82fr);
+  gap: 22px;
+  align-items: start;
+}
+
+.studio-phone-frame {
+  width: min(100%, 248px);
+}
+
+.customize-band {
+  background:
+    radial-gradient(ellipse 60% 56% at 82% 24%, var(--orb-primary, rgba(196, 146, 111, 0.25)), transparent 70%),
+    radial-gradient(ellipse 52% 48% at 14% 78%, var(--orb-secondary, rgba(100, 138, 176, 0.22)), transparent 68%),
+    var(--paper);
+  border-bottom: 1px solid var(--line);
+}
+
+.flashcard-stage-card {
+  color-scheme: dark;
+  --ink: #f6f2ea;
+  --muted: #ccc4b8;
 }
 
 .feature-media {
@@ -560,7 +589,7 @@ td {
 
 .device-gallery {
   position: relative;
-  padding: 0 10% 15% 0;
+  padding: 0 11% 16% 0;
 }
 
 .device-gallery img {
@@ -576,9 +605,17 @@ td {
 .device-ipad {
   position: absolute;
   width: 31%;
-  right: 0;
+  right: 2%;
   bottom: 8%;
   border-radius: 16px;
+}
+
+.device-iphone {
+  position: absolute;
+  width: 19%;
+  left: -4%;
+  bottom: 5%;
+  border-radius: 14px;
 }
 
 .device-gallery figcaption {
@@ -647,31 +684,39 @@ td {
   .hero {
     gap: 26px;
   }
+  .studio-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .device-iphone {
+    left: 1%;
+    bottom: 6%;
+  }
   h1 {
-    font-size: clamp(46px, 6.2vw, 64px);
+    font-size: clamp(44px, 6vw, 62px);
   }
 }
 
 @media (max-width: 760px) {
   .shell {
-    width: calc(100% - 36px);
+    width: calc(100% - 32px);
   }
   .hero,
   .curve-layout,
   .workflow,
-  .devices {
+  .devices,
+  .studio-grid {
     grid-template-columns: minmax(0, 1fr);
-    gap: 29px;
+    gap: 28px;
   }
   .hero,
   .curve-layout,
   .workflow,
   .plans,
   .devices {
-    padding-block: 50px;
+    padding-block: 48px;
   }
   .hero-stage {
-    aspect-ratio: 1.26;
+    aspect-ratio: 1.24;
   }
   .hero-stage img {
     width: 33%;
@@ -679,6 +724,10 @@ td {
   .tools-grid,
   .billing {
     grid-template-columns: 1fr;
+  }
+  .device-iphone {
+    left: 2%;
+    bottom: 6%;
   }
   th,
   td {

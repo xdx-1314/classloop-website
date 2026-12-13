@@ -9,6 +9,21 @@ export const APP_STORE_MAC_URL = 'https://apps.apple.com/us/app/classloop-study-
 export const APPLE_EULA_URL = 'https://www.apple.com/legal/internet-services/itunes/dev/stdeula/'
 export const SUPPORT_EMAIL = 'Pitbullgej@outlook.com'
 
+export interface PlaygroundCard {
+  id: string
+  tag: string
+  deck: string
+  question: string
+  answer: string
+  hint: string
+}
+
+export interface FaqItem {
+  id: string
+  question: string
+  answer: string
+}
+
 export interface LocaleContent {
   lang: Locale
   brand: string
@@ -25,10 +40,15 @@ export interface LocaleContent {
   }
   nav: {
     features: string
+    experience: string
+    customize: string
     plans: string
+    faq: string
     support: string
     download: string
     backHome: string
+    menu: string
+    languageSection: string
   }
   footer: {
     copyright: string
@@ -41,10 +61,13 @@ export interface LocaleContent {
   home: {
     title: string
     description: string
+    heroBadge: string
     kicker: string
     h1Line1: string
     h1Line2: string
     intro: string
+    heroFreeNote: string
+    heroTryCta: string
     downloadGroupAria: string
     downloadIos: string
     downloadMac: string
@@ -55,6 +78,14 @@ export interface LocaleContent {
     curveTitleLine1: string
     curveTitleLine2: string
     curveBody: string
+    retentionLabel: string
+    retentionHint: string
+    metricIntervalLabel: string
+    metricLoadLabel: string
+    metricLoadBalanced: string
+    metricLoadSteady: string
+    metricLoadIntensive: string
+    metricDailyCapNote: string
     chartHeadLeft: string
     chartHeadRight: string
     chartCanvasAria: string
@@ -64,13 +95,35 @@ export interface LocaleContent {
     workflowKicker: string
     workflowTitle: string
     steps: { title: string; body: string }[]
+    playground: {
+      tabDemo: string
+      tabScreens: string
+      cardCounterLabel: string
+      promptLabel: string
+      answerLabel: string
+      flipHint: string
+      revealButton: string
+      ratePrompt: string
+      ratings: {
+        id: 'again' | 'hard' | 'good' | 'easy'
+        label: string
+        accent: string
+      }[]
+      doneTitle: string
+      doneBody: string
+      restartLabel: string
+      cards: PlaygroundCard[]
+    }
     reviewEnglishAlt: string
     reviewCardAlt: string
     reviewCaption: string
+    toolsKicker: string
     toolsTitle: string
+    toolsIntro: string
     tools: {
       title: string
       body: string
+      badge: string
       image: string
       alt: string
       width: number
@@ -78,9 +131,25 @@ export interface LocaleContent {
       caption?: string
       mediaClass?: string
     }[]
+    customize: {
+      kicker: string
+      title: string
+      subtitle: string
+      themesLabel: string
+      iconsLabel: string
+      iconDarkModeLabel: string
+      iconDarkModeDesc: string
+      independentNote: string
+      previewScreenLabel: string
+      previewDockLabel: string
+      freeTag: string
+      proTag: string
+    }
     plansKicker: string
     plansTitle: string
     plansIntro: string
+    freeFirstBadge: string
+    freeFirstCards: { title: string; body: string }[]
     plansTableCaption: string
     plansHeaders: [string, string, string]
     plansRows: [string, string, string][]
@@ -102,7 +171,14 @@ export interface LocaleContent {
     devicesStoreHelp: string
     deviceMacAlt: string
     deviceIpadAlt: string
+    deviceIphoneAlt: string
     devicesCaption: string
+    faq: {
+      kicker: string
+      title: string
+      subtitle: string
+      items: FaqItem[]
+    }
   }
   support: {
     title: string
@@ -165,11 +241,16 @@ export const LOCALES: Record<Locale, LocaleContent> = {
       en: 'English',
     },
     nav: {
-      features: '功能',
-      plans: '订阅',
+      features: '记忆曲线',
+      experience: '在线试玩',
+      customize: '主题图标',
+      plans: '免费与 Pro',
+      faq: '问答',
       support: '支持',
       download: '下载',
       backHome: '返回首页',
+      menu: '导航',
+      languageSection: '切换语言',
     },
     footer: {
       copyright: '© 2026 课灵 ClassLoop',
@@ -182,97 +263,211 @@ export const LOCALES: Record<Locale, LocaleContent> = {
     home: {
       title: '课灵 ClassLoop — 个人学习助手',
       description:
-        '课灵 ClassLoop 是个人学习助手。用课表和任务安排每天的学习，用专注计时投入当下，再通过记忆卡与间隔复习巩固所学。支持 iPhone、iPad 和 Mac。',
+        '课灵 ClassLoop 是小而美的个人学习助手。结合 FSRS-5 遗忘曲线记忆卡、番茄钟专注与简洁今日安排，无需账号即可开始。支持 iPhone、iPad 与 Mac。',
+      heroBadge: 'FSRS-5',
       kicker: '个人学习助手',
       h1Line1: '把学过的，',
       h1Line2: '记得更久。',
-      intro: '用 ClassLoop 理清今天的任务，留出专注时间，再用记忆卡和间隔复习，把学过的知识慢慢记牢。',
+      intro: '打开今日理清几件事，开一次番茄钟投入当下，再让 FSRS-5 间隔复习帮你在快忘掉前巩固记忆。',
+      heroFreeNote: '核心制卡、FSRS-5 复习、专注计时与今日安排全部免费 · 无需注册 · 无广告',
+      heroTryCta: '在线体验交互',
       downloadGroupAria: '免费下载 ClassLoop',
       downloadIos: '下载 iPhone / iPad 版',
       downloadMac: '下载 Mac 版',
-      heroHomeAlt: 'iPhone 上的复习卡片，先看到题目，回想后再显示答案',
-      heroCardAlt: 'iPhone 上的记忆卡，翻面后可从四档中选择评分',
-      heroCaption: 'ClassLoop for iPhone · 界面示意',
-      curveKicker: '艾宾浩斯遗忘曲线',
+      heroHomeAlt: '新版 ClassLoop「今日」界面，集中显示今日复习、学习目标与番茄钟',
+      heroCardAlt: 'ClassLoop 记忆卡复习页，翻面显示答案与四档主动回忆评分',
+      heroCaption: 'ClassLoop 新版实机界面 · 今日与记忆卡',
+      curveKicker: 'FSRS-5 遗忘曲线实验室',
       curveTitleLine1: '每次回想，',
       curveTitleLine2: '都在巩固记忆。',
       curveBody:
-        '记忆会随着时间变模糊。ClassLoop 用间隔复习帮你反复巩固。想不起来的卡片更早回来，已经记牢的卡片可以隔更久再见。',
-      chartHeadLeft: '记忆保持',
-      chartHeadRight: '遗忘曲线示意',
-      chartCanvasAria: '示意图中，记忆随时间下降，每次复习后回升，随后的复习间隔逐渐拉长。',
+        'ClassLoop 内置新版 FSRS-5 记忆引擎，并配合凌晨 4 点学习日切分与间隔微调。你可以在 App 内自由设置目标记忆保持率（80%–97%）和每日新卡上限，让节奏由你掌控。',
+      retentionLabel: '目标记忆保持率',
+      retentionHint: '拖动下方液态玻璃滑块，实时预览排程节奏变化',
+      metricIntervalLabel: '三轮后预计间隔',
+      metricLoadLabel: '复习节奏',
+      metricLoadBalanced: '轻松持久',
+      metricLoadSteady: '科学均衡',
+      metricLoadIntensive: '考前高强度',
+      metricDailyCapNote: '支持自定义每日新卡上限（0–999 张）与 04:00 学习日切分',
+      chartHeadLeft: '记忆保持率',
+      chartHeadRight: 'FSRS-5 实时曲线示意',
+      chartCanvasAria: '示意图中，记忆随时间下降，每次复习后回升，不同目标保持率对应不同的复习时机与间隔。',
       chartTime: '时间',
-      chartCaption: '虚线表示未复习时的变化。实际间隔会随评分调整。',
+      chartCaption: '虚线表示未复习时的自然遗忘；水平线为你设定的目标保持率阈值。',
       chartReviewLabel: '复习',
       workflowKicker: '一次复习',
       workflowTitle: '先从记忆里找答案。',
       steps: [
-        { title: '把材料做成卡', body: '手动制卡，或导入 CSV、TSV 文件。' },
-        { title: '到期时主动回想', body: '先试着回答，再翻卡核对。每天从到期队列开始。' },
-        { title: '用评分安排下一次', body: '回想起来有多费力？用四档自评，让排程跟着掌握程度变化。' },
+        { title: '把资料做成卡', body: '手动制卡或导入 CSV / TSV 题库，每天的新卡上限 0–999 张随心定。' },
+        { title: '到期时主动回想', body: '先在脑中回想答案，再点击翻卡核对，支持多轮自测。' },
+        { title: '四档自评动态排程', body: '按回想费力程度点选「忘了 / 困难 / 记得 / 轻松」，FSRS-5 实时算好下一次见面时间。' },
       ],
-      reviewEnglishAlt: '复习时先看到题目，可以回想后再显示答案',
-      reviewCardAlt: '另一张卡片翻面后的答案和四档评分按钮',
-      reviewCaption: 'App 内复习界面 · 回想、核对与评分',
+      playground: {
+        tabDemo: '在线试玩',
+        tabScreens: 'App 实机',
+        cardCounterLabel: '示例卡',
+        promptLabel: '回想题目',
+        answerLabel: '参考答案',
+        flipHint: '先回忆一下，再点击卡片或按钮翻面',
+        revealButton: '查看答案',
+        ratePrompt: '回想起来有多费力？选择后看下一张：',
+        ratings: [
+          { id: 'again', label: '忘了', accent: '#ef4444' },
+          { id: 'hard', label: '困难', accent: '#f59e0b' },
+          { id: 'good', label: '记得', accent: '#9c6b49' },
+          { id: 'easy', label: '轻松', accent: '#10b981' },
+        ],
+        doneTitle: '本轮主动回忆完成',
+        doneBody: '你已经完成 3 张示例卡的回想与排程。在 App 内，到期卡片会自动进入每天的复习队列。',
+        restartLabel: '再来一轮',
+        cards: [
+          {
+            id: 'fsrs',
+            tag: '学习科学',
+            deck: '记忆方法 · 1/3',
+            question: '为什么「先回想再翻卡」比反复通读笔记更有效？',
+            answer: '主动提取（Active Recall）会迫使大脑重建记忆路径，即使一时没想起，翻卡后的修正效率也远高于被动浏览。',
+            hint: '提示：主动回忆效应（Testing Effect）',
+          },
+          {
+            id: 'calculus',
+            tag: '高等数学',
+            deck: '概念卡 · 2/3',
+            question: '导数在几何上代表什么含义？',
+            answer: '函数曲线在该点处切线的斜率，同时表示函数值在该点的瞬时变化率。',
+            hint: '提示：斜率与瞬时变化率',
+          },
+          {
+            id: 'english',
+            tag: '英语口语',
+            deck: '表达积累 · 3/3',
+            question: '如何地道表达「每天坚持十五分钟也会聚沙成塔」？',
+            answer: 'Even fifteen minutes a day adds up — consistency is the key.',
+            hint: '提示：adds up',
+          },
+        ],
+      },
+      reviewEnglishAlt: '新版 ClassLoop 复习工作台，显示今日待处理新卡与卡组列表',
+      reviewCardAlt: '记忆卡翻面后的答案展示与四档评分按钮',
+      reviewCaption: 'App 内复习工作台与翻卡评分实机截图',
+      toolsKicker: '专注与日常闭环',
       toolsTitle: '看清今天，专心学一件事。',
+      toolsIntro: '不再塞满冗余列表——高频动作留在首屏，在校课表也能按需开启。',
       tools: [
         {
-          title: '课程表',
-          body: '导入或手动添加课程，随时看下一节课的时间和教室。',
+          title: '复习工作台',
+          badge: '核心',
+          body: '直观分清到期复习与新学配额，内建卡组管理与掌握度进度条，一键开始或导入 CSV。',
+          image: '/assets/review-home.webp',
+          alt: 'ClassLoop 复习工作台界面，展示新卡配额、开始复习按钮与卡组列表',
+          width: 640,
+          height: 1391,
+        },
+        {
+          title: '今日与学习目标',
+          badge: '日常',
+          body: '精简不重复的今日总览：待复习摘要、当前学习目标、最多 3 件今日安排与专注入口。',
+          image: '/assets/today.webp',
+          alt: 'ClassLoop 今日界面，展示学习目标、今日复习与番茄钟快捷入口',
+          width: 640,
+          height: 1391,
+        },
+        {
+          title: '番茄钟专注计时',
+          badge: '专注',
+          body: '预设 15/25/45/60 分钟与平滑滑块自定义时长，沉浸记录每次专注。',
+          image: '/assets/feature-focus.webp',
+          alt: 'ClassLoop 番茄钟专注计时页面，展示 25 分钟倒计时圆环与滑块',
+          width: 640,
+          height: 1391,
+        },
+        {
+          title: '按需开启的学生课表',
+          badge: '可选',
+          body: '自学者与职场备考默认隐藏课表保持界面纯净；在校学生可在设置里一键开启周课表。',
           image: '/assets/schedule.webp',
-          alt: '周课表中按时间排列的课程与教室',
+          alt: '按时间排列的周课表界面示意',
           width: 600,
           height: 1305,
         },
-        {
-          title: '作业与考试',
-          body: '记下任务和重要日期，在「今日」查看当天安排。',
-          image: '/assets/feature-tasks.webp',
-          alt: '作业列表的界面示意，展示任务名称、截止日期和进度',
-          width: 560,
-          height: 911,
-          caption: '界面示意',
-          mediaClass: 'tasks-media',
-        },
-        {
-          title: '专注计时',
-          body: '为一项任务开启番茄钟，回顾完成情况和专注时长。',
-          image: '/assets/feature-focus.webp',
-          alt: '专注计时的界面示意，展示 25 分钟倒计时和专注记录',
-          width: 560,
-          height: 911,
-          caption: '界面示意',
-          mediaClass: 'focus-media',
-        },
       ],
-      plansKicker: '免费版与 ClassLoop Pro',
-      plansTitle: '日常复习，免费就能做。',
-      plansIntro: '免费版包含制卡、到期复习和基础统计。想集中练薄弱内容，或看清每张卡的掌握情况，可以选择 Pro。',
+      customize: {
+        kicker: '主题风格与独立图标',
+        title: '主题色与图标，各自自由搭配。',
+        subtitle: '6 套浅/深双色主题、7 款立体液态环 App 图标（含深色模式外观）。界面主题和桌面图标彼此独立，怎么搭都顺眼。',
+        themesLabel: '界面主题（点击可实时切换本页光影）',
+        iconsLabel: '桌面图标（7 款独立可选）',
+        iconDarkModeLabel: '预览深色图标外观',
+        iconDarkModeDesc: '切换 iOS / iPadOS 深色主屏幕图标效果',
+        independentNote: '提示：切换页面下方与顶部高光已实时联动所选主题。',
+        previewScreenLabel: 'App 实时配色预览',
+        previewDockLabel: '桌面图标效果',
+        freeTag: '免费',
+        proTag: 'Pro',
+      },
+      plansKicker: '小而美 · 免费优先',
+      plansTitle: '核心学习功能，免费就能用好。',
+      plansIntro: '制卡、导入、FSRS-5 复习、专注计时与今日安排没有任何卡片上限。如果你喜欢并需要进阶统计与全部主题，再按需选择 Pro。',
+      freeFirstBadge: '无账号 · 无广告 · 无卡数上限',
+      freeFirstCards: [
+        { title: '核心复习全免费', body: '自由建卡组、导入 CSV/TSV、使用 FSRS-5 与自定义每日新卡和保持率。' },
+        { title: '数据只留在你手里', body: '免注册直接用，无跨 App 跟踪，本机保存 + 可选个人 iCloud 同步。' },
+        { title: 'Pro 温和可选', body: '如果你喜欢这些细节打磨，可以选择轻量支持；免费版日常已经足够顺手。' },
+      ],
       plansTableCaption: '免费版与 ClassLoop Pro 功能对照',
       plansHeaders: ['功能', '免费版', 'Pro'],
       plansRows: [
-        ['记忆卡与复习', '建卡组、导入卡片、到期复习与自动排程', '包含免费功能，可按标签筛选或只复习遗忘过的卡'],
-        ['复习统计', '到期数量、近 7 天复习次数', '另可查看各卡组及单张卡的掌握情况'],
-        ['课表与专注', '课表导入、任务、番茄钟与基础报告', '另有学期复用、小组件、高清报告和进阶专注统计'],
-        ['外观', '经典陶土、清澈蓝', '另有紫罗兰、薄荷、日落和墨白主题'],
+        ['记忆卡与 FSRS-5', '无限建卡组、CSV/TSV 导入、FSRS-5 排程、自定义每日新卡与保持率', '包含免费功能，另可按标签筛选或专攻薄弱遗忘卡'],
+        ['复习与掌握统计', '到期统计、近 7 天复习趋势与基础卡组进度', '另可穿透查看各卡组与单张卡片掌握度分布'],
+        ['今日、专注与课表', '今日安排、番茄钟（含自定义滑块）、可选学生周课表', '另有学期复用、桌面小组件与进阶专注报告'],
+        ['主题与桌面图标', '经典陶土、清澈蓝主题 + 经典墨韵图标', '解锁紫罗兰 / 薄荷青 / 日落橙 / 墨白 + 6 款立体图标'],
       ],
-      billingTitle: 'Pro 购买方式',
-      billingIntro: '三种方式解锁相同的 Pro 权益。',
+      billingTitle: '如果你想支持 ClassLoop（可选 Pro）',
+      billingIntro: '三种方式解锁相同的进阶体验与全部外观。',
       billingOptions: [
-        { id: 'monthly', name: '月度订阅', price: '¥8', period: '／月', note: '按月自动续订' },
-        { id: 'annual', name: '年度订阅', price: '¥68', period: '／年', note: '按年自动续订' },
-        { id: 'lifetime', name: '终身买断', price: '¥98', period: '／一次性', note: '一次购买，长期使用 Pro' },
+        { id: 'monthly', name: '月度支持', price: '¥8', period: '／月', note: '按月自动续订，随时可停' },
+        { id: 'annual', name: '年度支持', price: '¥68', period: '／年', note: '折合约 ¥5.6/月' },
+        { id: 'lifetime', name: '终身买断', price: '¥98', period: '／一次性', note: '一次购买，长期解锁全部 Pro' },
       ],
-      billingFinePrintBefore: '以上金额以人民币显示。实际价格与优惠以 App 内购买页面为准。订阅管理和取消方式见',
+      billingFinePrintBefore: '以上金额以人民币显示，实际价格以 App Store 内购页为准。订阅管理方式见',
       billingFinePrintLink: '使用条款',
       billingFinePrintAfter: '。',
-      devicesKicker: 'iPhone、iPad 与 Mac',
-      devicesTitle: '手边有哪台，就用哪台复习。',
-      devicesBody: '路上用 iPhone 过几张卡；回到桌前，用 iPad 或 Mac 的大屏查看课表、任务与复习安排。复习卡组保存在本机，换设备请用复习备份。',
-      devicesStoreHelp: '也可在设备上的 App Store 搜索「课灵 ClassLoop」。',
-      deviceMacAlt: 'Mac 上的 ClassLoop 今日界面',
-      deviceIpadAlt: 'iPad 上的 ClassLoop 今日界面',
-      devicesCaption: 'ClassLoop for Mac 与 iPad · 界面示意',
+      devicesKicker: 'iPhone · iPad · Mac',
+      devicesTitle: '手边有哪台，就用哪台学。',
+      devicesBody: '通勤路上用 iPhone 过几张卡；回到桌前，用 iPad 分栏或 Mac 大屏整理目标与卡组。支持本机导出备份一键迁移，也可按需打开个人 iCloud 同步。',
+      devicesStoreHelp: '可在 App Store 搜索「课灵 ClassLoop」获取对应平台版本。',
+      deviceMacAlt: 'Mac 上的 ClassLoop 今日与侧边栏界面',
+      deviceIpadAlt: 'iPad 上的 ClassLoop 分栏今日界面',
+      deviceIphoneAlt: 'iPhone 上的 ClassLoop 复习工作台界面',
+      devicesCaption: 'ClassLoop for Mac、iPad 与 iPhone · 多端原生适配',
+      faq: {
+        kicker: '常见问题',
+        title: '上手前你可能想了解的事',
+        subtitle: '点击展开任意一条，查看更细致的说明。',
+        items: [
+          {
+            id: 'account',
+            question: '需要注册账号吗？我的学习数据存在哪里？',
+            answer: '完全不需要注册账号。你的卡组、学习任务与专注记录默认保存在自己的设备本地；如果开启了 iCloud，也会通过你自己的 Apple 账户私有同步，开发者服务器不保存任何用户数据。',
+          },
+          {
+            id: 'free-limit',
+            question: '免费版会限制卡片数量或每天复习次数吗？',
+            answer: '不限制。你可以自由新建卡组、导入 CSV/TSV 题库、调整每日新卡上限（0–999 张）以及目标保持率（80%–97%），日常学习与复习全部免费完整可用。',
+          },
+          {
+            id: 'schedule',
+            question: '我不是在校学生，课程表会不会显得很杂乱？',
+            answer: '不会。新版已将「课程表」设为可选模块——非学生用户默认隐藏课表入口，首页与计划页专注服务于「复习、目标、任务与番茄钟」；如果你需要查课表，随时在设置中打开即可。',
+          },
+          {
+            id: 'sync',
+            question: '在 iPhone、iPad 和 Mac 之间如何备份或迁移复习卡组？',
+            answer: '你可以在「复习」右上角菜单或「设置 → 数据与备份」中一键导出完整的学习备份文件，通过隔空投送或文件 App 导入到另一台设备恢复。',
+          },
+        ],
+      },
     },
     support: {
       title: '获取支持 · 课灵｜ClassLoop',
@@ -366,11 +561,16 @@ export const LOCALES: Record<Locale, LocaleContent> = {
       en: 'English',
     },
     nav: {
-      features: '功能',
-      plans: '訂閱',
+      features: '記憶曲線',
+      experience: '線上試玩',
+      customize: '主題圖示',
+      plans: '免費與 Pro',
+      faq: '問答',
       support: '支援',
       download: '下載',
       backHome: '返回首頁',
+      menu: '選單',
+      languageSection: '切換語言',
     },
     footer: {
       copyright: '© 2026 課靈 ClassLoop',
@@ -383,97 +583,211 @@ export const LOCALES: Record<Locale, LocaleContent> = {
     home: {
       title: '課靈 ClassLoop — 個人學習助手',
       description:
-        '課靈 ClassLoop 是個人學習助手。用課表和任務安排每天的學習，用專注計時投入當下，再透過記憶卡與間隔複習鞏固所學。支援 iPhone、iPad 和 Mac。',
+        '課靈 ClassLoop 是小而美的個人學習助手。結合 FSRS-5 遺忘曲線記憶卡、番茄鐘專注與簡潔今日安排，無需帳號即可開始。支援 iPhone、iPad 與 Mac。',
+      heroBadge: 'FSRS-5',
       kicker: '個人學習助手',
       h1Line1: '把學過的，',
       h1Line2: '記得更久。',
-      intro: '用 ClassLoop 理清今天的任務，留出專注時間，再用記憶卡和間隔複習，把學過的知識慢慢記牢。',
+      intro: '打開今日理清幾件事，開一次番茄鐘投入當下，再讓 FSRS-5 間隔複習幫你在快忘掉前鞏固記憶。',
+      heroFreeNote: '核心制卡、FSRS-5 複習、專注計時與今日安排全部免費 · 無需註冊 · 無廣告',
+      heroTryCta: '線上體驗互動',
       downloadGroupAria: '免費下載 ClassLoop',
       downloadIos: '下載 iPhone / iPad 版',
       downloadMac: '下載 Mac 版',
-      heroHomeAlt: 'iPhone 上的複習卡片，先看到題目，回想後再顯示答案',
-      heroCardAlt: 'iPhone 上的記憶卡，翻面後可從四檔中選擇評分',
-      heroCaption: 'ClassLoop for iPhone · 介面示意',
-      curveKicker: '艾賓浩斯遺忘曲線',
+      heroHomeAlt: '新版 ClassLoop「今日」介面，集中顯示今日複習、學習目標與番茄鐘',
+      heroCardAlt: 'ClassLoop 記憶卡複習頁，翻面顯示答案與四檔主動回憶評分',
+      heroCaption: 'ClassLoop 新版實機介面 · 今日與記憶卡',
+      curveKicker: 'FSRS-5 遺忘曲線實驗室',
       curveTitleLine1: '每次回想，',
       curveTitleLine2: '都在鞏固記憶。',
       curveBody:
-        '記憶會隨著時間變模糊。ClassLoop 用間隔複習幫你反復鞏固。想不起來的卡片更早回來，已經記牢的卡片可以隔更久再見。',
-      chartHeadLeft: '記憶保持',
-      chartHeadRight: '遺忘曲線示意',
-      chartCanvasAria: '示意圖中，記憶隨時間下降，每次複習後回升，隨後的複習間隔逐漸拉長。',
+        'ClassLoop 內建新版 FSRS-5 記憶引擎，並配合凌晨 4 點學習日切分與間隔微調。你可以在 App 內自由設定目標記憶保持率（80%–97%）與每日新卡上限，讓節奏由你掌控。',
+      retentionLabel: '目標記憶保持率',
+      retentionHint: '拖動下方液態玻璃滑塊，即時預覽排程節奏變化',
+      metricIntervalLabel: '三輪後預計間隔',
+      metricLoadLabel: '複習節奏',
+      metricLoadBalanced: '輕鬆持久',
+      metricLoadSteady: '科學均衡',
+      metricLoadIntensive: '考前高強度',
+      metricDailyCapNote: '支援自訂每日新卡上限（0–999 張）與 04:00 學習日切分',
+      chartHeadLeft: '記憶保持率',
+      chartHeadRight: 'FSRS-5 即時曲線示意',
+      chartCanvasAria: '示意圖中，記憶隨時間下降，每次複習後回升，不同目標保持率對應不同的複習時機與間隔。',
       chartTime: '時間',
-      chartCaption: '虛線表示未複習時的變化。實際間隔會隨評分調整。',
+      chartCaption: '虛線表示未複習時的自然遺忘；水平線為你設定的目標保持率閾值。',
       chartReviewLabel: '複習',
       workflowKicker: '一次複習',
-      workflowTitle: '先從記憶里找答案。',
+      workflowTitle: '先從記憶裡找答案。',
       steps: [
-        { title: '把材料做成卡', body: '手動制卡，或導入 CSV、TSV 檔案。' },
-        { title: '到期時主動回想', body: '先試著回答，再翻卡核對。每天從到期隊列開始。' },
-        { title: '用評分安排下一次', body: '回想起來有多費力？用四檔自評，讓排程跟著掌握程度變化。' },
+        { title: '把資料做成卡', body: '手動制卡或匯入 CSV / TSV 題庫，每天的新卡上限 0–999 張隨心訂。' },
+        { title: '到期時主動回想', body: '先在腦中回想答案，再點擊翻卡核對，支援多輪自測。' },
+        { title: '四檔自評動態排程', body: '依回想費力程度點選「忘了 / 困難 / 記得 / 輕鬆」，FSRS-5 即時算好下一次見面時間。' },
       ],
-      reviewEnglishAlt: '複習時先看到題目，可以回想後再顯示答案',
-      reviewCardAlt: '另一張卡片翻面後的答案和四檔評分按鈕',
-      reviewCaption: 'App 內複習界面 · 回想、核對與評分',
+      playground: {
+        tabDemo: '線上試玩',
+        tabScreens: 'App 實機',
+        cardCounterLabel: '範例卡',
+        promptLabel: '回想題目',
+        answerLabel: '參考答案',
+        flipHint: '先回憶一下，再點擊卡片或按鈕翻面',
+        revealButton: '查看答案',
+        ratePrompt: '回想起來有多費力？選擇後看下一張：',
+        ratings: [
+          { id: 'again', label: '忘了', accent: '#ef4444' },
+          { id: 'hard', label: '困難', accent: '#f59e0b' },
+          { id: 'good', label: '記得', accent: '#9c6b49' },
+          { id: 'easy', label: '輕鬆', accent: '#10b981' },
+        ],
+        doneTitle: '本輪主動回憶完成',
+        doneBody: '你已經完成 3 張範例卡的回想與排程。在 App 內，到期卡片會自動進入每天的複習佇列。',
+        restartLabel: '再來一輪',
+        cards: [
+          {
+            id: 'fsrs',
+            tag: '學習科學',
+            deck: '記憶方法 · 1/3',
+            question: '為什麼「先回想再翻卡」比反覆通讀筆記更有效？',
+            answer: '主動提取（Active Recall）會迫使大腦重建記憶路徑，即使一時沒想起，翻卡後的修正效率也遠高於被動瀏覽。',
+            hint: '提示：主動回憶效應（Testing Effect）',
+          },
+          {
+            id: 'calculus',
+            tag: '高等數學',
+            deck: '概念卡 · 2/3',
+            question: '導數在幾何上代表什麼含義？',
+            answer: '函數曲線在該點處切線的斜率，同時表示函數值在該點的瞬時變化率。',
+            hint: '提示：斜率與瞬時變化率',
+          },
+          {
+            id: 'english',
+            tag: '英語口語',
+            deck: '表達積累 · 3/3',
+            question: '如何地道表達「每天堅持十五分鐘也會積少成多」？',
+            answer: 'Even fifteen minutes a day adds up — consistency is the key.',
+            hint: '提示：adds up',
+          },
+        ],
+      },
+      reviewEnglishAlt: '新版 ClassLoop 複習工作台，顯示今日待處理新卡與卡組列表',
+      reviewCardAlt: '記憶卡翻面後的答案展示與四檔評分按鈕',
+      reviewCaption: 'App 內複習工作台與翻卡評分實機截圖',
+      toolsKicker: '專注與日常閉環',
       toolsTitle: '看清今天，專心學一件事。',
+      toolsIntro: '不再塞滿冗餘列表——高頻動作留在首屏，在校課表也能按需開啓。',
       tools: [
         {
-          title: '課程表',
-          body: '導入或手動添加課程，隨時看下一節課的時間和教室。',
+          title: '複習工作台',
+          badge: '核心',
+          body: '直覺分清到期複習與新學配額，內建卡組管理與掌握度進度條，一鍵開始或匯入 CSV。',
+          image: '/assets/review-home.webp',
+          alt: 'ClassLoop 複習工作台介面，展示新卡配額、開始複習按鈕與卡組列表',
+          width: 640,
+          height: 1391,
+        },
+        {
+          title: '今日與學習目標',
+          badge: '日常',
+          body: '精簡不重複的今日總覽：待複習摘要、目前學習目標、最多 3 件今日安排與專注入口。',
+          image: '/assets/today.webp',
+          alt: 'ClassLoop 今日介面，展示學習目標、今日複習與番茄鐘快捷入口',
+          width: 640,
+          height: 1391,
+        },
+        {
+          title: '番茄鐘專注計時',
+          badge: '專注',
+          body: '預設 15/25/45/60 分鐘與平滑滑塊自訂時長，沉浸記錄每次專注。',
+          image: '/assets/feature-focus.webp',
+          alt: 'ClassLoop 番茄鐘專注計時頁面，展示 25 分鐘倒計時圓環與滑塊',
+          width: 640,
+          height: 1391,
+        },
+        {
+          title: '按需開啓的學生課表',
+          badge: '可選',
+          body: '自學者與職場備考預設隱藏課表保持介面純淨；在校學生可在設置裡一鍵開啓週課表。',
           image: '/assets/schedule.webp',
-          alt: '周課表中按時間排列的課程與教室',
+          alt: '按時間排列的週課表介面示意',
           width: 600,
           height: 1305,
         },
-        {
-          title: '作業與考試',
-          body: '記下任務和重要日期，在「今日」查看當天安排。',
-          image: '/assets/feature-tasks.webp',
-          alt: '作業列表的界面示意，展示任務名稱、截止日期和進度',
-          width: 560,
-          height: 911,
-          caption: '界面示意',
-          mediaClass: 'tasks-media',
-        },
-        {
-          title: '專注計時',
-          body: '為一項任務開啓番茄鐘，回顧完成情況和專注時長。',
-          image: '/assets/feature-focus.webp',
-          alt: '專注計時的界面示意，展示 25 分鐘倒計時和專注記錄',
-          width: 560,
-          height: 911,
-          caption: '界面示意',
-          mediaClass: 'focus-media',
-        },
       ],
-      plansKicker: '免費版與 ClassLoop Pro',
-      plansTitle: '日常複習，免費就能做。',
-      plansIntro: '免費版包含制卡、到期複習和基礎統計。想集中練薄弱內容，或看清每張卡的掌握情況，可以選擇 Pro。',
+      customize: {
+        kicker: '主題風格與獨立圖示',
+        title: '主題色與圖示，各自自由搭配。',
+        subtitle: '6 套淺/深雙色主題、7 款立體液態環 App 圖示（含深色模式外觀）。介面主題和桌面圖示彼此獨立，怎麼搭都順眼。',
+        themesLabel: '介面主題（點擊可即時切換本頁光影）',
+        iconsLabel: '桌面圖示（7 款獨立可選）',
+        iconDarkModeLabel: '預覽深色圖示外觀',
+        iconDarkModeDesc: '切換 iOS / iPadOS 深色主畫面圖示效果',
+        independentNote: '提示：切換頁面下方與頂部高光已即時連動所選主題。',
+        previewScreenLabel: 'App 即時配色預覽',
+        previewDockLabel: '桌面圖示效果',
+        freeTag: '免費',
+        proTag: 'Pro',
+      },
+      plansKicker: '小而美 · 免費優先',
+      plansTitle: '核心學習功能，免費就能用好。',
+      plansIntro: '制卡、匯入、FSRS-5 複習、專注計時與今日安排沒有任何卡片上限。如果你喜歡並需要進階統計與全部主題，再按需選擇 Pro。',
+      freeFirstBadge: '無帳號 · 無廣告 · 無卡數上限',
+      freeFirstCards: [
+        { title: '核心複習全免費', body: '自由建卡組、匯入 CSV/TSV、使用 FSRS-5 與自訂每日新卡和保持率。' },
+        { title: '資料只留在你手裡', body: '免註冊直接用，無跨 App 追蹤，本機保存 + 可選個人 iCloud 同步。' },
+        { title: 'Pro 溫和可選', body: '如果你喜歡這些細節打磨，可以選擇輕量支援；免費版日常已經足夠順手。' },
+      ],
       plansTableCaption: '免費版與 ClassLoop Pro 功能對照',
       plansHeaders: ['功能', '免費版', 'Pro'],
       plansRows: [
-        ['記憶卡與複習', '建卡組、導入卡片、到期複習與自動排程', '包含免費功能，可按標籤篩選或只複習遺忘過的卡'],
-        ['複習統計', '到期數量、近 7 天複習次數', '另可查看各卡組及單張卡的掌握情況'],
-        ['課表與專注', '課表導入、任務、番茄鐘與基礎報告', '另有學期復用、小工具、高解析度報告和進階專注統計'],
-        ['外觀', '經典陶土、清澈藍', '另有紫羅蘭、薄荷、日落和墨白主題'],
+        ['記憶卡與 FSRS-5', '無限建卡組、CSV/TSV 匯入、FSRS-5 排程、自訂每日新卡與保持率', '包含免費功能，另可按標籤篩選或專攻薄弱遺忘卡'],
+        ['複習與掌握統計', '到期統計、近 7 天複習趨勢與基礎卡組進度', '另可穿透查看各卡組與單張卡片掌握度分佈'],
+        ['今日、專注與課表', '今日安排、番茄鐘（含自訂滑塊）、可選學生週課表', '另有學期復用、桌面小工具與進階專注報告'],
+        ['主題與桌面圖示', '經典陶土、清澈藍主題 + 經典墨韻圖示', '解鎖紫羅蘭 / 薄荷青 / 日落橙 / 墨白 + 6 款立體圖示'],
       ],
-      billingTitle: 'Pro 購買方式',
-      billingIntro: '三種方式解鎖相同的 Pro 權益。',
+      billingTitle: '如果你想支援 ClassLoop（可選 Pro）',
+      billingIntro: '三種方式解鎖相同的進階體驗與全部外觀。',
       billingOptions: [
-        { id: 'monthly', name: '月度訂閱', price: '¥8', period: '／月', note: '按月自動續訂' },
-        { id: 'annual', name: '年度訂閱', price: '¥68', period: '／年', note: '按年自動續訂' },
-        { id: 'lifetime', name: '終身買斷', price: '¥98', period: '／一次性', note: '一次購買，長期使用 Pro' },
+        { id: 'monthly', name: '月度支援', price: '¥8', period: '／月', note: '按月自動續訂，隨時可停' },
+        { id: 'annual', name: '年度支援', price: '¥68', period: '／年', note: '折合約 ¥5.6/月' },
+        { id: 'lifetime', name: '終身買斷', price: '¥98', period: '／一次性', note: '一次購買，長期解鎖全部 Pro' },
       ],
-      billingFinePrintBefore: '以上金額以人民幣顯示。實際價格與優惠以 App 內購買頁面為準。訂閱管理和取消方式見',
+      billingFinePrintBefore: '以上金額以人民幣顯示，實際價格以 App Store 內購頁為準。訂閱管理方式見',
       billingFinePrintLink: '使用條款',
       billingFinePrintAfter: '。',
-      devicesKicker: 'iPhone、iPad 與 Mac',
-      devicesTitle: '手邊有哪台，就用哪台複習。',
-      devicesBody: '路上用 iPhone 過幾張卡；回到桌前，用 iPad 或 Mac 的大屏查看課表、任務與複習安排。複習卡組保存在本機，換裝置請用複習備份。',
-      devicesStoreHelp: '也可在裝置上的 App Store 搜索「課靈 ClassLoop」。',
-      deviceMacAlt: 'Mac 上的 ClassLoop 今日界面',
-      deviceIpadAlt: 'iPad 上的 ClassLoop 今日界面',
-      devicesCaption: 'ClassLoop for Mac 與 iPad · 介面示意',
+      devicesKicker: 'iPhone · iPad · Mac',
+      devicesTitle: '手邊有哪台，就用哪台學。',
+      devicesBody: '通勤路上用 iPhone 過幾張卡；回到桌前，用 iPad 分欄或 Mac 大屏整理目標與卡組。支援本機匯出備份一鍵遷移，也可按需打開個人 iCloud 同步。',
+      devicesStoreHelp: '可在 App Store 搜索「課靈 ClassLoop」獲取對應平台版本。',
+      deviceMacAlt: 'Mac 上的 ClassLoop 今日與側邊欄介面',
+      deviceIpadAlt: 'iPad 上的 ClassLoop 分欄今日介面',
+      deviceIphoneAlt: 'iPhone 上的 ClassLoop 複習工作台介面',
+      devicesCaption: 'ClassLoop for Mac、iPad 與 iPhone · 多端原生適配',
+      faq: {
+        kicker: '常見問題',
+        title: '上手前你可能想了解的事',
+        subtitle: '點擊展開任意一條，查看更細緻的說明。',
+        items: [
+          {
+            id: 'account',
+            question: '需要註冊帳號嗎？我的學習資料存在哪裡？',
+            answer: '完全不需要註冊帳號。你的卡組、學習任務與專注記錄預設保存在自己的裝置本機；如果開啓了 iCloud，也會透過你自己的 Apple 帳戶私有同步，開發者伺服器不保存任何用戶資料。',
+          },
+          {
+            id: 'free-limit',
+            question: '免費版會限制卡片數量或每天複習次數嗎？',
+            answer: '不限制。你可以自由新建卡組、匯入 CSV/TSV 題庫、調整每日新卡上限（0–999 張）以及目標保持率（80%–97%），日常學習與複習全部免費完整可用。',
+          },
+          {
+            id: 'schedule',
+            question: '我不是在校學生，課程表會不會顯得很雜亂？',
+            answer: '不會。新版已將「課程表」設為可選模組——非學生用戶預設隱藏課表入口，首頁與計劃頁專注服務於「複習、目標、任務與番茄鐘」；如果你需要查課表，隨時在設置中打開即可。',
+          },
+          {
+            id: 'sync',
+            question: '在 iPhone、iPad 和 Mac 之間如何備份或遷移複習卡組？',
+            answer: '你可以在「複習」右上角選單或「設置 → 資料與備份」中一鍵匯出完整的學習備份檔案，透過隔空投送或檔案 App 匯入到另一台裝置恢復。',
+          },
+        ],
+      },
     },
     support: {
       title: '獲取支援 · 課靈｜ClassLoop',
@@ -567,11 +881,16 @@ export const LOCALES: Record<Locale, LocaleContent> = {
       en: 'English',
     },
     nav: {
-      features: 'Features',
-      plans: 'Plans',
+      features: 'Memory',
+      experience: 'Demo',
+      customize: 'Themes',
+      plans: 'Free & Pro',
+      faq: 'FAQ',
       support: 'Support',
       download: 'Download',
       backHome: 'Back to home',
+      menu: 'Menu',
+      languageSection: 'Language',
     },
     footer: {
       copyright: '© 2026 ClassLoop',
@@ -584,111 +903,211 @@ export const LOCALES: Record<Locale, LocaleContent> = {
     home: {
       title: 'ClassLoop — Personal learning assistant',
       description:
-        'ClassLoop is a personal learning assistant for iPhone, iPad, and Mac. Plan your day, make time to focus, and remember what you learn with flashcards and spaced review.',
+        'ClassLoop is a focused personal learning assistant for iPhone, iPad, and Mac. Combine FSRS-5 spaced repetition, Pomodoro focus, and daily priorities without an account.',
+      heroBadge: 'FSRS-5',
       kicker: 'Personal learning assistant',
       h1Line1: 'Learn it today.',
       h1Line2: 'Remember it longer.',
-      intro: 'Organize today’s tasks, make time to focus, and retain what you learn with flashcards and spaced review.',
+      intro: 'Start in Today to see what matters, block time with the Pomodoro timer, and reinforce recall right before it fades with FSRS-5.',
+      heroFreeNote: 'Core flashcards, FSRS-5 scheduling, focus timer & daily plan are free · No sign-up · No ads',
+      heroTryCta: 'Try Interactive Demo',
       downloadGroupAria: 'Download ClassLoop for free',
       downloadIos: 'Download for iPhone / iPad',
       downloadMac: 'Download for Mac',
-      heroHomeAlt: 'A review card on iPhone showing the prompt before the answer is revealed',
-      heroCardAlt: 'A flashcard on iPhone with four rating options after revealing the answer',
-      heroCaption: 'ClassLoop for iPhone · Illustration',
-      curveKicker: 'The Ebbinghaus forgetting curve',
+      heroHomeAlt: 'The ClassLoop Today view showing due review cards, study goals, and Pomodoro focus',
+      heroCardAlt: 'A flashcard in ClassLoop revealing the answer and four recall rating buttons',
+      heroCaption: 'ClassLoop App · Today & Flashcard Review',
+      curveKicker: 'FSRS-5 Memory Curve Lab',
       curveTitleLine1: 'Every recall',
       curveTitleLine2: 'strengthens your memory.',
       curveBody:
-        'Memories fade over time. ClassLoop helps you strengthen them through spaced review. Cards you struggle to recall return sooner, while familiar cards wait longer.',
+        'Powered by FSRS-5 with a 4:00 AM study-day rollover and smart interval fuzzing. Dial in your own target retention (80%–97%) and daily new card limit (0–999) inside the app.',
+      retentionLabel: 'Target Memory Retention',
+      retentionHint: 'Drag the Liquid Glass slider to preview how FSRS-5 adapts review spacing',
+      metricIntervalLabel: 'Est. 3rd-review interval',
+      metricLoadLabel: 'Study pace',
+      metricLoadBalanced: 'Light & lasting',
+      metricLoadSteady: 'Balanced pace',
+      metricLoadIntensive: 'Exam intensive',
+      metricDailyCapNote: 'Supports custom daily new-card caps (0–999) and 4:00 AM day rollover',
       chartHeadLeft: 'Memory retention',
-      chartHeadRight: 'Illustrative forgetting curve',
-      chartCanvasAria: 'Memory fades over time and rises after each review, with progressively longer intervals between reviews.',
+      chartHeadRight: 'Live FSRS-5 simulation',
+      chartCanvasAria: 'Interactive memory curve showing retention decaying over time and bouncing higher at each FSRS-5 review.',
       chartTime: 'Time',
-      chartCaption: 'The dashed line shows how memory fades without review. Actual intervals depend on your ratings.',
+      chartCaption: 'Dashed curve shows memory fading without review; horizontal line marks your target retention.',
       chartReviewLabel: 'Review',
-      workflowKicker: 'A review session',
+      workflowKicker: 'Active recall session',
       workflowTitle: 'Try to recall the answer first.',
       steps: [
-        { title: 'Make flashcards', body: 'Create cards by hand or import CSV or TSV files.' },
-        { title: 'Recall when cards are due', body: 'Try to answer before flipping the card. Start each day with the cards due for review.' },
-        {
-          title: 'Rate your recall',
-          body: 'Choose one of four ratings based on how difficult the card was. ClassLoop adjusts the next review accordingly.',
-        },
+        { title: 'Build or import decks', body: 'Create cards by hand or import CSV/TSV files, with a custom daily new-card limit from 0 to 999.' },
+        { title: 'Recall before flipping', body: 'Retrieve the answer from memory first, then tap to flip with smooth angle-coupled specular shading.' },
+        { title: 'Four ratings tune your schedule', body: 'Rate Again, Hard, Good, or Easy so FSRS-5 times the next review right when you need it.' },
       ],
-      reviewEnglishAlt: 'A review question with an option to reveal the answer after recalling it',
-      reviewCardAlt: 'The answer and four recall ratings on another flashcard',
-      reviewCaption: 'Review in the app · Recall, check, and rate',
+      playground: {
+        tabDemo: 'Interactive Demo',
+        tabScreens: 'App Screens',
+        cardCounterLabel: 'Sample',
+        promptLabel: 'Recall prompt',
+        answerLabel: 'Answer',
+        flipHint: 'Think of the answer first, then tap the card or button to flip',
+        revealButton: 'Show Answer',
+        ratePrompt: 'How easy was the recall? Pick a rating to advance:',
+        ratings: [
+          { id: 'again', label: 'Again', accent: '#ef4444' },
+          { id: 'hard', label: 'Hard', accent: '#f59e0b' },
+          { id: 'good', label: 'Good', accent: '#9c6b49' },
+          { id: 'easy', label: 'Easy', accent: '#10b981' },
+        ],
+        doneTitle: 'Sample round complete',
+        doneBody: 'You recalled and scheduled all 3 sample cards. Inside ClassLoop, due cards automatically appear in your daily queue.',
+        restartLabel: 'Practice again',
+        cards: [
+          {
+            id: 'fsrs',
+            tag: 'Learning Science',
+            deck: 'Method · 1/3',
+            question: 'Why does trying to recall before flipping beat re-reading notes?',
+            answer: 'Active recall forces your brain to reconstruct the retrieval pathway—even failed attempts make the correction stick far better.',
+            hint: 'Hint: The Testing Effect',
+          },
+          {
+            id: 'calculus',
+            tag: 'Calculus',
+            deck: 'Concepts · 2/3',
+            question: 'What does a derivative represent geometrically?',
+            answer: 'The slope of the tangent line to a curve at a point, and the instantaneous rate of change there.',
+            hint: 'Hint: Tangent slope & instantaneous rate',
+          },
+          {
+            id: 'english',
+            tag: 'Expression',
+            deck: 'Spoken English · 3/3',
+            question: 'How can you naturally say small daily practice compounds over time?',
+            answer: 'Even fifteen minutes a day adds up — consistency is the key.',
+            hint: 'Hint: adds up',
+          },
+        ],
+      },
+      reviewEnglishAlt: 'ClassLoop Review Workbench showing due cards, new-card quota, and decks',
+      reviewCardAlt: 'A flipped flashcard showing the answer and four rating pills',
+      reviewCaption: 'ClassLoop Review Workbench and Flashcard Session',
+      toolsKicker: 'Focused daily loop',
       toolsTitle: 'See your day. Focus on one thing.',
+      toolsIntro: 'No noisy clutter—keep high-frequency review and focus front and center, with an optional timetable when you need it.',
       tools: [
         {
-          title: 'Class schedule',
-          body: 'Import classes or add them by hand. Check when and where your next class takes place.',
+          title: 'Review Workbench',
+          badge: 'Core',
+          body: 'Clear due vs. new counts, inline deck creation & CSV import, and 3-segment mastery bars.',
+          image: '/assets/review-home.webp',
+          alt: 'ClassLoop Review Workbench displaying new cards, due queue, and deck mastery',
+          width: 640,
+          height: 1391,
+        },
+        {
+          title: 'Today & Study Goals',
+          badge: 'Daily',
+          body: 'A clean, non-redundant daily hub pairing due review cards, study goals, and up to 3 Today priorities.',
+          image: '/assets/today.webp',
+          alt: 'ClassLoop Today view showing due review summary, study goal, and focus shortcut',
+          width: 640,
+          height: 1391,
+        },
+        {
+          title: 'Pomodoro Focus Timer',
+          badge: 'Focus',
+          body: 'Preset durations and a precision slider let you lock into deep work and log every minute.',
+          image: '/assets/feature-focus.webp',
+          alt: 'ClassLoop Pomodoro focus timer with 25-minute ring and smooth duration slider',
+          width: 640,
+          height: 1391,
+        },
+        {
+          title: 'Optional Class Timetable',
+          badge: 'Optional',
+          body: 'Hidden by default for self-learners to keep the app minimal; students can enable it anytime in Settings.',
           image: '/assets/schedule.webp',
-          alt: 'A weekly timetable showing classes and rooms in time order',
+          alt: 'Weekly timetable showing classes and rooms in chronological order',
           width: 600,
           height: 1305,
         },
-        {
-          title: 'Assignments and exams',
-          body: 'Record tasks and important dates, then check the day’s schedule in Today.',
-          image: '/assets/feature-tasks.webp',
-          alt: 'Illustration of a task list with assignment names, deadlines, and progress',
-          width: 560,
-          height: 911,
-          caption: 'Illustration',
-          mediaClass: 'tasks-media',
-        },
-        {
-          title: 'Focus timer',
-          body: 'Start a Pomodoro session for a task, then check your progress and time spent.',
-          image: '/assets/feature-focus.webp',
-          alt: 'Illustration of a 25-minute focus timer and focus history',
-          width: 560,
-          height: 911,
-          caption: 'Illustration',
-          mediaClass: 'focus-media',
-        },
       ],
-      plansKicker: 'Free and ClassLoop Pro',
-      plansTitle: 'Daily review is free.',
-      plansIntro:
-        'Create cards, review what’s due, and see basic statistics for free. Use Pro to practice cards you struggle with and see how well you know individual cards.',
+      customize: {
+        kicker: 'Themes & Independent Icons',
+        title: 'Mix any theme with any App icon.',
+        subtitle: 'Choose from 6 dual-mode color themes and 7 sculpted Liquid Glass icons (with Light & Dark home-screen variants). Themes and icons work independently.',
+        themesLabel: 'App Themes (tap to re-tint this page live)',
+        iconsLabel: 'App Icons (7 independent styles)',
+        iconDarkModeLabel: 'Dark Icon Appearance',
+        iconDarkModeDesc: 'Preview iOS & iPadOS dark home-screen icon finish',
+        independentNote: 'Live preview: page highlights and glass accents update immediately as you switch themes.',
+        previewScreenLabel: 'Theme screen preview',
+        previewDockLabel: 'Home screen icon',
+        freeTag: 'Free',
+        proTag: 'Pro',
+      },
+      plansKicker: 'Small, Focused & Free-First',
+      plansTitle: 'Everything you need to study daily is free.',
+      plansIntro: 'Unlimited decks, CSV/TSV import, FSRS-5 scheduling, Pomodoro focus, and Today view are included free. Upgrade to Pro only if you want deeper analytics and extra themes.',
+      freeFirstBadge: 'No Account · No Ads · Unlimited Cards',
+      freeFirstCards: [
+        { title: 'Complete core loop for free', body: 'Unlimited decks, CSV/TSV imports, full FSRS-5 engine, custom daily new limits & target retention.' },
+        { title: 'Your data stays yours', body: 'Works offline with zero account required, local storage first, plus optional private iCloud sync.' },
+        { title: 'Calm, optional Pro', body: 'Unlock deeper per-card analytics, extra themes, and alternate icons anytime—no pushy paywalls.' },
+      ],
       plansTableCaption: 'Compare Free and ClassLoop Pro',
-      plansHeaders: ['Features', 'Free', 'Pro'],
+      plansHeaders: ['Capabilities', 'Free', 'Pro'],
       plansRows: [
-        [
-          'Flashcards and review',
-          'Create decks, import cards, and review due cards with automatic scheduling',
-          'Includes Free, plus review by tag or focus on cards you’ve forgotten',
-        ],
-        ['Review statistics', 'Due card count and reviews over the past 7 days', 'Also see mastery by deck and individual card'],
-        [
-          'Schedule and focus',
-          'Class imports, tasks, Pomodoro timer, and basic reports',
-          'Also includes term reuse, widgets, high-resolution reports, and advanced focus statistics',
-        ],
-        ['Appearance', 'Classic Clay and Clear Blue', 'Also includes Violet, Mint, Sunset, and Ink & Paper'],
+        ['Flashcards & FSRS-5', 'Unlimited decks, CSV/TSV import, FSRS-5 scheduling, custom daily cap & retention', 'Includes Free, plus tag filters & weak-card cramming'],
+        ['Mastery analytics', 'Due counts, 7-day trend & basic deck progress', 'Per-deck & per-card mastery breakdown'],
+        ['Today, Focus & Schedule', 'Today priorities, Pomodoro slider & optional student timetable', 'Term reuse, widgets & extended focus reports'],
+        ['Themes & App Icons', 'Classic Clay & Clear Sky themes + Classic Ink icon', 'Violet, Mint, Sunset, Ink & Paper + 6 sculpted icons'],
       ],
-      billingTitle: 'Ways to buy Pro',
-      billingIntro: 'All three options unlock the same Pro features.',
+      billingTitle: 'Support ClassLoop with Pro (Optional)',
+      billingIntro: 'All three options unlock the same analytics, themes, and icons.',
       billingOptions: [
-        { id: 'monthly', name: 'Monthly subscription', price: '¥8', period: '/ month', note: 'Renews automatically each month' },
-        { id: 'annual', name: 'Annual subscription', price: '¥68', period: '/ year', note: 'Renews automatically each year' },
-        { id: 'lifetime', name: 'Lifetime purchase', price: '¥98', period: 'once', note: 'Pay once for ongoing access to Pro' },
+        { id: 'monthly', name: 'Monthly', price: '¥8', period: '/ month', note: 'Renews monthly, cancel anytime' },
+        { id: 'annual', name: 'Annual', price: '¥68', period: '/ year', note: 'Save ~30% vs. monthly' },
+        { id: 'lifetime', name: 'Lifetime', price: '¥98', period: 'once', note: 'One-time unlock for Pro' },
       ],
-      billingFinePrintBefore:
-        'Prices shown are in CNY. See the in-app purchase screen for current prices and offers. To manage or cancel your subscription, see the ',
+      billingFinePrintBefore: 'Prices shown are in CNY; check the App Store screen in your region for local currency. Manage subscriptions per the ',
       billingFinePrintLink: 'Terms of Use',
       billingFinePrintAfter: '.',
-      devicesKicker: 'iPhone, iPad, and Mac',
-      devicesTitle: 'Review wherever you are.',
-      devicesBody:
-        'Review a few cards on iPhone while you’re out. At your desk, use the larger screen on iPad or Mac for your schedule, tasks, and what’s due. Review decks stay on this device—use a review backup when you switch devices.',
-      devicesStoreHelp: 'You can also search for “ClassLoop” in the App Store on your device.',
-      deviceMacAlt: 'The ClassLoop Today view on Mac',
-      deviceIpadAlt: 'The ClassLoop Today view on iPad',
-      devicesCaption: 'ClassLoop for Mac and iPad · Illustration',
+      devicesKicker: 'iPhone · iPad · Mac',
+      devicesTitle: 'Study seamlessly across every screen.',
+      devicesBody: 'Flip through a quick queue on iPhone while commuting, or open iPad split-view and Mac at your desk. Export a local backup file to move decks cleanly or enable personal iCloud sync.',
+      devicesStoreHelp: 'Search “ClassLoop” in the App Store on iPhone, iPad, or Mac.',
+      deviceMacAlt: 'ClassLoop Today and sidebar view on Mac',
+      deviceIpadAlt: 'ClassLoop split-view Today layout on iPad',
+      deviceIphoneAlt: 'ClassLoop Review Workbench on iPhone',
+      devicesCaption: 'Native layouts tailored for Mac, iPad, and iPhone',
+      faq: {
+        kicker: 'FAQ',
+        title: 'Quick answers before you start',
+        subtitle: 'Select any question to expand details.',
+        items: [
+          {
+            id: 'account',
+            question: 'Do I need an account, and where is my study data stored?',
+            answer: 'No account is needed. Your flashcards, study goals, and focus sessions stay on your device by default, or sync privately via your own Apple iCloud if enabled. The developer never stores your study data.',
+          },
+          {
+            id: 'free-limit',
+            question: 'Does the free version cap my flashcards or daily reviews?',
+            answer: 'No. Creating decks, importing CSV/TSV files, tuning your daily new-card limit (0–999), setting target retention (80%–97%), and daily FSRS-5 reviews are completely unlimited in Free.',
+          },
+          {
+            id: 'schedule',
+            question: 'I am not a student—will the class schedule clutter the app?',
+            answer: 'Not at all. The class timetable is an optional module disabled cleanly when you do not need it, keeping Today and Plan focused on flashcards, goals, tasks, and Pomodoro focus.',
+          },
+          {
+            id: 'sync',
+            question: 'How do I back up or transfer my decks between iPhone, iPad, and Mac?',
+            answer: 'You can export a complete study backup file from the Review menu or Settings → Data & Backup and import it via AirDrop or Files on your other Apple devices.',
+          },
+        ],
+      },
     },
     support: {
       title: 'Get Support · ClassLoop',

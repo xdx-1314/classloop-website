@@ -1,5 +1,5 @@
 import { useEffect, useRef } from 'react'
-import { Check, ChevronDown, Globe } from 'lucide-react'
+import { Check, ChevronDown, Globe, Menu } from 'lucide-react'
 
 import { GlassButton, GlassButtonGroup, GlassButtonGroupItem, GlassSwap, followGlass } from '@/components/liquid-glass'
 import {
@@ -44,21 +44,21 @@ export function SiteHeader({ content, locale, mode, page, onNavigate, onSelectLa
     <header
       ref={headerRef}
       data-theme="dark"
-      className="site-header sticky top-0 z-30 border-b border-white/[0.07] bg-gradient-to-b from-[#171614]/92 via-[#171614]/62 to-[#171614]/25"
+      className="site-header sticky top-0 z-30 border-b border-white/[0.07] bg-gradient-to-b from-[#171614]/92 via-[#171614]/68 to-[#171614]/35"
     >
-      <div className="shell flex min-h-[78px] flex-wrap items-center justify-between gap-3 py-2.5">
+      <div className="shell flex min-h-[64px] items-center justify-between gap-2 py-2 md:min-h-[76px]">
         <a
           href={buildPath(locale, 'home', mode)}
           onClick={(e) => {
             e.preventDefault()
             onNavigate('home')
           }}
-          className="brand inline-flex items-center gap-2.5 text-[18px] font-bold tracking-tight whitespace-nowrap text-[var(--ink)] no-underline hover:no-underline"
+          className="brand inline-flex shrink-0 items-center gap-2.5 text-[16px] font-bold tracking-tight whitespace-nowrap text-[var(--ink)] no-underline hover:no-underline md:text-[18px]"
         >
           <img
             src="/assets/classloop-icon.webp"
-            width={36}
-            height={36}
+            width={34}
+            height={34}
             alt=""
             loading="eager"
             decoding="sync"
@@ -67,7 +67,8 @@ export function SiteHeader({ content, locale, mode, page, onNavigate, onSelectLa
           <GlassSwap>{isHome ? content.brand : content.brandInfo}</GlassSwap>
         </a>
 
-        <nav aria-label={content.navAriaLabel} className="flex flex-wrap items-center gap-2">
+        {/* Desktop & iPad navigation */}
+        <nav aria-label={content.navAriaLabel} className="hidden items-center gap-2 md:flex">
           {isHome ? (
             <>
               <GlassButtonGroup size="md" material="clear" tint={0.28} aria-label={content.navAriaLabel}>
@@ -81,6 +82,30 @@ export function SiteHeader({ content, locale, mode, page, onNavigate, onSelectLa
                     className="no-underline hover:no-underline"
                   >
                     <GlassSwap>{content.nav.features}</GlassSwap>
+                  </a>
+                </GlassButtonGroupItem>
+                <GlassButtonGroupItem asChild>
+                  <a
+                    href="#playground"
+                    onClick={(e) => {
+                      e.preventDefault()
+                      onNavigate('home', '#playground')
+                    }}
+                    className="no-underline hover:no-underline"
+                  >
+                    <GlassSwap>{content.nav.experience}</GlassSwap>
+                  </a>
+                </GlassButtonGroupItem>
+                <GlassButtonGroupItem asChild>
+                  <a
+                    href="#customize"
+                    onClick={(e) => {
+                      e.preventDefault()
+                      onNavigate('home', '#customize')
+                    }}
+                    className="no-underline hover:no-underline"
+                  >
+                    <GlassSwap>{content.nav.customize}</GlassSwap>
                   </a>
                 </GlassButtonGroupItem>
                 <GlassButtonGroupItem asChild>
@@ -145,15 +170,93 @@ export function SiteHeader({ content, locale, mode, page, onNavigate, onSelectLa
               <ChevronDown className="size-3.5 opacity-65" />
             </GlassDropdownMenuTrigger>
             <GlassDropdownMenuContent align="end" className="min-w-44 language-menu-panel">
-              <GlassDropdownMenuItem
-                onSelect={() => onSelectLanguage('auto')}
-                className="justify-between"
-              >
+              <GlassDropdownMenuItem onSelect={() => onSelectLanguage('auto')} className="justify-between">
                 <span>{content.languageOptions.auto}</span>
                 {selectedMode === 'auto' && <Check className="size-4 opacity-80" />}
               </GlassDropdownMenuItem>
               <GlassDropdownMenuSeparator />
               {langItems.slice(1).map((item) => {
+                const active = selectedMode === item.value
+                return (
+                  <GlassDropdownMenuItem
+                    key={item.value}
+                    lang={item.langAttr}
+                    onSelect={() => onSelectLanguage(item.value)}
+                    className="justify-between"
+                  >
+                    <span>{item.label}</span>
+                    {active && <Check className="size-4 opacity-80" />}
+                  </GlassDropdownMenuItem>
+                )
+              })}
+            </GlassDropdownMenuContent>
+          </GlassDropdownMenu>
+        </nav>
+
+        {/* Mobile single-row navigation (< 768px) */}
+        <nav aria-label={content.navAriaLabel} className="flex shrink-0 items-center gap-2 md:hidden">
+          {isHome ? (
+            <GlassButton
+              asChild
+              material="clear"
+              tint={0.28}
+              size="sm"
+              className="no-underline hover:no-underline"
+            >
+              <a href={APP_STORE_URL} target="_blank" rel="noreferrer">
+                {content.nav.download}
+              </a>
+            </GlassButton>
+          ) : (
+            <GlassButton asChild material="clear" tint={0.28} size="sm" className="no-underline hover:no-underline">
+              <a
+                href={buildPath(locale, 'home', mode)}
+                onClick={(e) => {
+                  e.preventDefault()
+                  onNavigate('home')
+                }}
+              >
+                {content.nav.backHome}
+              </a>
+            </GlassButton>
+          )}
+
+          <GlassDropdownMenu>
+            <GlassDropdownMenuTrigger
+              aria-label={content.nav.menu}
+              className="h-8 gap-1.5 px-3 text-[13px] font-medium"
+            >
+              <Menu className="size-4 opacity-85" />
+              <span>{content.nav.menu}</span>
+            </GlassDropdownMenuTrigger>
+            <GlassDropdownMenuContent align="end" className="min-w-48 language-menu-panel">
+              {isHome && (
+                <>
+                  <GlassDropdownMenuItem onSelect={() => onNavigate('home', '#features')}>
+                    {content.nav.features}
+                  </GlassDropdownMenuItem>
+                  <GlassDropdownMenuItem onSelect={() => onNavigate('home', '#playground')}>
+                    {content.nav.experience}
+                  </GlassDropdownMenuItem>
+                  <GlassDropdownMenuItem onSelect={() => onNavigate('home', '#customize')}>
+                    {content.nav.customize}
+                  </GlassDropdownMenuItem>
+                  <GlassDropdownMenuItem onSelect={() => onNavigate('home', '#pro')}>
+                    {content.nav.plans}
+                  </GlassDropdownMenuItem>
+                  <GlassDropdownMenuItem onSelect={() => onNavigate('home', '#faq')}>
+                    {content.nav.faq}
+                  </GlassDropdownMenuItem>
+                  <GlassDropdownMenuItem onSelect={() => onNavigate('support')}>
+                    {content.nav.support}
+                  </GlassDropdownMenuItem>
+                  <GlassDropdownMenuSeparator />
+                </>
+              )}
+              <div className="px-3 py-1 text-[11px] font-semibold tracking-wider text-white/60 uppercase">
+                {content.nav.languageSection}
+              </div>
+              {langItems.map((item) => {
                 const active = selectedMode === item.value
                 return (
                   <GlassDropdownMenuItem

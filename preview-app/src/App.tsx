@@ -1,15 +1,17 @@
-import { useCallback, useEffect, useState } from 'react'
+import { useCallback, useEffect, useState, type CSSProperties } from 'react'
 
 import { GlassStyles } from '@/components/liquid-glass'
 import { SiteFooter } from '@/components/SiteFooter'
 import { SiteHeader } from '@/components/SiteHeader'
 import { LOCALES, type LanguageMode, type PageKind } from '@/data/locales'
+import { type ThemeId, getThemeConfig } from '@/data/themes'
 import { buildPath, detectDeviceLanguage, parseLocation, saveLanguageMode, type RouteState } from '@/lib/router'
 import { HomePage } from '@/pages/HomePage'
 import { InfoPage } from '@/pages/InfoPages'
 
 export function App() {
   const [route, setRoute] = useState<RouteState>(() => parseLocation())
+  const [activeThemeId, setActiveThemeId] = useState<ThemeId>('clay')
 
   useEffect(() => {
     const onPopState = () => setRoute(parseLocation())
@@ -29,6 +31,7 @@ export function App() {
   }, []) // eslint-disable-line react-hooks/exhaustive-deps
 
   const content = LOCALES[route.locale]
+  const activeTheme = getThemeConfig(activeThemeId)
 
   useEffect(() => {
     document.documentElement.lang = route.locale
@@ -81,8 +84,18 @@ export function App() {
     [route.page],
   )
 
+  const themeVars = {
+    '--theme-dark-accent': activeTheme.darkAccent,
+    '--theme-dark-on-accent': activeTheme.darkOnAccent,
+    '--theme-light-accent': activeTheme.lightAccent,
+    '--accent': activeTheme.darkAccent,
+    '--on-accent': activeTheme.darkOnAccent,
+    '--orb-primary': activeTheme.orbPrimary,
+    '--orb-secondary': activeTheme.orbSecondary,
+  } as CSSProperties
+
   return (
-    <div className="min-h-screen bg-[var(--paper)] text-[var(--ink)]">
+    <div style={themeVars} className="min-h-screen bg-[var(--paper)] text-[var(--ink)]">
       <GlassStyles />
       <a className="skip" href="#main">
         {content.skipToContent}
@@ -98,7 +111,14 @@ export function App() {
       />
 
       {route.page === 'home' ? (
-        <HomePage content={content} locale={route.locale} mode={route.mode} onNavigate={handleNavigate} />
+        <HomePage
+          content={content}
+          locale={route.locale}
+          mode={route.mode}
+          activeThemeId={activeThemeId}
+          onSelectTheme={setActiveThemeId}
+          onNavigate={handleNavigate}
+        />
       ) : (
         <InfoPage content={content} locale={route.locale} mode={route.mode} page={route.page} onNavigate={handleNavigate} />
       )}

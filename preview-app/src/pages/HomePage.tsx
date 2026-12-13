@@ -1,25 +1,44 @@
-import { useEffect, useRef, useState } from 'react'
-import { ArrowUpRight } from 'lucide-react'
+import { useEffect, useMemo, useRef, useState } from 'react'
+import { ArrowUpRight, CheckCircle2, Sparkles } from 'lucide-react'
 
-import { GlassButton, GlassCard, GlassTabs, followGlass } from '@/components/liquid-glass'
+import { FlashcardPlayground } from '@/components/FlashcardPlayground'
 import { MemoryCurveCanvas } from '@/components/MemoryCurveCanvas'
+import { ThemeIconStudio } from '@/components/ThemeIconStudio'
+import { GlassBadge, GlassButton, GlassCard, GlassSwap, GlassTabs, followGlass } from '@/components/liquid-glass'
+import { RangeSlider } from '@/components/liquid-glass/controls/RangeSlider'
+import {
+  GlassAccordion,
+  GlassAccordionContent,
+  GlassAccordionItem,
+  GlassAccordionTrigger,
+} from '@/components/liquid-glass/glass-accordion'
 import { APP_STORE_MAC_URL, APP_STORE_URL, type LanguageMode, type Locale, type LocaleContent, type PageKind } from '@/data/locales'
+import { type AppIconId, type ThemeId, getThemeConfig } from '@/data/themes'
 import { buildPath } from '@/lib/router'
 
 interface HomePageProps {
   content: LocaleContent
   locale: Locale
   mode: LanguageMode
+  activeThemeId: ThemeId
+  onSelectTheme: (id: ThemeId) => void
   onNavigate: (page: PageKind, hash?: string) => void
 }
 
-export function HomePage({ content, locale, mode, onNavigate }: HomePageProps) {
+export function HomePage({ content, locale, mode, activeThemeId, onSelectTheme, onNavigate }: HomePageProps) {
   const { home } = content
   const mainRef = useRef<HTMLElement>(null)
   const [selectedPlan, setSelectedPlan] = useState<'monthly' | 'annual' | 'lifetime'>('annual')
+  const [targetRetention, setTargetRetention] = useState<number>(90)
+  const [playgroundTab, setPlaygroundTab] = useState<'demo' | 'screens'>('demo')
+  const [activeIconId, setActiveIconId] = useState<AppIconId>('default')
+  const [iconDarkMode, setIconDarkMode] = useState<boolean>(false)
   const [prefersDark, setPrefersDark] = useState<boolean>(() =>
     typeof window !== 'undefined' ? window.matchMedia('(prefers-color-scheme: dark)').matches : false,
   )
+
+  const activeTheme = getThemeConfig(activeThemeId)
+  const paperAccentHex = prefersDark ? activeTheme.darkAccent : activeTheme.lightAccent
 
   useEffect(() => {
     const mq = window.matchMedia('(prefers-color-scheme: dark)')
@@ -52,27 +71,46 @@ export function HomePage({ content, locale, mode, onNavigate }: HomePageProps) {
 
     targets.forEach((el) => observer.observe(el))
     return () => observer.disconnect()
-  }, [locale])
+  }, [locale, activeThemeId, playgroundTab])
 
   const activePlan = home.billingOptions.find((o) => o.id === selectedPlan) ?? home.billingOptions[1]
 
+  const curveMetrics = useMemo(() => {
+    const t = (Math.min(97, Math.max(80, targetRetention)) - 80) / 17
+    const estDays = Math.round(32 - t * 18) // 80% -> ~32d, 90% -> ~21d, 97% -> ~14d
+    const intervalText = locale === 'en' ? `${estDays} days` : `${estDays} 天`
+    const paceText =
+      targetRetention >= 93
+        ? home.metricLoadIntensive
+        : targetRetention >= 86
+          ? home.metricLoadSteady
+          : home.metricLoadBalanced
+    return { intervalText, paceText }
+  }, [targetRetention, locale, home])
+
   return (
     <main ref={mainRef} id="main">
-      {/* Hero section with enriched warm charcoal + Classic Clay & Clear Blue backdrop so WebGL2 glass refraction shines */}
-      <section data-theme="dark" className="hero-band relative overflow-hidden" aria-labelledby="hero-title">
+      {/* 1. Hero section on dark warm charcoal with dynamic theme ambient orbs */}
+      <section data-theme="dark" className="hero-band relative overflow-x-clip" aria-labelledby="hero-title">
         <div className="glass-grid-dark" aria-hidden="true" />
         <div className="hero-ambient" aria-hidden="true" />
-        <div
-          aria-hidden="true"
-          className="glass-orb-clay absolute top-[48%] left-[15%] h-56 w-80 rounded-full"
-        />
-        <div
-          aria-hidden="true"
-          className="glass-orb-blue absolute top-[54%] left-[31%] h-48 w-68 rounded-full"
-        />
+        <div aria-hidden="true" className="glass-orb-clay absolute top-[46%] left-[12%] h-64 w-88 rounded-full" />
+        <div aria-hidden="true" className="glass-orb-blue absolute top-[52%] left-[32%] h-52 w-72 rounded-full" />
+
         <div className="shell hero relative z-10">
           <div className="hero-copy">
-            <p className="kicker">{home.kicker}</p>
+            <div className="mb-5 flex flex-wrap items-center gap-3">
+              <p className="kicker mb-0">{home.kicker}</p>
+              <GlassBadge
+                tint={0.82}
+                speed={0.34}
+                className="w-20 rounded-full bg-[var(--accent)] text-[11px] font-bold text-[var(--on-accent)]"
+              >
+                {home.heroBadge}
+              </GlassBadge>
+              <span className="text-[12px] font-medium text-[var(--muted)]">iPhone · iPad · Mac</span>
+            </div>
+
             <h1 id="hero-title">
               {home.h1Line1}
               <br />
@@ -80,6 +118,7 @@ export function HomePage({ content, locale, mode, onNavigate }: HomePageProps) {
             </h1>
             <p className="intro">{home.intro}</p>
 
+            {/* Keep 8px gap between adjacent GlassButtons so WebGL2 cohesion melts smoothly */}
             <div className="hero-actions mt-7 flex flex-wrap items-center gap-2" id="download" role="group" aria-label={home.downloadGroupAria}>
               <GlassButton
                 asChild
@@ -87,7 +126,8 @@ export function HomePage({ content, locale, mode, onNavigate }: HomePageProps) {
                 material="tinted"
                 size="lg"
                 icon={<ArrowUpRight className="size-4" aria-hidden="true" />}
-                className="bg-[#e9c5a6] text-[#201d19] no-underline hover:no-underline"
+                style={{ backgroundColor: activeTheme.darkAccent, color: activeTheme.darkOnAccent }}
+                className="no-underline hover:no-underline"
               >
                 <a href={APP_STORE_URL} target="_blank" rel="noreferrer">
                   {home.downloadIos}
@@ -96,7 +136,7 @@ export function HomePage({ content, locale, mode, onNavigate }: HomePageProps) {
               <GlassButton
                 asChild
                 material="clear"
-                tint={0.26}
+                tint={0.28}
                 size="lg"
                 icon={<ArrowUpRight className="size-4" aria-hidden="true" />}
                 className="no-underline hover:no-underline"
@@ -105,7 +145,27 @@ export function HomePage({ content, locale, mode, onNavigate }: HomePageProps) {
                   {home.downloadMac}
                 </a>
               </GlassButton>
+              <GlassButton
+                asChild
+                material="clear"
+                tint={0.2}
+                size="lg"
+                icon={<Sparkles className="size-4" aria-hidden="true" />}
+                className="no-underline hover:no-underline"
+              >
+                <a
+                  href="#playground"
+                  onClick={(e) => {
+                    e.preventDefault()
+                    onNavigate('home', '#playground')
+                  }}
+                >
+                  {home.heroTryCta}
+                </a>
+              </GlassButton>
             </div>
+
+            <p className="mt-4 text-[13px] text-[var(--muted)]">{home.heroFreeNote}</p>
           </div>
 
           <figure className="hero-visual">
@@ -113,17 +173,17 @@ export function HomePage({ content, locale, mode, onNavigate }: HomePageProps) {
               <div className="stage-line" aria-hidden="true" />
               <img
                 className="hero-home"
-                src="/assets/review-english.webp"
-                width={560}
-                height={1218}
+                src="/assets/today.webp"
+                width={640}
+                height={1391}
                 alt={home.heroHomeAlt}
                 loading="eager"
               />
               <img
                 className="hero-card"
                 src="/assets/review-card.webp"
-                width={650}
-                height={1413}
+                width={640}
+                height={1391}
                 alt={home.heroCardAlt}
                 loading="eager"
               />
@@ -133,44 +193,62 @@ export function HomePage({ content, locale, mode, onNavigate }: HomePageProps) {
         </div>
       </section>
 
-      {/* Warm paper / charcoal review & features content */}
-      <div data-theme={prefersDark ? 'dark' : 'light'} className="review-content relative" id="features">
-        <section className="curve-band relative overflow-hidden" id="review" aria-labelledby="review-title">
+      <div className="review-content" id="features">
+        {/* 2. Interactive FSRS-5 Memory Curve Lab */}
+        <section className="curve-band relative overflow-x-clip" aria-labelledby="curve-title">
           <div className="glass-grid-paper" aria-hidden="true" />
           <div className="curve-ambient" aria-hidden="true" />
-          <div
-            aria-hidden="true"
-            className="glass-orb-clay absolute top-[14%] right-[8%] h-64 w-80 rounded-full"
-          />
           <div className="shell curve-layout relative z-10">
             <div>
               <p className="kicker">{home.curveKicker}</p>
-              <h2 id="review-title">
+              <h2 id="curve-title">
                 {home.curveTitleLine1}
                 <br />
                 {home.curveTitleLine2}
               </h2>
               <p>{home.curveBody}</p>
+
+              {/* RangeSlider sits OUTSIDE overflow-hidden so its held magnifying glass lens is never clipped */}
+              <div className="mt-7 rounded-[20px] border border-[var(--line)] bg-[var(--surface)]/80 p-4 sm:p-5">
+                <div className="mb-2 flex items-center justify-between gap-3">
+                  <span className="text-[14px] font-bold text-[var(--ink)]">{home.retentionLabel}</span>
+                  <span className="rounded-full bg-[var(--tint)] px-3 py-0.5 text-[14px] font-bold text-[var(--accent)] tabular-nums">
+                    {`${targetRetention}%`}
+                  </span>
+                </div>
+                <RangeSlider
+                  value={targetRetention}
+                  onChange={setTargetRetention}
+                  min={80}
+                  max={97}
+                  step={1}
+                  label=""
+                  showValue={false}
+                  theme={prefersDark ? 'dark' : 'light'}
+                  color={paperAccentHex}
+                  size="md"
+                />
+                <p className="mt-1 text-[12px] text-[var(--muted)]">{home.retentionHint}</p>
+
+                <div className="mt-4 grid grid-cols-2 gap-3 border-t border-[var(--line)] pt-3.5 text-[13px]">
+                  <div>
+                    <span className="block text-[11px] text-[var(--muted)]">{home.metricIntervalLabel}</span>
+                    <strong className="text-[16px] font-bold text-[var(--ink)] tabular-nums">
+                      <GlassSwap>{curveMetrics.intervalText}</GlassSwap>
+                    </strong>
+                  </div>
+                  <div>
+                    <span className="block text-[11px] text-[var(--muted)]">{home.metricLoadLabel}</span>
+                    <strong className="text-[16px] font-bold text-[var(--accent)]">
+                      <GlassSwap>{curveMetrics.paceText}</GlassSwap>
+                    </strong>
+                  </div>
+                </div>
+                <p className="mt-2.5 text-[12px] text-[var(--muted)]">{home.metricDailyCapNote}</p>
+              </div>
             </div>
 
-            <GlassCard
-              data-theme="dark"
-              material="clear"
-              tint={0.76}
-              blur={6}
-              optics={{
-                tintColor: '#27221d',
-                borderColor: '#e9c5a6',
-                borderAlpha: 0.32,
-                dark: {
-                  tintColor: '#27221d',
-                  tint: 0.76,
-                  borderColor: '#e9c5a6',
-                  borderAlpha: 0.32,
-                },
-              }}
-              className="curve-card reveal-target rounded-[24px] p-5 !text-[#f6f2ea] sm:px-6"
-            >
+            <GlassCard tint={prefersDark ? 0.56 : 0.72} blur={4} className="curve-card reveal-target rounded-[24px] p-5 sm:p-7">
               <figure className="m-0">
                 <div className="chart-head">
                   <span>{home.chartHeadLeft}</span>
@@ -180,8 +258,10 @@ export function HomePage({ content, locale, mode, onNavigate }: HomePageProps) {
                   lang={locale}
                   reviewLabel={home.chartReviewLabel}
                   ariaLabel={home.chartCanvasAria}
+                  targetRetention={targetRetention}
+                  accentColor={activeTheme.darkAccent}
                 />
-                <div className="chart-time">
+                <div className="chart-time" aria-hidden="true">
                   {home.chartTime} <span aria-hidden="true">→</span>
                 </div>
                 <figcaption>{home.chartCaption}</figcaption>
@@ -190,7 +270,8 @@ export function HomePage({ content, locale, mode, onNavigate }: HomePageProps) {
           </div>
         </section>
 
-        <section className="relative overflow-hidden" aria-labelledby="workflow-title">
+        {/* 3. Active Recall Workflow & Live Flashcard Playground */}
+        <section className="relative overflow-x-clip" id="playground" aria-labelledby="workflow-title">
           <div className="glass-grid-paper opacity-75" aria-hidden="true" />
           <div
             aria-hidden="true"
@@ -212,35 +293,63 @@ export function HomePage({ content, locale, mode, onNavigate }: HomePageProps) {
               </ol>
             </div>
 
-            <GlassCard tint={prefersDark ? 0.56 : 0.72} blur={4} className="review-screens reveal-target rounded-[26px] p-4 sm:p-8">
-              <figure className="m-0">
-                <div className="review-screen-pair">
-                  <img
-                    src="/assets/review-english.webp"
-                    width={560}
-                    height={1218}
-                    alt={home.reviewEnglishAlt}
-                    loading="lazy"
-                  />
-                  <img
-                    src="/assets/review-card.webp"
-                    width={650}
-                    height={1413}
-                    alt={home.reviewCardAlt}
-                    loading="lazy"
-                  />
-                </div>
-                <figcaption>{home.reviewCaption}</figcaption>
-              </figure>
-            </GlassCard>
+            <div className="flex flex-col gap-4">
+              <div className="flex justify-center sm:justify-end">
+                <GlassTabs
+                  aria-label={home.workflowTitle}
+                  value={playgroundTab}
+                  onValueChange={(next) => setPlaygroundTab(next as 'demo' | 'screens')}
+                  size="sm"
+                  options={[
+                    { value: 'demo', label: home.playground.tabDemo },
+                    { value: 'screens', label: home.playground.tabScreens },
+                  ]}
+                />
+              </div>
+
+              {playgroundTab === 'demo' ? (
+                <FlashcardPlayground
+                  content={content}
+                  locale={locale}
+                  targetRetention={targetRetention}
+                  accentHex={paperAccentHex}
+                  onAccentHex={prefersDark ? activeTheme.darkOnAccent : '#fffaf5'}
+                />
+              ) : (
+                <GlassCard tint={prefersDark ? 0.56 : 0.72} blur={4} className="review-screens rounded-[26px] p-4 sm:p-8">
+                  <figure className="m-0">
+                    <div className="review-screen-pair">
+                      <img
+                        src="/assets/review-home.webp"
+                        width={640}
+                        height={1391}
+                        alt={home.reviewEnglishAlt}
+                        loading="lazy"
+                      />
+                      <img
+                        src="/assets/review-card.webp"
+                        width={640}
+                        height={1391}
+                        alt={home.reviewCardAlt}
+                        loading="lazy"
+                      />
+                    </div>
+                    <figcaption>{home.reviewCaption}</figcaption>
+                  </figure>
+                </GlassCard>
+              )}
+            </div>
           </div>
         </section>
 
-        <section className="tools-band relative overflow-hidden" aria-labelledby="tools-title">
+        {/* 4. Focused Daily Loop — 2x2 balanced grid */}
+        <section className="tools-band relative overflow-x-clip" aria-labelledby="tools-title">
           <div className="glass-grid-paper opacity-75" aria-hidden="true" />
           <div className="tools-ambient" aria-hidden="true" />
           <div className="shell relative z-10">
+            <p className="kicker">{home.toolsKicker}</p>
             <h2 id="tools-title">{home.toolsTitle}</h2>
+            <p className="section-intro">{home.toolsIntro}</p>
             <div className="tools-grid">
               {home.tools.map((tool) => (
                 <GlassCard
@@ -258,7 +367,7 @@ export function HomePage({ content, locale, mode, onNavigate }: HomePageProps) {
                         alt={tool.alt}
                         loading="lazy"
                       />
-                      {tool.caption && <figcaption>{tool.caption}</figcaption>}
+                      <figcaption>{tool.badge}</figcaption>
                     </figure>
                     <div className="feature-copy">
                       <h3>{tool.title}</h3>
@@ -272,22 +381,102 @@ export function HomePage({ content, locale, mode, onNavigate }: HomePageProps) {
         </section>
       </div>
 
-      {/* Plans & Pro section on dark charcoal with warm Classic Clay & Clear Blue glow behind frosted glass panels */}
-      <section data-theme="dark" className="plans-band relative overflow-hidden" id="pro" aria-labelledby="pro-title">
+      {/* 5. Interactive Theme & Independent App Icon Studio */}
+      <section data-theme="dark" className="customize-band relative overflow-x-clip" id="customize" aria-labelledby="customize-title">
+        <div className="glass-grid-dark" aria-hidden="true" />
+        <div aria-hidden="true" className="glass-orb-clay absolute top-[18%] right-[10%] h-72 w-96 rounded-full" />
+        <div aria-hidden="true" className="glass-orb-blue absolute bottom-[12%] left-[8%] h-64 w-80 rounded-full" />
+        <div className="shell plans relative z-10">
+          <p className="kicker">{home.customize.kicker}</p>
+          <h2 id="customize-title">{home.customize.title}</h2>
+          <p className="section-intro">{home.customize.subtitle}</p>
+
+          <ThemeIconStudio
+            content={content}
+            locale={locale}
+            activeThemeId={activeThemeId}
+            onSelectTheme={onSelectTheme}
+            activeIconId={activeIconId}
+            onSelectIcon={setActiveIconId}
+            iconDarkMode={iconDarkMode}
+            onToggleIconDarkMode={setIconDarkMode}
+          />
+        </div>
+      </section>
+
+      {/* 6. Multi-device native adaptation (iPhone · iPad · Mac) */}
+      <section data-theme="dark" className="devices-band relative overflow-x-clip" id="devices" aria-labelledby="devices-title">
+        <div className="glass-grid-dark opacity-70" aria-hidden="true" />
+        <div className="devices-ambient" aria-hidden="true" />
+        <div className="shell devices relative z-10">
+          <div className="devices-copy">
+            <p className="kicker">{home.devicesKicker}</p>
+            <h2 id="devices-title">{home.devicesTitle}</h2>
+            <p>{home.devicesBody}</p>
+            <p className="store-help">{home.devicesStoreHelp}</p>
+          </div>
+          <figure className="device-gallery reveal-target">
+            <img
+              className="device-mac"
+              src="/assets/mac.webp"
+              width={1500}
+              height={938}
+              alt={home.deviceMacAlt}
+              loading="lazy"
+            />
+            <img
+              className="device-ipad"
+              src="/assets/ipad.webp"
+              width={900}
+              height={1200}
+              alt={home.deviceIpadAlt}
+              loading="lazy"
+            />
+            <img
+              className="device-iphone"
+              src="/assets/review-violet.webp"
+              width={640}
+              height={1391}
+              alt={home.deviceIphoneAlt}
+              loading="lazy"
+            />
+            <figcaption>{home.devicesCaption}</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      {/* 7. Free-first Philosophy & Calm Optional Pro */}
+      <section data-theme="dark" className="plans-band relative overflow-x-clip" id="pro" aria-labelledby="pro-title">
         <div className="glass-grid-dark" aria-hidden="true" />
         <div className="plans-ambient" aria-hidden="true" />
-        <div
-          aria-hidden="true"
-          className="glass-orb-clay absolute top-[22%] left-[10%] h-72 w-96 rounded-full"
-        />
-        <div
-          aria-hidden="true"
-          className="glass-orb-blue absolute right-[8%] bottom-[12%] h-64 w-80 rounded-full"
-        />
+        <div aria-hidden="true" className="glass-orb-clay absolute top-[22%] left-[10%] h-72 w-96 rounded-full" />
+        <div aria-hidden="true" className="glass-orb-blue absolute right-[8%] bottom-[12%] h-64 w-80 rounded-full" />
         <div className="shell plans relative z-10">
-          <p className="kicker">{home.plansKicker}</p>
+          <div className="mb-4 flex flex-wrap items-center gap-3">
+            <p className="kicker mb-0">{home.plansKicker}</p>
+            <span
+              className="rounded-full px-3 py-0.5 text-[11px] font-bold"
+              style={{ backgroundColor: activeTheme.darkAccent, color: activeTheme.darkOnAccent }}
+            >
+              {home.freeFirstBadge}
+            </span>
+          </div>
           <h2 id="pro-title">{home.plansTitle}</h2>
           <p className="section-intro">{home.plansIntro}</p>
+
+          <div className="mb-8 grid gap-4 md:grid-cols-3">
+            {home.freeFirstCards.map((item) => (
+              <GlassCard key={item.title} tint={0.46} blur={4} className="rounded-[20px] p-5">
+                <div className="flex items-start gap-3">
+                  <CheckCircle2 className="mt-0.5 size-5 shrink-0 text-[var(--accent)]" aria-hidden="true" />
+                  <div>
+                    <h3 className="text-[16px] font-bold text-[var(--ink)]">{item.title}</h3>
+                    <p className="mt-1.5 text-[13px] leading-relaxed text-[var(--muted)]">{item.body}</p>
+                  </div>
+                </div>
+              </GlassCard>
+            ))}
+          </div>
 
           <GlassCard tint={0.52} blur={5} className="reveal-target overflow-hidden rounded-[24px] p-2 sm:p-4">
             <div className="overflow-x-auto">
@@ -322,9 +511,9 @@ export function HomePage({ content, locale, mode, onNavigate }: HomePageProps) {
             <GlassTabs
               aria-label={home.billingTitle}
               value={selectedPlan}
-              onValueChange={setSelectedPlan}
+              onValueChange={(val) => setSelectedPlan(val as 'monthly' | 'annual' | 'lifetime')}
               size="md"
-              highlightClassName="bg-[#e9c5a6]/25"
+              highlightClassName="bg-white/15"
               className="border border-white/10 bg-white/[0.06]"
               options={home.billingOptions.map((opt) => ({
                 value: opt.id,
@@ -343,7 +532,7 @@ export function HomePage({ content, locale, mode, onNavigate }: HomePageProps) {
                   blur={4}
                   onClick={() => setSelectedPlan(opt.id)}
                   className={`cursor-pointer rounded-[20px] p-5 transition-colors ${
-                    isSelected ? 'ring-1 ring-[#e9c5a6]/75' : ''
+                    isSelected ? 'ring-1 ring-[var(--accent)]' : ''
                   }`}
                 >
                   <article>
@@ -380,7 +569,8 @@ export function HomePage({ content, locale, mode, onNavigate }: HomePageProps) {
               material="tinted"
               size="md"
               icon={<ArrowUpRight className="size-4" aria-hidden="true" />}
-              className="bg-[#e9c5a6] text-[#201d19] no-underline hover:no-underline"
+              style={{ backgroundColor: activeTheme.darkAccent, color: activeTheme.darkOnAccent }}
+              className="no-underline hover:no-underline"
             >
               <a href={APP_STORE_URL} target="_blank" rel="noreferrer">
                 {`${activePlan.name} · ${activePlan.price}${activePlan.period}`}
@@ -390,36 +580,28 @@ export function HomePage({ content, locale, mode, onNavigate }: HomePageProps) {
         </div>
       </section>
 
-      {/* Devices band */}
-      <section data-theme="dark" className="devices-band relative overflow-hidden" id="devices" aria-labelledby="devices-title">
-        <div className="glass-grid-dark opacity-70" aria-hidden="true" />
-        <div className="devices-ambient" aria-hidden="true" />
-        <div className="shell devices relative z-10">
-          <div className="devices-copy">
-            <p className="kicker">{home.devicesKicker}</p>
-            <h2 id="devices-title">{home.devicesTitle}</h2>
-            <p>{home.devicesBody}</p>
-            <p className="store-help">{home.devicesStoreHelp}</p>
+      {/* 8. FAQ Accordion */}
+      <section className="review-content relative overflow-x-clip py-16 sm:py-20" id="faq" aria-labelledby="faq-title">
+        <div className="glass-grid-paper opacity-65" aria-hidden="true" />
+        <div className="shell relative z-10 max-w-[920px]">
+          <p className="kicker">{home.faq.kicker}</p>
+          <h2 id="faq-title">{home.faq.title}</h2>
+          <p className="mt-3 text-[15px] text-[var(--muted)]">{home.faq.subtitle}</p>
+
+          <div className="mt-8">
+            <GlassAccordion variant="tiles" tempo="quick" defaultValue={[home.faq.items[0]?.id]}>
+              {home.faq.items.map((item) => (
+                <GlassAccordionItem key={item.id} value={item.id}>
+                  <GlassAccordionTrigger className="text-left text-[15px] font-semibold text-[var(--ink)] sm:text-[16px]">
+                    {item.question}
+                  </GlassAccordionTrigger>
+                  <GlassAccordionContent className="text-[14px] leading-relaxed text-[var(--muted)]">
+                    {item.answer}
+                  </GlassAccordionContent>
+                </GlassAccordionItem>
+              ))}
+            </GlassAccordion>
           </div>
-          <figure className="device-gallery reveal-target">
-            <img
-              className="device-mac"
-              src="/assets/mac.webp"
-              width={1500}
-              height={938}
-              alt={home.deviceMacAlt}
-              loading="lazy"
-            />
-            <img
-              className="device-ipad"
-              src="/assets/ipad.webp"
-              width={900}
-              height={1200}
-              alt={home.deviceIpadAlt}
-              loading="lazy"
-            />
-            <figcaption>{home.devicesCaption}</figcaption>
-          </figure>
         </div>
       </section>
     </main>
