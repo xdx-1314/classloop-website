@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { ArrowUpRight, CheckCircle2, Sparkles } from 'lucide-react'
 
+import { DiscoverPacksSection } from '@/components/DiscoverPacksSection'
 import { FlashcardPlayground } from '@/components/FlashcardPlayground'
 import { MemoryCurveCanvas } from '@/components/MemoryCurveCanvas'
 import { ThemeIconStudio } from '@/components/ThemeIconStudio'
@@ -104,11 +105,11 @@ export function HomePage({ content, locale, mode, activeThemeId, onSelectTheme, 
               <GlassBadge
                 tint={0.82}
                 speed={0.34}
-                className="w-20 rounded-full bg-[var(--accent)] text-[11px] font-bold text-[var(--on-accent)]"
+                className="w-auto rounded-full bg-[var(--accent)] px-3 text-[11px] font-bold text-[var(--on-accent)]"
               >
                 {home.heroBadge}
               </GlassBadge>
-              <span className="text-[12px] font-medium text-[var(--muted)]">iPhone · iPad · Mac</span>
+              <span className="text-[12px] font-medium text-[var(--muted)]">{home.heroPlatforms}</span>
             </div>
 
             <h1 id="hero-title">
@@ -190,6 +191,24 @@ export function HomePage({ content, locale, mode, activeThemeId, onSelectTheme, 
             </div>
             <figcaption>{home.heroCaption}</figcaption>
           </figure>
+        </div>
+
+        {/* 1b. M1 Core Pillars Strip */}
+        <div className="shell relative z-10 pb-12 sm:pb-14">
+          <div className="grid gap-3.5 sm:grid-cols-2 lg:grid-cols-4">
+            {home.highlights.map((item) => (
+              <GlassCard key={item.title} tint={0.48} blur={4} className="rounded-[20px] p-4 sm:p-5">
+                <span
+                  className="inline-block rounded-full px-2.5 py-0.5 text-[11px] font-bold"
+                  style={{ backgroundColor: activeTheme.darkAccent, color: activeTheme.darkOnAccent }}
+                >
+                  {item.badge}
+                </span>
+                <h3 className="mt-3 text-[15px] leading-snug font-bold text-[var(--ink)]">{item.title}</h3>
+                <p className="mt-1.5 text-[13px] leading-relaxed text-[var(--muted)]">{item.body}</p>
+              </GlassCard>
+            ))}
+          </div>
         </div>
       </section>
 
@@ -380,6 +399,14 @@ export function HomePage({ content, locale, mode, activeThemeId, onSelectTheme, 
           </div>
         </section>
       </div>
+
+      {/* 4b. Discover Interest Packs (.clpack catalog showcase) */}
+      <DiscoverPacksSection
+        content={content}
+        locale={locale}
+        accentHex={activeTheme.darkAccent}
+        onAccentHex={activeTheme.darkOnAccent}
+      />
 
       {/* 5. Interactive Theme & Independent App Icon Studio */}
       <section data-theme="dark" className="customize-band relative overflow-x-clip" id="customize" aria-labelledby="customize-title">

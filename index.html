@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light dark">
   <meta name="theme-color" content="#171614">
-  <meta name="description" content="课灵 ClassLoop 是个人学习助手。用课表和任务安排每天的学习，用专注计时投入当下，再通过记忆卡与间隔复习巩固所学。支持 iPhone、iPad 和 Mac。">
-  <title>课灵 ClassLoop — 个人学习助手</title>
+  <meta name="description" content="课灵 ClassLoop 让学习变得轻松有趣：3 分钟无债感轻回合、探索兴趣卡包、桌面交互翻卡小组件与 70 天热力图、万卡级 SQLite 引擎及 Quizlet / Markdown / Anki .apkg 一键导入。支持 iPhone、iPad 与 Mac，Android 与跨平台云同步即将推出。">
+  <title>课灵 ClassLoop — 轻松有趣的 FSRS-5 记忆卡与个人学习助手</title>
   <link rel="icon" href="assets/classloop-icon.webp" type="image/webp">
   <link rel="stylesheet" href="landing.css">
   <script src="home.js" defer></script>
@@ -19,6 +19,7 @@
     <a class="brand" href="index.html"><img src="assets/classloop-icon.webp" width="36" height="36" alt="">课灵｜ClassLoop</a>
     <nav aria-label="主导航">
       <a href="#features">功能</a>
+      <a href="#packs">兴趣卡包</a>
       <a href="#pro">订阅</a>
       <a href="support/index.html">支持</a>
       <a class="nav-download" href="https://apps.apple.com/us/app/classloop-study-planner/id6762817263">下载</a>
@@ -29,9 +30,9 @@
   <main id="main">
     <section class="shell hero" aria-labelledby="hero-title">
       <div class="hero-copy">
-        <p class="kicker">个人学习助手</p>
-        <h1 id="hero-title">把学过的，<br><em>记得更久。</em></h1>
-        <p class="intro">用 ClassLoop 理清今天的任务，留出专注时间，再用记忆卡和间隔复习，把学过的知识慢慢记牢。</p>
+        <p class="kicker">无债感个人学习助手 · 3.1</p>
+        <h1 id="hero-title">每天 3 分钟，<br><em>把好奇记牢。</em></h1>
+        <p class="intro">告别红色积压欠债与繁琐制卡。3 秒领取趣味兴趣卡包，或在桌面小组件直接翻卡，配合万卡级 FSRS-5 引擎与一键导入，把想记的知识轻松留住。</p>
         <div class="hero-actions" id="download" role="group" aria-label="免费下载 ClassLoop">
           <a class="button" href="https://apps.apple.com/us/app/classloop-study-planner/id6762817263">下载 iPhone / iPad 版 <span aria-hidden="true">↗</span></a>
           <a class="button secondary" href="https://apps.apple.com/us/app/classloop-study-planner/id6762817263?platform=mac">下载 Mac 版 <span aria-hidden="true">↗</span></a>
@@ -69,9 +70,9 @@
           <p class="kicker">一次复习</p>
           <h2 id="workflow-title">先从记忆里找答案。</h2>
           <ol class="steps">
-            <li><div><h3>把材料做成卡</h3><p>手动制卡，或导入 CSV、TSV 文件。</p></div></li>
-            <li><div><h3>到期时主动回想</h3><p>先试着回答，再翻卡核对。每天从到期队列开始。</p></div></li>
-            <li><div><h3>用评分安排下一次</h3><p>回想起来有多费力？用四档自评，让排程跟着掌握程度变化。</p></div></li>
+            <li><div><h3>3 秒领卡包，或 10 秒一键导入</h3><p>直接领取精选兴趣卡包，或一键导入 Anki .apkg、Quizlet、Markdown 与 CSV/TSV，万张卡毫秒流畅。</p></div></li>
+            <li><div><h3>3 分钟无债感轻回合</h3><p>拒绝积压红字焦虑；支持在 iPhone/iPad/Mac 桌面小组件直接翻卡评分，并联动 70 天热力图。</p></div></li>
+            <li><div><h3>四档自评动态排程</h3><p>按回想费力程度四档评分，SQLite WAL + FSRS-5 引擎精准算好下一次见面时间。</p></div></li>
           </ol>
         </div>
         <figure class="review-screens">
@@ -113,6 +114,34 @@
 
     </div>
 
+    <section class="shell packs-band" id="packs" aria-labelledby="packs-title">
+      <p class="kicker">探索兴趣卡包 · .clpack</p>
+      <h2 id="packs-title">3 秒领取现成好卡，不用从零手敲。</h2>
+      <p class="section-intro">全部为 ClassLoop 原创无版权风险示例卡包（CC0 1.0），供 3.2 与即将推出的 Android 端一键拉取；查看 <a href="packs/catalog.json" style="color:var(--accent);text-decoration:underline">catalog.json</a>。</p>
+      <div class="packs-grid">
+        <article class="pack-card">
+          <div class="pack-meta"><span>好奇与思维</span><span class="pack-badge">免费</span></div>
+          <div><h3>40 个超有趣的心理学效应</h3><p>每天 3 分钟，看懂生活中的认知彩蛋与心理直觉。</p></div>
+          <div class="pack-foot"><span>40 张卡 · 3 分钟/天</span><a href="packs/curiosity-psychology-effects-v1.clpack" download>下载 .clpack</a></div>
+        </article>
+        <article class="pack-card">
+          <div class="pack-meta"><span>好奇与思维</span><span class="pack-badge">免费</span></div>
+          <div><h3>30 个宇宙与天文冷知识</h3><p>黑洞、中子星与太阳系里的奇妙物理常识。</p></div>
+          <div class="pack-foot"><span>30 张卡 · 3 分钟/天</span><a href="packs/curiosity-cosmos-facts-v1.clpack" download>下载 .clpack</a></div>
+        </article>
+        <article class="pack-card">
+          <div class="pack-meta"><span>地道外语</span><span class="pack-badge">免费</span></div>
+          <div><h3>日常高频地道英语表达 50 句</h3><p>摆脱教科书味，每天 3 分钟记住母语者真正在说的地道表达。</p></div>
+          <div class="pack-foot"><span>50 张卡 · 3 分钟/天</span><a href="packs/lang-everyday-english-50-v1.clpack" download>下载 .clpack</a></div>
+        </article>
+        <article class="pack-card">
+          <div class="pack-meta"><span>美学与人文</span><span class="pack-badge pro">Pro 精选</span></div>
+          <div><h3>名画与艺术流派速览 25 讲</h3><p>快速认出经典名画、艺术流派与画布背后的隐秘彩蛋。</p></div>
+          <div class="pack-foot"><span>25 张卡 · 3 分钟/天</span><a href="packs/culture-art-movements-25-v1.clpack" download>下载 .clpack</a></div>
+        </article>
+      </div>
+    </section>
+
     <section class="shell plans" id="pro" aria-labelledby="pro-title">
       <p class="kicker">免费版与 ClassLoop Pro</p>
       <h2 id="pro-title">日常复习，免费就能做。</h2>
@@ -121,10 +150,10 @@
         <caption class="sr-only">免费版与 ClassLoop Pro 功能对照</caption>
         <thead><tr><th scope="col">功能</th><th scope="col">免费版</th><th scope="col">Pro</th></tr></thead>
         <tbody>
-          <tr><th scope="row">记忆卡与复习</th><td>建卡组、导入卡片、到期复习与自动排程</td><td>包含免费功能，可按标签筛选或只复习遗忘过的卡</td></tr>
-          <tr><th scope="row">复习统计</th><td>到期数量、近 7 天复习次数</td><td>另可查看各卡组及单张卡的掌握情况</td></tr>
-          <tr><th scope="row">课表与专注</th><td>课表导入、任务、番茄钟与基础报告</td><td>另有学期复用、小组件、高清报告和进阶专注统计</td></tr>
-          <tr><th scope="row">外观</th><td>经典陶土、清澈蓝</td><td>另有紫罗兰、薄荷、日落和墨白主题</td></tr>
+          <tr><th scope="row">兴趣卡包与导入</th><td>免费兴趣卡包、Anki .apkg / Quizlet / Markdown / CSV 导入与无限 FSRS-5 复习</td><td>包含免费功能，另有 Pro 精选卡包、按标签筛选与薄弱卡强化</td></tr>
+          <tr><th scope="row">桌面与锁屏小组件</th><td>小号到期提醒与锁屏复习微组件</td><td>中/大号桌面直接翻卡评分、指定单个卡组与 70 天热力图小组件</td></tr>
+          <tr><th scope="row">统计与跨平台同步</th><td>到期数量、近 7 天趋势、本地备份与个人 iCloud 同步</td><td>单卡/卡组掌握度分布，以及即将推出的跨平台增量云同步</td></tr>
+          <tr><th scope="row">外观与图标</th><td>经典陶土、清澈蓝主题</td><td>另有紫罗兰、薄荷、日落、墨白主题与 6 款立体液态图标</td></tr>
         </tbody>
       </table>
       <h3 class="billing-title">Pro 购买方式</h3>
@@ -152,9 +181,9 @@
     <section class="devices-band" id="devices" aria-labelledby="devices-title">
       <div class="shell devices">
         <div class="devices-copy">
-          <p class="kicker">iPhone、iPad 与 Mac</p>
+          <p class="kicker">iPhone、iPad、Mac · Android 与云同步即将推出</p>
           <h2 id="devices-title">手边有哪台，就用哪台复习。</h2>
-          <p>路上用 iPhone 过几张卡；回到桌前，用 iPad 或 Mac 的大屏查看课表、任务与复习安排。复习卡组保存在本机，换设备请用复习备份。</p>
+          <p>路上在 iPhone 桌面小组件顺手过几张卡；回到桌前，用 iPad 或 Mac 大屏管理万张卡组。原生 Android 客户端与跨平台增量云同步正在推进中。</p>
           <p class="store-help">也可在设备上的 App Store 搜索「课灵 ClassLoop」。</p>
         </div>
         <figure class="device-gallery">

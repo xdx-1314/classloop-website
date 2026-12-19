@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light dark">
   <meta name="theme-color" content="#171614">
-  <meta name="description" content="ClassLoop is a personal learning assistant for iPhone, iPad, and Mac. Plan your day, make time to focus, and remember what you learn with flashcards and spaced review.">
-  <title>ClassLoop — Personal learning assistant</title>
+  <meta name="description" content="ClassLoop makes daily learning light and curiosity-driven: guilt-free 3-minute rounds, curated interest packs, interactive home-screen flashcard widgets & 70-day heatmaps, a 10k-card SQLite engine, and one-tap Quizlet / Markdown / Anki .apkg import. On iPhone, iPad & Mac—Android & cloud sync coming soon.">
+  <title>ClassLoop — Playful FSRS-5 Flashcards & Personal Learning Assistant</title>
   <link rel="icon" href="../assets/classloop-icon.webp" type="image/webp">
   <link rel="stylesheet" href="../landing.css">
   <script src="../home.js" defer></script>
@@ -19,6 +19,7 @@
     <a class="brand" href="index.html"><img src="../assets/classloop-icon.webp" width="36" height="36" alt="">ClassLoop</a>
     <nav aria-label="Main navigation">
       <a href="#features">Features</a>
+      <a href="#packs">Packs</a>
       <a href="#pro">Plans</a>
       <a href="support/index.html">Support</a>
       <a class="nav-download" href="https://apps.apple.com/us/app/classloop-study-planner/id6762817263">Download</a>
@@ -29,9 +30,9 @@
   <main id="main">
     <section class="shell hero" aria-labelledby="hero-title">
       <div class="hero-copy">
-        <p class="kicker">Personal learning assistant</p>
-        <h1 id="hero-title">Learn it today.<br><em>Remember it longer.</em></h1>
-        <p class="intro">Organize today’s tasks, make time to focus, and retain what you learn with flashcards and spaced review.</p>
+        <p class="kicker">Guilt-free personal learning assistant · 3.1</p>
+        <h1 id="hero-title">Three minutes a day.<br><em>Keep what sparks curiosity.</em></h1>
+        <p class="intro">Ditch red backlog guilt and tedious typing. Claim curated interest packs in 3 seconds, flip flashcards straight on your Home Screen widget, or import Quizlet, Markdown &amp; Anki .apkg into a 10k-card FSRS-5 engine.</p>
         <div class="hero-actions" id="download" role="group" aria-label="Download ClassLoop for free">
           <a class="button" href="https://apps.apple.com/us/app/classloop-study-planner/id6762817263">Download for iPhone / iPad <span aria-hidden="true">↗</span></a>
           <a class="button secondary" href="https://apps.apple.com/us/app/classloop-study-planner/id6762817263?platform=mac">Download for Mac <span aria-hidden="true">↗</span></a>
@@ -69,9 +70,9 @@
           <p class="kicker">A review session</p>
           <h2 id="workflow-title">Try to recall the answer first.</h2>
           <ol class="steps">
-            <li><div><h3>Make flashcards</h3><p>Create cards by hand or import CSV or TSV files.</p></div></li>
-            <li><div><h3>Recall when cards are due</h3><p>Try to answer before flipping the card. Start each day with the cards due for review.</p></div></li>
-            <li><div><h3>Rate your recall</h3><p>Choose one of four ratings based on how difficult the card was. ClassLoop adjusts the next review accordingly.</p></div></li>
+            <li><div><h3>Claim a pack in 3s—or import in 10s</h3><p>Grab curated Discover packs or import Anki .apkg, Quizlet, Markdown &amp; CSV/TSV with instant SQLite speed.</p></div></li>
+            <li><div><h3>Guilt-free 3-minute Gentle Flow</h3><p>Recall calmly without overdue red-badge anxiety—inside the app or straight on your Home Screen widget.</p></div></li>
+            <li><div><h3>Four ratings tune FSRS-5 &amp; heatmap</h3><p>Rate Again, Hard, Good, or Easy for millisecond SQLite commits and live 70-day heatmap streaks.</p></div></li>
           </ol>
         </div>
         <figure class="review-screens">
@@ -113,6 +114,34 @@
 
     </div>
 
+    <section class="shell packs-band" id="packs" aria-labelledby="packs-title">
+      <p class="kicker">Discover Interest Packs · .clpack</p>
+      <h2 id="packs-title">Claim ready-made packs in 3 seconds.</h2>
+      <p class="section-intro">Original, copyright-free bilingual packs (CC0 1.0) ready for ClassLoop 3.2 and upcoming Android remote import. Inspect <a href="../packs/catalog.json" style="color:var(--accent);text-decoration:underline">catalog.json</a>.</p>
+      <div class="packs-grid">
+        <article class="pack-card">
+          <div class="pack-meta"><span>Curiosity &amp; Mind</span><span class="pack-badge">Free</span></div>
+          <div><h3>40 Mind-Bending Psychology Effects</h3><p>Everyday brain quirks explained playfully in 3 min a day.</p></div>
+          <div class="pack-foot"><span>40 cards · 3 min/day</span><a href="../packs/curiosity-psychology-effects-v1.clpack" download>Download .clpack</a></div>
+        </article>
+        <article class="pack-card">
+          <div class="pack-meta"><span>Curiosity &amp; Mind</span><span class="pack-badge">Free</span></div>
+          <div><h3>30 Cosmic &amp; Astronomy Wonders</h3><p>Black holes, neutron stars &amp; weird planetary physics.</p></div>
+          <div class="pack-foot"><span>30 cards · 3 min/day</span><a href="../packs/curiosity-cosmos-facts-v1.clpack" download>Download .clpack</a></div>
+        </article>
+        <article class="pack-card">
+          <div class="pack-meta"><span>Real-Life Languages</span><span class="pack-badge">Free</span></div>
+          <div><h3>50 Real-Life Everyday English Expressions</h3><p>Natural phrases native speakers actually use—not textbook lines.</p></div>
+          <div class="pack-foot"><span>50 cards · 3 min/day</span><a href="../packs/lang-everyday-english-50-v1.clpack" download>Download .clpack</a></div>
+        </article>
+        <article class="pack-card">
+          <div class="pack-meta"><span>Art &amp; Culture</span><span class="pack-badge pro">Pro Sample</span></div>
+          <div><h3>25 Iconic Artworks &amp; Movements</h3><p>Recognize masterpieces, movements &amp; hidden studio stories.</p></div>
+          <div class="pack-foot"><span>25 cards · 3 min/day</span><a href="../packs/culture-art-movements-25-v1.clpack" download>Download .clpack</a></div>
+        </article>
+      </div>
+    </section>
+
     <section class="shell plans" id="pro" aria-labelledby="pro-title">
       <p class="kicker">Free and ClassLoop Pro</p>
       <h2 id="pro-title">Daily review is free.</h2>
@@ -121,10 +150,10 @@
         <caption class="sr-only">Compare Free and ClassLoop Pro</caption>
         <thead><tr><th scope="col">Features</th><th scope="col">Free</th><th scope="col">Pro</th></tr></thead>
         <tbody>
-          <tr><th scope="row">Flashcards and review</th><td>Create decks, import cards, and review due cards with automatic scheduling</td><td>Includes Free, plus review by tag or focus on cards you’ve forgotten</td></tr>
-          <tr><th scope="row">Review statistics</th><td>Due card count and reviews over the past 7 days</td><td>Also see mastery by deck and individual card</td></tr>
-          <tr><th scope="row">Schedule and focus</th><td>Class imports, tasks, Pomodoro timer, and basic reports</td><td>Also includes term reuse, widgets, high-resolution reports, and advanced focus statistics</td></tr>
-          <tr><th scope="row">Appearance</th><td>Classic Clay and Clear Blue</td><td>Also includes Violet, Mint, Sunset, and Ink &amp; Paper</td></tr>
+          <tr><th scope="row">Interest packs &amp; import</th><td>Free Discover packs, Anki .apkg / Quizlet / Markdown / CSV import &amp; unlimited FSRS-5</td><td>Includes Free, plus curated Pro packs, tag filters &amp; weak-card cramming</td></tr>
+          <tr><th scope="row">Home &amp; Lock widgets</th><td>Small due-count widget &amp; Lock Screen review widgets</td><td>Interactive Medium/Large flip &amp; rate widgets, deck picker &amp; 70-day heatmap widget</td></tr>
+          <tr><th scope="row">Analytics &amp; sync</th><td>Due count, 7-day trend, local lossless backups &amp; personal iCloud sync</td><td>Per-deck &amp; per-card mastery stats, plus upcoming cross-platform cloud sync</td></tr>
+          <tr><th scope="row">Appearance</th><td>Classic Clay &amp; Clear Sky themes</td><td>Violet, Mint, Sunset, Ink &amp; Paper + 6 sculpted Liquid Glass icons</td></tr>
         </tbody>
       </table>
       <h3 class="billing-title">Ways to buy Pro</h3>
@@ -152,9 +181,9 @@
     <section class="devices-band" id="devices" aria-labelledby="devices-title">
       <div class="shell devices">
         <div class="devices-copy">
-          <p class="kicker">iPhone, iPad, and Mac</p>
+          <p class="kicker">Apple Today · Android &amp; Cloud Sync Next</p>
           <h2 id="devices-title">Review wherever you are.</h2>
-          <p>Review a few cards on iPhone while you’re out. At your desk, use the larger screen on iPad or Mac for your schedule, tasks, and what’s due. Review decks stay on this device—use a review backup when you switch devices.</p>
+          <p>Flip a few cards right from your iPhone Home Screen, or organize 10k-card decks on iPad and Mac. Native Android and incremental cross-platform cloud sync are coming soon.</p>
           <p class="store-help">You can also search for “ClassLoop” in the App Store on your device.</p>
         </div>
         <figure class="device-gallery">

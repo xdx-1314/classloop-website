@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light dark">
   <meta name="theme-color" content="#171614">
-  <meta name="description" content="課靈 ClassLoop 是個人學習助手。用課表和任務安排每天的學習，用專注計時投入當下，再透過記憶卡與間隔複習鞏固所學。支援 iPhone、iPad 和 Mac。">
-  <title>課靈 ClassLoop — 個人學習助手</title>
+  <meta name="description" content="課靈 ClassLoop 讓學習變得輕鬆有趣：3 分鐘無債感輕回合、探索興趣卡包、桌面互動翻卡小工具與 70 天熱力圖、萬卡級 SQLite 引擎及 Quizlet / Markdown / Anki .apkg 一鍵匯入。支援 iPhone、iPad 與 Mac，Android 與跨平台雲同步即將推出。">
+  <title>課靈 ClassLoop — 輕鬆有趣的 FSRS-5 記憶卡與個人學習助手</title>
   <link rel="icon" href="../assets/classloop-icon.webp" type="image/webp">
   <link rel="stylesheet" href="../landing.css">
   <script src="../home.js" defer></script>
@@ -19,6 +19,7 @@
     <a class="brand" href="index.html"><img src="../assets/classloop-icon.webp" width="36" height="36" alt="">課靈｜ClassLoop</a>
     <nav aria-label="主導航">
       <a href="#features">功能</a>
+      <a href="#packs">興趣卡包</a>
       <a href="#pro">訂閱</a>
       <a href="support/index.html">支援</a>
       <a class="nav-download" href="https://apps.apple.com/us/app/classloop-study-planner/id6762817263">下載</a>
@@ -29,9 +30,9 @@
   <main id="main">
     <section class="shell hero" aria-labelledby="hero-title">
       <div class="hero-copy">
-        <p class="kicker">個人學習助手</p>
-        <h1 id="hero-title">把學過的，<br><em>記得更久。</em></h1>
-        <p class="intro">用 ClassLoop 理清今天的任務，留出專注時間，再用記憶卡和間隔複習，把學過的知識慢慢記牢。</p>
+        <p class="kicker">無債感個人學習助手 · 3.1</p>
+        <h1 id="hero-title">每天 3 分鐘，<br><em>把好奇記牢。</em></h1>
+        <p class="intro">告別紅色積壓欠債與繁瑣制卡。3 秒領取趣味興趣卡包，或在桌面小工具直接翻卡，配合萬卡級 FSRS-5 引擎與一鍵匯入，把想記的知識輕鬆留住。</p>
         <div class="hero-actions" id="download" role="group" aria-label="免費下載 ClassLoop">
           <a class="button" href="https://apps.apple.com/us/app/classloop-study-planner/id6762817263">下載 iPhone / iPad 版 <span aria-hidden="true">↗</span></a>
           <a class="button secondary" href="https://apps.apple.com/us/app/classloop-study-planner/id6762817263?platform=mac">下載 Mac 版 <span aria-hidden="true">↗</span></a>
@@ -69,9 +70,9 @@
           <p class="kicker">一次複習</p>
           <h2 id="workflow-title">先從記憶里找答案。</h2>
           <ol class="steps">
-            <li><div><h3>把材料做成卡</h3><p>手動制卡，或導入 CSV、TSV 檔案。</p></div></li>
-            <li><div><h3>到期時主動回想</h3><p>先試著回答，再翻卡核對。每天從到期隊列開始。</p></div></li>
-            <li><div><h3>用評分安排下一次</h3><p>回想起來有多費力？用四檔自評，讓排程跟著掌握程度變化。</p></div></li>
+            <li><div><h3>3 秒領卡包，或 10 秒一鍵匯入</h3><p>直接領取精選興趣卡包，或一鍵匯入 Anki .apkg、Quizlet、Markdown 與 CSV/TSV，萬張卡毫秒流暢。</p></div></li>
+            <li><div><h3>3 分鐘無債感輕回合</h3><p>拒絕積壓紅字焦慮；支援在 iPhone/iPad/Mac 桌面小工具直接翻卡評分，並聯動 70 天熱力圖。</p></div></li>
+            <li><div><h3>四檔自評動態排程</h3><p>依回想費力程度四檔評分，SQLite WAL + FSRS-5 引擎精準算好下一次見面時間。</p></div></li>
           </ol>
         </div>
         <figure class="review-screens">
@@ -113,6 +114,34 @@
 
     </div>
 
+    <section class="shell packs-band" id="packs" aria-labelledby="packs-title">
+      <p class="kicker">探索興趣卡包 · .clpack</p>
+      <h2 id="packs-title">3 秒領取現成好卡，不用從零手敲。</h2>
+      <p class="section-intro">全部為 ClassLoop 原創無版權風險範例卡包（CC0 1.0），供 3.2 與即將推出的 Android 端一鍵拉取；查看 <a href="../packs/catalog.json" style="color:var(--accent);text-decoration:underline">catalog.json</a>。</p>
+      <div class="packs-grid">
+        <article class="pack-card">
+          <div class="pack-meta"><span>好奇與思維</span><span class="pack-badge">免費</span></div>
+          <div><h3>40 個超有趣的心理學效應</h3><p>每天 3 分鐘，看懂生活中的認知彩蛋與心理直覺。</p></div>
+          <div class="pack-foot"><span>40 張卡 · 3 分鐘/天</span><a href="../packs/curiosity-psychology-effects-v1.clpack" download>下載 .clpack</a></div>
+        </article>
+        <article class="pack-card">
+          <div class="pack-meta"><span>好奇與思維</span><span class="pack-badge">免費</span></div>
+          <div><h3>30 個宇宙與天文冷知識</h3><p>黑洞、中子星與太陽系裡的奇妙物理常識。</p></div>
+          <div class="pack-foot"><span>30 張卡 · 3 分鐘/天</span><a href="../packs/curiosity-cosmos-facts-v1.clpack" download>下載 .clpack</a></div>
+        </article>
+        <article class="pack-card">
+          <div class="pack-meta"><span>道地外語</span><span class="pack-badge">免費</span></div>
+          <div><h3>日常高頻道地英語表達 50 句</h3><p>擺脫教科書味，每天 3 分鐘記住母語者真正在說的道地表達。</p></div>
+          <div class="pack-foot"><span>50 張卡 · 3 分鐘/天</span><a href="../packs/lang-everyday-english-50-v1.clpack" download>下載 .clpack</a></div>
+        </article>
+        <article class="pack-card">
+          <div class="pack-meta"><span>美學與人文</span><span class="pack-badge pro">Pro 精選</span></div>
+          <div><h3>名畫與藝術流派速覽 25 講</h3><p>快速認出經典名畫、藝術流派與畫布背後的隱秘彩蛋。</p></div>
+          <div class="pack-foot"><span>25 張卡 · 3 分鐘/天</span><a href="../packs/culture-art-movements-25-v1.clpack" download>下載 .clpack</a></div>
+        </article>
+      </div>
+    </section>
+
     <section class="shell plans" id="pro" aria-labelledby="pro-title">
       <p class="kicker">免費版與 ClassLoop Pro</p>
       <h2 id="pro-title">日常複習，免費就能做。</h2>
@@ -121,10 +150,10 @@
         <caption class="sr-only">免費版與 ClassLoop Pro 功能對照</caption>
         <thead><tr><th scope="col">功能</th><th scope="col">免費版</th><th scope="col">Pro</th></tr></thead>
         <tbody>
-          <tr><th scope="row">記憶卡與複習</th><td>建卡組、導入卡片、到期複習與自動排程</td><td>包含免費功能，可按標籤篩選或只複習遺忘過的卡</td></tr>
-          <tr><th scope="row">複習統計</th><td>到期數量、近 7 天複習次數</td><td>另可查看各卡組及單張卡的掌握情況</td></tr>
-          <tr><th scope="row">課表與專注</th><td>課表導入、任務、番茄鐘與基礎報告</td><td>另有學期復用、小工具、高解析度報告和進階專注統計</td></tr>
-          <tr><th scope="row">外觀</th><td>經典陶土、清澈藍</td><td>另有紫羅蘭、薄荷、日落和墨白主題</td></tr>
+          <tr><th scope="row">興趣卡包與匯入</th><td>免費興趣卡包、Anki .apkg / Quizlet / Markdown / CSV 匯入與無限 FSRS-5 複習</td><td>包含免費功能，另有 Pro 精選卡包、依標籤篩選與薄弱卡強化</td></tr>
+          <tr><th scope="row">桌面與鎖屏小工具</th><td>小號到期提醒與鎖屏複習微組件</td><td>中/大號桌面直接翻卡評分、指定單個卡組與 70 天熱力圖小工具</td></tr>
+          <tr><th scope="row">統計與跨平台同步</th><td>到期數量、近 7 天趨勢、本機備份與個人 iCloud 同步</td><td>單卡/卡組掌握度分佈，以及即將推出的跨平台增量雲同步</td></tr>
+          <tr><th scope="row">外觀與圖示</th><td>經典陶土、清澈藍主題</td><td>另有紫羅蘭、薄荷、日落、墨白主題與 6 款立體液態圖示</td></tr>
         </tbody>
       </table>
       <h3 class="billing-title">Pro 購買方式</h3>
@@ -152,9 +181,9 @@
     <section class="devices-band" id="devices" aria-labelledby="devices-title">
       <div class="shell devices">
         <div class="devices-copy">
-          <p class="kicker">iPhone、iPad 與 Mac</p>
+          <p class="kicker">iPhone、iPad、Mac · Android 與雲同步即將推出</p>
           <h2 id="devices-title">手邊有哪台，就用哪台複習。</h2>
-          <p>路上用 iPhone 過幾張卡；回到桌前，用 iPad 或 Mac 的大屏查看課表、任務與複習安排。複習卡組保存在本機，換裝置請用複習備份。</p>
+          <p>路上在 iPhone 桌面小工具順手過幾張卡；回到桌前，用 iPad 或 Mac 大屏管理萬張卡組。原生 Android 客戶端與跨平台增量雲同步正在推進中。</p>
           <p class="store-help">也可在裝置上的 App Store 搜索「課靈 ClassLoop」。</p>
         </div>
         <figure class="device-gallery">

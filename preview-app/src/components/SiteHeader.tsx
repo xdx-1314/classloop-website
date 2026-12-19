@@ -86,6 +86,18 @@ export function SiteHeader({ content, locale, mode, page, onNavigate, onSelectLa
                 </GlassButtonGroupItem>
                 <GlassButtonGroupItem asChild>
                   <a
+                    href="#packs"
+                    onClick={(e) => {
+                      e.preventDefault()
+                      onNavigate('home', '#packs')
+                    }}
+                    className="no-underline hover:no-underline"
+                  >
+                    <GlassSwap>{content.nav.packs}</GlassSwap>
+                  </a>
+                </GlassButtonGroupItem>
+                <GlassButtonGroupItem asChild>
+                  <a
                     href="#playground"
                     onClick={(e) => {
                       e.preventDefault()
@@ -234,6 +246,9 @@ export function SiteHeader({ content, locale, mode, page, onNavigate, onSelectLa
                 <>
                   <GlassDropdownMenuItem onSelect={() => onNavigate('home', '#features')}>
                     {content.nav.features}
+                  </GlassDropdownMenuItem>
+                  <GlassDropdownMenuItem onSelect={() => onNavigate('home', '#packs')}>
+                    {content.nav.packs}
                   </GlassDropdownMenuItem>
                   <GlassDropdownMenuItem onSelect={() => onNavigate('home', '#playground')}>
                     {content.nav.experience}

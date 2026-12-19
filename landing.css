@@ -215,6 +215,18 @@ td { color: var(--muted); }
   background: var(--surface);
 }
 .feature-copy { padding: 17px 19px 21px; }
+.packs-band { padding-block: 68px; border-bottom: 1px solid var(--line); }
+.packs-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-top: 24px; }
+.pack-card { display: flex; flex-direction: column; justify-content: space-between; gap: 14px; border: 1px solid var(--line); border-radius: 18px; padding: 20px; background: var(--surface); }
+.pack-meta { display: flex; align-items: center; justify-content: space-between; gap: 10px; font-size: 12px; color: var(--muted); }
+.pack-badge { display: inline-block; padding: 2px 9px; border-radius: 99px; font-size: 11px; font-weight: 700; border: 1px solid var(--line); }
+.pack-badge.pro { background: var(--accent); color: var(--on-accent); border-color: var(--accent); }
+.pack-card h3 { font-size: 19px; }
+.pack-foot { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-top: 12px; border-top: 1px solid var(--line); font-size: 13px; color: var(--muted); }
+.pack-foot a { color: var(--accent); font-weight: 600; }
+@media (max-width: 760px) {
+  .packs-grid { grid-template-columns: 1fr; }
+}
 @media (max-width: 480px) {
   .feature-media { height: 215px; }
 }

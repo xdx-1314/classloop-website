@@ -1,0 +1,124 @@
+{
+  "catalog_version": 1,
+  "updated_at": "2026-12-19T16:00:00Z",
+  "categories": [
+    {
+      "id": "curiosity_mind",
+      "title": {
+        "en": "Curiosity & Mind",
+        "zh-Hans": "好奇与思维",
+        "zh-Hant": "好奇與思維"
+      }
+    },
+    {
+      "id": "languages_real_life",
+      "title": {
+        "en": "Real-Life Languages",
+        "zh-Hans": "地道外语",
+        "zh-Hant": "道地外語"
+      }
+    },
+    {
+      "id": "culture_art",
+      "title": {
+        "en": "Art & Culture",
+        "zh-Hans": "美学与人文",
+        "zh-Hant": "美學與人文"
+      }
+    },
+    {
+      "id": "study_career",
+      "title": {
+        "en": "Study & Essentials",
+        "zh-Hans": "效率与核心知识",
+        "zh-Hant": "效率與核心知識"
+      }
+    }
+  ],
+  "packs": [
+    {
+      "pack_id": "curiosity-psychology-effects",
+      "version": 1,
+      "category": "curiosity_mind",
+      "download_url": "https://classloop.xindexin.top/packs/curiosity-psychology-effects-v1.clpack",
+      "sha256": "bf1eb0082fdb20af2e089fdc06150da99e8ac1d657688588fcace32734c80477",
+      "size_bytes": 18990,
+      "card_count": 40,
+      "estimated_daily_minutes": 3,
+      "is_pro": false,
+      "title": {
+        "en": "40 Mind-Bending Psychology Effects",
+        "zh-Hans": "40 个超有趣的心理学效应",
+        "zh-Hant": "40 個超有趣的心理學效應"
+      },
+      "subtitle": {
+        "en": "Everyday brain quirks explained playfully in 3 min a day.",
+        "zh-Hans": "每天 3 分钟，看懂生活中的认知彩蛋与心理直觉",
+        "zh-Hant": "每天 3 分鐘，看懂生活中的認知彩蛋與心理直覺"
+      }
+    },
+    {
+      "pack_id": "curiosity-cosmos-facts",
+      "version": 1,
+      "category": "curiosity_mind",
+      "download_url": "https://classloop.xindexin.top/packs/curiosity-cosmos-facts-v1.clpack",
+      "sha256": "3d0bfec05774a84f9b159021358ad4e0fb43a38065249b579c04e57323b543a5",
+      "size_bytes": 14750,
+      "card_count": 30,
+      "estimated_daily_minutes": 3,
+      "is_pro": false,
+      "title": {
+        "en": "30 Cosmic & Astronomy Wonders",
+        "zh-Hans": "30 个宇宙与天文冷知识",
+        "zh-Hant": "30 個宇宙與天文冷知識"
+      },
+      "subtitle": {
+        "en": "Black holes, neutron stars & weird planetary physics.",
+        "zh-Hans": "黑洞、中子星与太阳系里的奇妙物理常识",
+        "zh-Hant": "黑洞、中子星與太陽系裡的奇妙物理常識"
+      }
+    },
+    {
+      "pack_id": "lang-everyday-english-50",
+      "version": 1,
+      "category": "languages_real_life",
+      "download_url": "https://classloop.xindexin.top/packs/lang-everyday-english-50-v1.clpack",
+      "sha256": "f74dc952ebba1c367291524e2fc6494e3b8627d8a46ac684186e3c4a9e09e3a0",
+      "size_bytes": 18232,
+      "card_count": 50,
+      "estimated_daily_minutes": 3,
+      "is_pro": false,
+      "title": {
+        "en": "50 Real-Life Everyday English Expressions",
+        "zh-Hans": "日常高频地道英语表达 50 句",
+        "zh-Hant": "日常高頻道地英語表達 50 句"
+      },
+      "subtitle": {
+        "en": "Natural phrases native speakers actually use—not textbook lines.",
+        "zh-Hans": "摆脱教科书味，每天 3 分钟记住母语者真正在说的地道表达",
+        "zh-Hant": "擺脫教科書味，每天 3 分鐘記住母語者真正在說的道地表達"
+      }
+    },
+    {
+      "pack_id": "culture-art-movements-25",
+      "version": 1,
+      "category": "culture_art",
+      "download_url": "https://classloop.xindexin.top/packs/culture-art-movements-25-v1.clpack",
+      "sha256": "17de87d5e35441d85b56b869e5bbd7acd8d8f85cb62f43fbe614dd0c385afed2",
+      "size_bytes": 13349,
+      "card_count": 25,
+      "estimated_daily_minutes": 3,
+      "is_pro": true,
+      "title": {
+        "en": "25 Iconic Artworks & Movements",
+        "zh-Hans": "名画与艺术流派速览 25 讲",
+        "zh-Hant": "名畫與藝術流派速覽 25 講"
+      },
+      "subtitle": {
+        "en": "Recognize masterpieces, movements & hidden studio stories.",
+        "zh-Hans": "快速认出经典名画、艺术流派与画布背后的隐秘彩蛋",
+        "zh-Hant": "快速認出經典名畫、藝術流派與畫布背後的隱秘彩蛋"
+      }
+    }
+  ]
+}
