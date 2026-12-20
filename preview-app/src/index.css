@@ -74,25 +74,25 @@ h1, h2, h3, h4 {
 }
 
 h1 {
-  font-size: clamp(52px, 5.8vw, 88px);
-  letter-spacing: -0.075em;
+  font-size: clamp(34px, 4.1vw, 56px);
+  letter-spacing: -0.045em;
   font-weight: 760;
-  line-height: 1.04;
+  line-height: 1.14;
 }
 
 h1 em {
   font-style: normal;
   color: var(--accent);
-  white-space: nowrap;
+  white-space: normal;
 }
 
 :lang(en) h1,
 :lang(de) h1,
 :lang(id) h1,
 :lang(vi) h1 {
-  font-size: clamp(38px, 4.1vw, 58px);
-  letter-spacing: -0.04em;
-  line-height: 1.08;
+  font-size: clamp(32px, 3.7vw, 50px);
+  letter-spacing: -0.035em;
+  line-height: 1.12;
 }
 
 :lang(en) h1 em,
@@ -205,9 +205,9 @@ p {
 }
 
 .intro {
-  font-size: clamp(16px, 1.5vw, 20px);
-  max-width: 22em;
-  margin-top: 24px;
+  font-size: clamp(16px, 1.45vw, 19px);
+  max-width: 28em;
+  margin-top: 22px;
 }
 
 .hero-stage {
@@ -262,8 +262,12 @@ figcaption {
   text-align: right;
 }
 
-.curve-band {
+.playground-band {
   border-bottom: 1px solid var(--line);
+}
+
+.curve-band {
+  position: relative;
 }
 
 .curve-ambient {
@@ -737,7 +741,7 @@ td {
     bottom: 6%;
   }
   h1 {
-    font-size: clamp(44px, 6vw, 62px);
+    font-size: clamp(32px, 5.2vw, 48px);
   }
 }
 

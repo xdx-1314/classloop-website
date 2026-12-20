@@ -79,6 +79,18 @@ export function SiteHeader({ content, locale, mode, page, onNavigate, onSelectLa
               <GlassButtonGroup size="md" material="clear" tint={0.28} aria-label={content.navAriaLabel}>
                 <GlassButtonGroupItem asChild>
                   <a
+                    href="#playground"
+                    onClick={(e) => {
+                      e.preventDefault()
+                      onNavigate('home', '#playground')
+                    }}
+                    className="no-underline hover:no-underline"
+                  >
+                    <GlassSwap>{content.nav.experience}</GlassSwap>
+                  </a>
+                </GlassButtonGroupItem>
+                <GlassButtonGroupItem asChild>
+                  <a
                     href="#features"
                     onClick={(e) => {
                       e.preventDefault()
@@ -99,18 +111,6 @@ export function SiteHeader({ content, locale, mode, page, onNavigate, onSelectLa
                     className="no-underline hover:no-underline"
                   >
                     <GlassSwap>{content.nav.packs}</GlassSwap>
-                  </a>
-                </GlassButtonGroupItem>
-                <GlassButtonGroupItem asChild>
-                  <a
-                    href="#playground"
-                    onClick={(e) => {
-                      e.preventDefault()
-                      onNavigate('home', '#playground')
-                    }}
-                    className="no-underline hover:no-underline"
-                  >
-                    <GlassSwap>{content.nav.experience}</GlassSwap>
                   </a>
                 </GlassButtonGroupItem>
                 <GlassButtonGroupItem asChild>
@@ -288,14 +288,14 @@ export function SiteHeader({ content, locale, mode, page, onNavigate, onSelectLa
                 <span>{content.nav.menu}</span>
               </GlassDropdownMenuTrigger>
               <GlassDropdownMenuContent align="end" className="min-w-44 language-menu-panel">
+                <GlassDropdownMenuItem onSelect={() => onNavigate('home', '#playground')} className="h-9 text-[14px]">
+                  {content.nav.experience}
+                </GlassDropdownMenuItem>
                 <GlassDropdownMenuItem onSelect={() => onNavigate('home', '#features')} className="h-9 text-[14px]">
                   {content.nav.features}
                 </GlassDropdownMenuItem>
                 <GlassDropdownMenuItem onSelect={() => onNavigate('home', '#packs')} className="h-9 text-[14px]">
                   {content.nav.packs}
-                </GlassDropdownMenuItem>
-                <GlassDropdownMenuItem onSelect={() => onNavigate('home', '#playground')} className="h-9 text-[14px]">
-                  {content.nav.experience}
                 </GlassDropdownMenuItem>
                 <GlassDropdownMenuItem onSelect={() => onNavigate('home', '#customize')} className="h-9 text-[14px]">
                   {content.nav.customize}

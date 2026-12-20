@@ -195,7 +195,7 @@ export function HomePage({ content, locale, mode, activeThemeId, onSelectTheme, 
               <div className="stage-line" aria-hidden="true" />
               <img
                 className="hero-home"
-                src={`/assets/screens/${screenLang}/today.webp`}
+                src={`/assets/screens/${screenLang}/widgets.webp`}
                 width={660}
                 height={1434}
                 alt={home.heroHomeAlt}
@@ -233,9 +233,81 @@ export function HomePage({ content, locale, mode, activeThemeId, onSelectTheme, 
         </div>
       </section>
 
-      <div className="review-content" id="features">
-        {/* 2. Interactive FSRS-5 Memory Curve Lab — aligned equal-height dual panels */}
-        <section className="curve-band relative overflow-x-clip" aria-labelledby="curve-title">
+      <div className="review-content">
+        {/* 2. Screen 2: Active Recall Workflow & Live Flashcard Playground — try flipping first */}
+        <section className="playground-band relative overflow-x-clip" id="playground" aria-labelledby="workflow-title">
+          <div className="glass-grid-paper opacity-75" aria-hidden="true" />
+          <div
+            aria-hidden="true"
+            className="glass-orb-clay absolute top-1/2 right-[12%] h-72 w-80 -translate-y-1/2 rounded-full"
+          />
+          <div className="shell workflow relative z-10">
+            <div>
+              <p className="kicker">{home.workflowKicker}</p>
+              <h2 id="workflow-title">{home.workflowTitle}</h2>
+              <ol className="steps">
+                {home.steps.map((step) => (
+                  <li key={step.title}>
+                    <div>
+                      <h3>{step.title}</h3>
+                      <p>{step.body}</p>
+                    </div>
+                  </li>
+                ))}
+              </ol>
+            </div>
+
+            <div className="flex flex-col gap-4">
+              <div className="flex justify-center sm:justify-end">
+                <GlassTabs
+                  aria-label={home.workflowTitle}
+                  value={playgroundTab}
+                  onValueChange={(next) => setPlaygroundTab(next as 'demo' | 'screens')}
+                  size="sm"
+                  options={[
+                    { value: 'demo', label: home.playground.tabDemo },
+                    { value: 'screens', label: home.playground.tabScreens },
+                  ]}
+                />
+              </div>
+
+              {playgroundTab === 'demo' ? (
+                <FlashcardPlayground
+                  content={content}
+                  locale={locale}
+                  targetRetention={targetRetention}
+                  accentHex={paperAccentHex}
+                  onAccentHex={prefersDark ? activeTheme.darkOnAccent : '#fffaf5'}
+                />
+              ) : (
+                <GlassCard tint={prefersDark ? 0.56 : 0.72} blur={4} className="review-screens rounded-[26px] p-4 sm:p-8">
+                  <figure className="m-0">
+                    <div className="review-screen-pair">
+                      <img
+                        src={`/assets/screens/${screenLang}/review-home.webp`}
+                        width={660}
+                        height={1434}
+                        alt={home.reviewEnglishAlt}
+                        loading="lazy"
+                      />
+                      <img
+                        src={`/assets/screens/${screenLang}/review-card.webp`}
+                        width={660}
+                        height={1434}
+                        alt={home.reviewCardAlt}
+                        loading="lazy"
+                      />
+                    </div>
+                    <figcaption>{home.reviewCaption}</figcaption>
+                  </figure>
+                </GlassCard>
+              )}
+            </div>
+          </div>
+        </section>
+
+        {/* 3. Screen 3: The Science Behind It — Interactive FSRS-5 Memory Curve Lab */}
+        <section className="curve-band relative overflow-x-clip" id="features" aria-labelledby="curve-title">
           <div className="glass-grid-paper" aria-hidden="true" />
           <div className="curve-ambient" aria-hidden="true" />
           <div className="shell curve-layout relative z-10">
@@ -314,78 +386,6 @@ export function HomePage({ content, locale, mode, activeThemeId, onSelectTheme, 
                   </div>
                 </figure>
               </div>
-            </div>
-          </div>
-        </section>
-
-        {/* 3. Active Recall Workflow & Live Flashcard Playground */}
-        <section className="relative overflow-x-clip" id="playground" aria-labelledby="workflow-title">
-          <div className="glass-grid-paper opacity-75" aria-hidden="true" />
-          <div
-            aria-hidden="true"
-            className="glass-orb-clay absolute top-1/2 right-[12%] h-72 w-80 -translate-y-1/2 rounded-full"
-          />
-          <div className="shell workflow relative z-10">
-            <div>
-              <p className="kicker">{home.workflowKicker}</p>
-              <h2 id="workflow-title">{home.workflowTitle}</h2>
-              <ol className="steps">
-                {home.steps.map((step) => (
-                  <li key={step.title}>
-                    <div>
-                      <h3>{step.title}</h3>
-                      <p>{step.body}</p>
-                    </div>
-                  </li>
-                ))}
-              </ol>
-            </div>
-
-            <div className="flex flex-col gap-4">
-              <div className="flex justify-center sm:justify-end">
-                <GlassTabs
-                  aria-label={home.workflowTitle}
-                  value={playgroundTab}
-                  onValueChange={(next) => setPlaygroundTab(next as 'demo' | 'screens')}
-                  size="sm"
-                  options={[
-                    { value: 'demo', label: home.playground.tabDemo },
-                    { value: 'screens', label: home.playground.tabScreens },
-                  ]}
-                />
-              </div>
-
-              {playgroundTab === 'demo' ? (
-                <FlashcardPlayground
-                  content={content}
-                  locale={locale}
-                  targetRetention={targetRetention}
-                  accentHex={paperAccentHex}
-                  onAccentHex={prefersDark ? activeTheme.darkOnAccent : '#fffaf5'}
-                />
-              ) : (
-                <GlassCard tint={prefersDark ? 0.56 : 0.72} blur={4} className="review-screens rounded-[26px] p-4 sm:p-8">
-                  <figure className="m-0">
-                    <div className="review-screen-pair">
-                      <img
-                        src={`/assets/screens/${screenLang}/review-home.webp`}
-                        width={660}
-                        height={1434}
-                        alt={home.reviewEnglishAlt}
-                        loading="lazy"
-                      />
-                      <img
-                        src={`/assets/screens/${screenLang}/review-card.webp`}
-                        width={660}
-                        height={1434}
-                        alt={home.reviewCardAlt}
-                        loading="lazy"
-                      />
-                    </div>
-                    <figcaption>{home.reviewCaption}</figcaption>
-                  </figure>
-                </GlassCard>
-              )}
             </div>
           </div>
         </section>
