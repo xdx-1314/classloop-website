@@ -191,8 +191,8 @@ export function SiteHeader({ content, locale, mode, page, onNavigate, onSelectLa
               <GlassSwap>{currentLangLabel}</GlassSwap>
               <ChevronDown className="size-3.5 opacity-65" />
             </GlassDropdownMenuTrigger>
-            <GlassDropdownMenuContent align="end" className="min-w-48 max-h-[72vh] overflow-y-auto language-menu-panel">
-              <GlassDropdownMenuItem onSelect={() => onSelectLanguage('auto')} className="justify-between">
+            <GlassDropdownMenuContent align="end" className="min-w-48 language-menu-panel">
+              <GlassDropdownMenuItem onSelect={() => onSelectLanguage('auto')} className="h-9 justify-between text-[14px]">
                 <span>{content.languageOptions.auto}</span>
                 {selectedMode === 'auto' && <Check className="size-4 opacity-80" />}
               </GlassDropdownMenuItem>
@@ -204,7 +204,7 @@ export function SiteHeader({ content, locale, mode, page, onNavigate, onSelectLa
                     key={item.value}
                     lang={item.langAttr}
                     onSelect={() => onSelectLanguage(item.value)}
-                    className="justify-between"
+                    className="h-9 justify-between text-[14px]"
                   >
                     <span>{item.label}</span>
                     {active && <Check className="size-4 opacity-80" />}
@@ -215,8 +215,8 @@ export function SiteHeader({ content, locale, mode, page, onNavigate, onSelectLa
           </GlassDropdownMenu>
         </nav>
 
-        {/* Mobile single-row navigation (< 768px) */}
-        <nav aria-label={content.navAriaLabel} className="flex shrink-0 items-center gap-2 md:hidden">
+        {/* Mobile single-row navigation (< 768px): separate Globe language menu & Nav menu so neither overflows */}
+        <nav aria-label={content.navAriaLabel} className="flex shrink-0 items-center gap-1.5 md:hidden">
           {isHome ? (
             <GlassButton
               asChild
@@ -250,50 +250,25 @@ export function SiteHeader({ content, locale, mode, page, onNavigate, onSelectLa
 
           <GlassDropdownMenu>
             <GlassDropdownMenuTrigger
-              aria-label={content.nav.menu}
-              className="h-8 gap-1.5 px-3 text-[13px] font-medium"
+              aria-label={content.languageAriaLabel}
+              className="h-8 gap-1 px-2.5 text-[13px] font-medium"
             >
-              <Menu className="size-4 opacity-85" />
-              <span>{content.nav.menu}</span>
+              <Globe className="size-4 opacity-85" />
             </GlassDropdownMenuTrigger>
-            <GlassDropdownMenuContent align="end" className="min-w-52 max-h-[75vh] overflow-y-auto language-menu-panel">
-              {isHome && (
-                <>
-                  <GlassDropdownMenuItem onSelect={() => onNavigate('home', '#features')}>
-                    {content.nav.features}
-                  </GlassDropdownMenuItem>
-                  <GlassDropdownMenuItem onSelect={() => onNavigate('home', '#packs')}>
-                    {content.nav.packs}
-                  </GlassDropdownMenuItem>
-                  <GlassDropdownMenuItem onSelect={() => onNavigate('home', '#playground')}>
-                    {content.nav.experience}
-                  </GlassDropdownMenuItem>
-                  <GlassDropdownMenuItem onSelect={() => onNavigate('home', '#customize')}>
-                    {content.nav.customize}
-                  </GlassDropdownMenuItem>
-                  <GlassDropdownMenuItem onSelect={() => onNavigate('home', '#pro')}>
-                    {content.nav.plans}
-                  </GlassDropdownMenuItem>
-                  <GlassDropdownMenuItem onSelect={() => onNavigate('home', '#faq')}>
-                    {content.nav.faq}
-                  </GlassDropdownMenuItem>
-                  <GlassDropdownMenuItem onSelect={() => onNavigate('support')}>
-                    {content.nav.support}
-                  </GlassDropdownMenuItem>
-                  <GlassDropdownMenuSeparator />
-                </>
-              )}
-              <div className="px-3 py-1 text-[11px] font-semibold tracking-wider text-white/60 uppercase">
-                {content.nav.languageSection}
-              </div>
-              {langItems.map((item) => {
+            <GlassDropdownMenuContent align="end" className="min-w-44 language-menu-panel">
+              <GlassDropdownMenuItem onSelect={() => onSelectLanguage('auto')} className="h-9 justify-between text-[14px]">
+                <span>{content.languageOptions.auto}</span>
+                {selectedMode === 'auto' && <Check className="size-4 opacity-80" />}
+              </GlassDropdownMenuItem>
+              <GlassDropdownMenuSeparator />
+              {langItems.slice(1).map((item) => {
                 const active = selectedMode === item.value
                 return (
                   <GlassDropdownMenuItem
                     key={item.value}
                     lang={item.langAttr}
                     onSelect={() => onSelectLanguage(item.value)}
-                    className="justify-between"
+                    className="h-9 justify-between text-[14px]"
                   >
                     <span>{item.label}</span>
                     {active && <Check className="size-4 opacity-80" />}
@@ -302,6 +277,41 @@ export function SiteHeader({ content, locale, mode, page, onNavigate, onSelectLa
               })}
             </GlassDropdownMenuContent>
           </GlassDropdownMenu>
+
+          {isHome && (
+            <GlassDropdownMenu>
+              <GlassDropdownMenuTrigger
+                aria-label={content.nav.menu}
+                className="h-8 gap-1.5 px-2.5 text-[13px] font-medium"
+              >
+                <Menu className="size-4 opacity-85" />
+                <span>{content.nav.menu}</span>
+              </GlassDropdownMenuTrigger>
+              <GlassDropdownMenuContent align="end" className="min-w-44 language-menu-panel">
+                <GlassDropdownMenuItem onSelect={() => onNavigate('home', '#features')} className="h-9 text-[14px]">
+                  {content.nav.features}
+                </GlassDropdownMenuItem>
+                <GlassDropdownMenuItem onSelect={() => onNavigate('home', '#packs')} className="h-9 text-[14px]">
+                  {content.nav.packs}
+                </GlassDropdownMenuItem>
+                <GlassDropdownMenuItem onSelect={() => onNavigate('home', '#playground')} className="h-9 text-[14px]">
+                  {content.nav.experience}
+                </GlassDropdownMenuItem>
+                <GlassDropdownMenuItem onSelect={() => onNavigate('home', '#customize')} className="h-9 text-[14px]">
+                  {content.nav.customize}
+                </GlassDropdownMenuItem>
+                <GlassDropdownMenuItem onSelect={() => onNavigate('home', '#pro')} className="h-9 text-[14px]">
+                  {content.nav.plans}
+                </GlassDropdownMenuItem>
+                <GlassDropdownMenuItem onSelect={() => onNavigate('home', '#faq')} className="h-9 text-[14px]">
+                  {content.nav.faq}
+                </GlassDropdownMenuItem>
+                <GlassDropdownMenuItem onSelect={() => onNavigate('support')} className="h-9 text-[14px]">
+                  {content.nav.support}
+                </GlassDropdownMenuItem>
+              </GlassDropdownMenuContent>
+            </GlassDropdownMenu>
+          )}
         </nav>
       </div>
     </header>

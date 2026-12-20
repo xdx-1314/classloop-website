@@ -432,9 +432,33 @@ figcaption {
 }
 
 .flashcard-stage-card {
-  color-scheme: dark;
-  --ink: #f6f2ea;
-  --muted: #ccc4b8;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  box-shadow: 0 18px 42px var(--shadow);
+}
+
+.flashcard-surface {
+  background: #ffffff;
+  border-color: #dfd7cc;
+  box-shadow: 0 6px 20px rgba(36, 26, 18, 0.06);
+}
+
+.flashcard-surface.flashcard-revealed {
+  background: #fffdf9;
+  border-color: var(--accent);
+  box-shadow: 0 10px 26px rgba(36, 26, 18, 0.1);
+}
+
+@media (prefers-color-scheme: dark) {
+  .flashcard-surface {
+    background: #1b1815;
+    border-color: #463c33;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+  }
+  .flashcard-surface.flashcard-revealed {
+    background: #231e19;
+    border-color: var(--accent);
+  }
 }
 
 .feature-media {

@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { CheckCircle2, Eye, RotateCcw, Sparkles } from 'lucide-react'
 
-import { GlassButton, GlassCard, GlassSwap, followGlass } from '@/components/liquid-glass'
+import { GlassButton, GlassSwap, followGlass } from '@/components/liquid-glass'
 import type { Locale, LocaleContent } from '@/data/locales'
 
 interface FlashcardPlaygroundProps {
@@ -101,7 +101,7 @@ export function FlashcardPlayground({
 
   return (
     <div ref={containerRef} className="flashcard-playground-wrap">
-      <GlassCard tint={0.62} blur={5} className="flashcard-stage-card rounded-[26px] p-5 sm:p-7">
+      <div className="flashcard-stage-card rounded-[26px] p-5 sm:p-7">
         {completed ? (
           <div className="flex min-h-[300px] flex-col items-center justify-center gap-4 text-center">
             <div
@@ -127,7 +127,7 @@ export function FlashcardPlayground({
         ) : (
           <div className="flex flex-col gap-5">
             <div className="flex flex-wrap items-center justify-between gap-2 text-[12px] font-semibold">
-              <span className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-black/15 px-3 py-1 text-[var(--ink)] dark:bg-white/10">
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-[var(--line)] bg-[var(--tint)] px-3 py-1 text-[var(--ink)]">
                 <Sparkles className="size-3.5" style={{ color: accentHex }} aria-hidden="true" />
                 <GlassSwap>{currentCard.tag}</GlassSwap>
               </span>
@@ -141,9 +141,7 @@ export function FlashcardPlayground({
               onClick={() => setRevealed((prev) => !prev)}
               aria-expanded={revealed}
               className={`flashcard-surface group relative flex min-h-[198px] w-full cursor-pointer flex-col justify-between rounded-[20px] border p-5 text-left transition-all duration-300 ${
-                revealed
-                  ? 'flashcard-revealed border-white/25 bg-black/25 shadow-lg'
-                  : 'border-white/15 bg-black/15 hover:border-white/25'
+                revealed ? 'flashcard-revealed' : 'hover:border-[var(--accent)]'
               }`}
             >
               <span className="text-[11px] font-bold tracking-wider uppercase" style={{ color: accentHex }}>
@@ -155,7 +153,7 @@ export function FlashcardPlayground({
                   {revealed ? currentCard.answer : currentCard.question}
                 </p>
                 {revealed && (
-                  <p className="border-t border-white/10 pt-2.5 text-[13px] text-[var(--muted)]">
+                  <p className="border-t border-[var(--line)] pt-2.5 text-[13px] text-[var(--muted)]">
                     {currentCard.question}
                   </p>
                 )}
@@ -186,14 +184,11 @@ export function FlashcardPlayground({
                 <p className="text-[12px] font-medium text-[var(--muted)]">{playground.ratePrompt}</p>
                 <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
                   {playground.ratings.map((rating) => (
-                    <GlassButton
+                    <button
                       key={rating.id}
                       type="button"
-                      material="clear"
-                      tint={0.34}
-                      size="md"
                       onClick={handleRate}
-                      className="h-auto w-full flex-col gap-0.5 py-2"
+                      className="flex cursor-pointer flex-col items-center justify-center gap-0.5 rounded-[14px] border border-[var(--line)] bg-[var(--tint)] px-3 py-2.5 text-[var(--ink)] transition-all hover:border-[var(--accent)] hover:shadow-sm active:scale-[0.98]"
                     >
                       <span className="flex items-center gap-1.5 text-[13px] font-bold">
                         <span
@@ -203,17 +198,17 @@ export function FlashcardPlayground({
                         />
                         {rating.label}
                       </span>
-                      <span className="text-[11px] font-medium opacity-75 tabular-nums">
+                      <span className="text-[11px] font-medium text-[var(--muted)] tabular-nums">
                         {formatInterval(rating.id, targetRetention, locale)}
                       </span>
-                    </GlassButton>
+                    </button>
                   ))}
                 </div>
               </div>
             )}
           </div>
         )}
-      </GlassCard>
+      </div>
     </div>
   )
 }
