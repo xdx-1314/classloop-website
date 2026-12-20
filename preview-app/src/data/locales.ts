@@ -6,10 +6,56 @@ export type PageKind = 'home' | 'support' | 'privacy' | 'terms'
 
 export const SUPPORTED_LOCALES: readonly Locale[] = ['zh-CN', 'zh-Hant', 'en', 'ja', 'ko', 'de', 'id', 'vi'] as const
 
+export const APP_STORE_ID = 'id6762817263'
 export const APP_STORE_URL = 'https://apps.apple.com/us/app/classloop-study-planner/id6762817263'
 export const APP_STORE_MAC_URL = 'https://apps.apple.com/us/app/classloop-study-planner/id6762817263?platform=mac'
 export const APPLE_EULA_URL = 'https://www.apple.com/legal/internet-services/itunes/dev/stdeula/'
 export const SUPPORT_EMAIL = 'Pitbullgej@outlook.com'
+
+const STOREFRONT_BY_LOCALE: Record<Locale, string> = {
+  'zh-CN': 'us', // Overseas storefront (App is published outside Mainland China)
+  'zh-Hant': 'tw',
+  en: 'us',
+  ja: 'jp',
+  ko: 'kr',
+  de: 'de',
+  id: 'id',
+  vi: 'vn',
+}
+
+export function getAppStoreUrl(locale: Locale, platform: 'ios' | 'mac' = 'ios'): string {
+  const storefront = STOREFRONT_BY_LOCALE[locale] ?? 'us'
+  const base = `https://apps.apple.com/${storefront}/app/classloop-study-planner/${APP_STORE_ID}`
+  return platform === 'mac' ? `${base}?platform=mac` : base
+}
+
+export function getNativeAppStoreUrl(locale: Locale, platform: 'ios' | 'mac' = 'ios'): string {
+  const storefront = STOREFRONT_BY_LOCALE[locale] ?? 'us'
+  if (platform === 'mac') {
+    return `macappstore://apps.apple.com/${storefront}/app/${APP_STORE_ID}`
+  }
+  return `itms-apps://apps.apple.com/${storefront}/app/${APP_STORE_ID}`
+}
+
+export function handleAppStoreClick(
+  event: { preventDefault: () => void },
+  locale: Locale,
+  platform: 'ios' | 'mac' = 'ios',
+): void {
+  if (typeof navigator === 'undefined' || typeof window === 'undefined') return
+  const ua = navigator.userAgent || ''
+  const isIOS = /iPhone|iPad|iPod/i.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1)
+  const isMac = /Macintosh|Mac OS X/i.test(ua) && !isIOS
+  if (isIOS) {
+    event.preventDefault()
+    window.location.href = getNativeAppStoreUrl(locale, 'ios')
+    return
+  }
+  if (isMac) {
+    event.preventDefault()
+    window.location.href = getNativeAppStoreUrl(locale, platform === 'mac' ? 'mac' : 'ios')
+  }
+}
 
 export interface PlaygroundCard {
   id: string
@@ -509,7 +555,7 @@ export const LOCALES: Record<Locale, LocaleContent> = {
       devicesKicker: 'Apple 全家桶 · Android & 云同步演进中',
       devicesTitle: '手边有哪台，就用哪台学。',
       devicesBody: '现在就能在 iPhone 桌面顺手翻几张卡，回到桌前用 iPad 或 Mac 大屏批量整理万张卡组。接下来我们正在构建原生 Android 客户端与跨平台增量云同步，让 Apple、Android 与桌面端无缝续学。',
-      devicesStoreHelp: '可在 App Store 搜索「课灵 ClassLoop」获取 iPhone / iPad / Mac 版本。',
+      devicesStoreHelp: '目前仅上架海外 App Store，可在海外区 App Store 搜索「课灵 ClassLoop」获取 iPhone / iPad / Mac 版本。',
       deviceMacAlt: 'Mac 上的 ClassLoop 今日与侧边栏界面',
       deviceIpadAlt: 'iPad 上的 ClassLoop 分栏今日界面',
       deviceIphoneAlt: 'iPhone 上的 ClassLoop 复习工作台界面',

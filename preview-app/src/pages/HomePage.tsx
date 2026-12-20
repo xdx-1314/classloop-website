@@ -13,7 +13,7 @@ import {
   GlassAccordionItem,
   GlassAccordionTrigger,
 } from '@/components/liquid-glass/glass-accordion'
-import { APP_STORE_MAC_URL, APP_STORE_URL, type LanguageMode, type Locale, type LocaleContent, type PageKind } from '@/data/locales'
+import { getAppStoreUrl, handleAppStoreClick, type LanguageMode, type Locale, type LocaleContent, type PageKind } from '@/data/locales'
 import { type AppIconId, type ThemeId, getThemeConfig } from '@/data/themes'
 import { buildPath } from '@/lib/router'
 
@@ -141,7 +141,12 @@ export function HomePage({ content, locale, mode, activeThemeId, onSelectTheme, 
                 style={{ backgroundColor: activeTheme.darkAccent, color: activeTheme.darkOnAccent }}
                 className="no-underline hover:no-underline"
               >
-                <a href={APP_STORE_URL} target="_blank" rel="noreferrer">
+                <a
+                  href={getAppStoreUrl(locale, 'ios')}
+                  target="_blank"
+                  rel="noreferrer"
+                  onClick={(e) => handleAppStoreClick(e, locale, 'ios')}
+                >
                   {home.downloadIos}
                 </a>
               </GlassButton>
@@ -153,7 +158,12 @@ export function HomePage({ content, locale, mode, activeThemeId, onSelectTheme, 
                 icon={<ArrowUpRight className="size-4" aria-hidden="true" />}
                 className="no-underline hover:no-underline"
               >
-                <a href={APP_STORE_MAC_URL} target="_blank" rel="noreferrer">
+                <a
+                  href={getAppStoreUrl(locale, 'mac')}
+                  target="_blank"
+                  rel="noreferrer"
+                  onClick={(e) => handleAppStoreClick(e, locale, 'mac')}
+                >
                   {home.downloadMac}
                 </a>
               </GlassButton>
@@ -618,7 +628,12 @@ export function HomePage({ content, locale, mode, activeThemeId, onSelectTheme, 
               style={{ backgroundColor: activeTheme.darkAccent, color: activeTheme.darkOnAccent }}
               className="no-underline hover:no-underline"
             >
-              <a href={APP_STORE_URL} target="_blank" rel="noreferrer">
+              <a
+                href={getAppStoreUrl(locale, 'ios')}
+                target="_blank"
+                rel="noreferrer"
+                onClick={(e) => handleAppStoreClick(e, locale, 'ios')}
+              >
                 {`${activePlan.name} · ${activePlan.price}${activePlan.period}`}
               </a>
             </GlassButton>

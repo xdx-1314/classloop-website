@@ -9,7 +9,7 @@ import {
   GlassDropdownMenuSeparator,
   GlassDropdownMenuTrigger,
 } from '@/components/liquid-glass/glass-dropdown-menu'
-import { APP_STORE_URL, type LanguageMode, type Locale, type LocaleContent, type PageKind } from '@/data/locales'
+import { getAppStoreUrl, handleAppStoreClick, type LanguageMode, type Locale, type LocaleContent, type PageKind } from '@/data/locales'
 import { buildPath, detectDeviceLanguage } from '@/lib/router'
 
 interface SiteHeaderProps {
@@ -158,7 +158,12 @@ export function SiteHeader({ content, locale, mode, page, onNavigate, onSelectLa
                 size="md"
                 className="no-underline hover:no-underline"
               >
-                <a href={APP_STORE_URL} target="_blank" rel="noreferrer">
+                <a
+                  href={getAppStoreUrl(locale, 'ios')}
+                  target="_blank"
+                  rel="noreferrer"
+                  onClick={(e) => handleAppStoreClick(e, locale, 'ios')}
+                >
                   {content.nav.download}
                 </a>
               </GlassButton>
@@ -220,7 +225,12 @@ export function SiteHeader({ content, locale, mode, page, onNavigate, onSelectLa
               size="sm"
               className="no-underline hover:no-underline"
             >
-              <a href={APP_STORE_URL} target="_blank" rel="noreferrer">
+              <a
+                href={getAppStoreUrl(locale, 'ios')}
+                target="_blank"
+                rel="noreferrer"
+                onClick={(e) => handleAppStoreClick(e, locale, 'ios')}
+              >
                 {content.nav.download}
               </a>
             </GlassButton>
