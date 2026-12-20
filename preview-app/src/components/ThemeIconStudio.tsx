@@ -31,24 +31,25 @@ export function ThemeIconStudio({
   const studioRef = useRef<HTMLDivElement>(null)
   const activeTheme = getThemeConfig(activeThemeId)
   const activeIcon = getAppIconConfig(activeIconId)
-  const isZh = locale === 'zh-CN' || locale === 'zh-Hant'
-  const localizedThemeScreens: Record<ThemeId, string> = isZh
-    ? {
-        clay: '/assets/screens/zh/today.webp',
-        sky: '/assets/plan-sky.webp',
-        violet: '/assets/review-violet.webp',
-        mint: '/assets/screens/zh/widgets.webp',
-        sunset: '/assets/feature-focus.webp',
-        obsidian: '/assets/screens/zh/review-card.webp',
-      }
-    : {
-        clay: '/assets/screens/en/today.webp',
-        sky: '/assets/screens/en/plan.webp',
-        violet: '/assets/screens/en/review-home.webp',
-        mint: '/assets/screens/en/widgets.webp',
-        sunset: '/assets/screens/en/review-card.webp',
-        obsidian: '/assets/screens/en/review-card.webp',
-      }
+  const screenLang = locale === 'zh-CN' ? 'zh' : locale
+  const localizedThemeScreens: Record<ThemeId, string> =
+    locale === 'zh-CN'
+      ? {
+          clay: '/assets/screens/zh/today.webp',
+          sky: '/assets/plan-sky.webp',
+          violet: '/assets/review-violet.webp',
+          mint: '/assets/screens/zh/widgets.webp',
+          sunset: '/assets/feature-focus.webp',
+          obsidian: '/assets/screens/zh/review-card.webp',
+        }
+      : {
+          clay: `/assets/screens/${screenLang}/today.webp`,
+          sky: `/assets/screens/${screenLang}/plan.webp`,
+          violet: `/assets/screens/${screenLang}/review-home.webp`,
+          mint: `/assets/screens/${screenLang}/widgets.webp`,
+          sunset: `/assets/screens/${screenLang}/review-card.webp`,
+          obsidian: `/assets/screens/${screenLang}/review-card.webp`,
+        }
   const previewScreenSrc = localizedThemeScreens[activeThemeId] ?? activeTheme.previewScreen
 
   useEffect(() => {

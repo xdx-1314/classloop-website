@@ -40,7 +40,7 @@ export function HomePage({ content, locale, mode, activeThemeId, onSelectTheme, 
 
   const activeTheme = getThemeConfig(activeThemeId)
   const paperAccentHex = prefersDark ? activeTheme.darkAccent : activeTheme.lightAccent
-  const screenLang = locale === 'zh-CN' || locale === 'zh-Hant' ? 'zh' : 'en'
+  const screenLang = locale === 'zh-CN' ? 'zh' : locale
   const toolScreenFiles = ['review-home.webp', 'widgets.webp', 'today.webp', 'plan.webp'] as const
 
   useEffect(() => {
