@@ -5,7 +5,7 @@ import { DiscoverPacksSection } from '@/components/DiscoverPacksSection'
 import { FlashcardPlayground } from '@/components/FlashcardPlayground'
 import { MemoryCurveCanvas } from '@/components/MemoryCurveCanvas'
 import { ThemeIconStudio } from '@/components/ThemeIconStudio'
-import { GlassBadge, GlassButton, GlassCard, GlassSwap, GlassTabs, followGlass } from '@/components/liquid-glass'
+import { GlassButton, GlassCard, GlassSwap, GlassTabs, followGlass } from '@/components/liquid-glass'
 import { RangeSlider } from '@/components/liquid-glass/controls/RangeSlider'
 import {
   GlassAccordion,
@@ -40,6 +40,8 @@ export function HomePage({ content, locale, mode, activeThemeId, onSelectTheme, 
 
   const activeTheme = getThemeConfig(activeThemeId)
   const paperAccentHex = prefersDark ? activeTheme.darkAccent : activeTheme.lightAccent
+  const screenLang = locale === 'zh-CN' || locale === 'zh-Hant' ? 'zh' : 'en'
+  const toolScreenFiles = ['review-home.webp', 'widgets.webp', 'today.webp', 'plan.webp'] as const
 
   useEffect(() => {
     const mq = window.matchMedia('(prefers-color-scheme: dark)')
@@ -112,13 +114,12 @@ export function HomePage({ content, locale, mode, activeThemeId, onSelectTheme, 
           <div className="hero-copy">
             <div className="mb-5 flex flex-wrap items-center gap-3">
               <p className="kicker mb-0">{home.kicker}</p>
-              <GlassBadge
-                tint={0.82}
-                speed={0.34}
-                className="w-auto rounded-full bg-[var(--accent)] px-3 text-[11px] font-bold text-[var(--on-accent)]"
+              <span
+                className="inline-flex items-center rounded-full px-3 py-0.5 text-[11px] font-bold tracking-wide"
+                style={{ backgroundColor: activeTheme.darkAccent, color: activeTheme.darkOnAccent }}
               >
                 {home.heroBadge}
-              </GlassBadge>
+              </span>
               <span className="text-[12px] font-medium text-[var(--muted)]">{home.heroPlatforms}</span>
             </div>
 
@@ -184,17 +185,17 @@ export function HomePage({ content, locale, mode, activeThemeId, onSelectTheme, 
               <div className="stage-line" aria-hidden="true" />
               <img
                 className="hero-home"
-                src="/assets/today.webp"
-                width={640}
-                height={1391}
+                src={`/assets/screens/${screenLang}/today.webp`}
+                width={660}
+                height={1434}
                 alt={home.heroHomeAlt}
                 loading="eager"
               />
               <img
                 className="hero-card"
-                src="/assets/review-card.webp"
-                width={640}
-                height={1391}
+                src={`/assets/screens/${screenLang}/review-card.webp`}
+                width={660}
+                height={1434}
                 alt={home.heroCardAlt}
                 loading="eager"
               />
@@ -207,7 +208,7 @@ export function HomePage({ content, locale, mode, activeThemeId, onSelectTheme, 
         <div className="shell relative z-10 pb-12 sm:pb-14">
           <div className="grid gap-3.5 sm:grid-cols-2 lg:grid-cols-4">
             {home.highlights.map((item) => (
-              <GlassCard key={item.title} tint={0.48} blur={4} className="rounded-[20px] p-4 sm:p-5">
+              <GlassCard key={item.title} tint={0.48} blur={4} className="flex h-full flex-col rounded-[20px] p-4 sm:p-5">
                 <span
                   className="inline-block rounded-full px-2.5 py-0.5 text-[11px] font-bold"
                   style={{ backgroundColor: activeTheme.darkAccent, color: activeTheme.darkOnAccent }}
@@ -223,12 +224,12 @@ export function HomePage({ content, locale, mode, activeThemeId, onSelectTheme, 
       </section>
 
       <div className="review-content" id="features">
-        {/* 2. Interactive FSRS-5 Memory Curve Lab */}
+        {/* 2. Interactive FSRS-5 Memory Curve Lab — aligned equal-height dual panels */}
         <section className="curve-band relative overflow-x-clip" aria-labelledby="curve-title">
           <div className="glass-grid-paper" aria-hidden="true" />
           <div className="curve-ambient" aria-hidden="true" />
           <div className="shell curve-layout relative z-10">
-            <div>
+            <div className="curve-header">
               <p className="kicker">{home.curveKicker}</p>
               <h2 id="curve-title">
                 {home.curveTitleLine1}
@@ -236,66 +237,74 @@ export function HomePage({ content, locale, mode, activeThemeId, onSelectTheme, 
                 {home.curveTitleLine2}
               </h2>
               <p>{home.curveBody}</p>
-
-              {/* RangeSlider sits OUTSIDE overflow-hidden so its held magnifying glass lens is never clipped */}
-              <div className="mt-7 rounded-[20px] border border-[var(--line)] bg-[var(--surface)]/80 p-4 sm:p-5">
-                <div className="mb-2 flex items-center justify-between gap-3">
-                  <span className="text-[14px] font-bold text-[var(--ink)]">{home.retentionLabel}</span>
-                  <span className="rounded-full bg-[var(--tint)] px-3 py-0.5 text-[14px] font-bold text-[var(--accent)] tabular-nums">
-                    {`${targetRetention}%`}
-                  </span>
-                </div>
-                <RangeSlider
-                  value={targetRetention}
-                  onChange={setTargetRetention}
-                  min={80}
-                  max={97}
-                  step={1}
-                  label=""
-                  showValue={false}
-                  theme={prefersDark ? 'dark' : 'light'}
-                  color={paperAccentHex}
-                  size="md"
-                />
-                <p className="mt-1 text-[12px] text-[var(--muted)]">{home.retentionHint}</p>
-
-                <div className="mt-4 grid grid-cols-2 gap-3 border-t border-[var(--line)] pt-3.5 text-[13px]">
-                  <div>
-                    <span className="block text-[11px] text-[var(--muted)]">{home.metricIntervalLabel}</span>
-                    <strong className="text-[16px] font-bold text-[var(--ink)] tabular-nums">
-                      <GlassSwap>{curveMetrics.intervalText}</GlassSwap>
-                    </strong>
-                  </div>
-                  <div>
-                    <span className="block text-[11px] text-[var(--muted)]">{home.metricLoadLabel}</span>
-                    <strong className="text-[16px] font-bold text-[var(--accent)]">
-                      <GlassSwap>{curveMetrics.paceText}</GlassSwap>
-                    </strong>
-                  </div>
-                </div>
-                <p className="mt-2.5 text-[12px] text-[var(--muted)]">{home.metricDailyCapNote}</p>
-              </div>
             </div>
 
-            <GlassCard tint={prefersDark ? 0.56 : 0.72} blur={4} className="curve-card reveal-target rounded-[24px] p-5 sm:p-7">
-              <figure className="m-0">
-                <div className="chart-head">
-                  <span>{home.chartHeadLeft}</span>
-                  <span>{home.chartHeadRight}</span>
+            <div className="curve-grid">
+              {/* RangeSlider sits OUTSIDE overflow-hidden so its held magnifying glass lens is never clipped */}
+              <div className="flex h-full flex-col justify-between rounded-[24px] border border-[var(--line)] bg-[var(--surface)]/92 p-5 shadow-sm sm:p-6">
+                <div>
+                  <div className="mb-2 flex items-center justify-between gap-3">
+                    <span className="text-[14px] font-bold text-[var(--ink)]">{home.retentionLabel}</span>
+                    <span className="rounded-full bg-[var(--tint)] px-3 py-0.5 text-[14px] font-bold text-[var(--accent)] tabular-nums">
+                      {`${targetRetention}%`}
+                    </span>
+                  </div>
+                  <RangeSlider
+                    value={targetRetention}
+                    onChange={setTargetRetention}
+                    min={80}
+                    max={97}
+                    step={1}
+                    label=""
+                    showValue={false}
+                    theme={prefersDark ? 'dark' : 'light'}
+                    color={paperAccentHex}
+                    size="md"
+                  />
+                  <p className="mt-1.5 text-[12px] text-[var(--muted)]">{home.retentionHint}</p>
                 </div>
-                <MemoryCurveCanvas
-                  lang={locale}
-                  reviewLabel={home.chartReviewLabel}
-                  ariaLabel={home.chartCanvasAria}
-                  targetRetention={targetRetention}
-                  accentColor={activeTheme.darkAccent}
-                />
-                <div className="chart-time" aria-hidden="true">
-                  {home.chartTime} <span aria-hidden="true">→</span>
+
+                <div className="mt-5 border-t border-[var(--line)] pt-4">
+                  <div className="grid grid-cols-2 gap-3 text-[13px]">
+                    <div>
+                      <span className="block text-[11px] text-[var(--muted)]">{home.metricIntervalLabel}</span>
+                      <strong className="text-[17px] font-bold text-[var(--ink)] tabular-nums">
+                        <GlassSwap>{curveMetrics.intervalText}</GlassSwap>
+                      </strong>
+                    </div>
+                    <div>
+                      <span className="block text-[11px] text-[var(--muted)]">{home.metricLoadLabel}</span>
+                      <strong className="text-[17px] font-bold text-[var(--accent)]">
+                        <GlassSwap>{curveMetrics.paceText}</GlassSwap>
+                      </strong>
+                    </div>
+                  </div>
+                  <p className="mt-3 text-[12px] text-[var(--muted)]">{home.metricDailyCapNote}</p>
                 </div>
-                <figcaption>{home.chartCaption}</figcaption>
-              </figure>
-            </GlassCard>
+              </div>
+
+              <div className="curve-card reveal-target flex h-full flex-col justify-between rounded-[24px] p-5 sm:p-6">
+                <figure className="m-0 flex h-full flex-col justify-between">
+                  <div className="chart-head">
+                    <span>{home.chartHeadLeft}</span>
+                    <span>{home.chartHeadRight}</span>
+                  </div>
+                  <MemoryCurveCanvas
+                    lang={locale}
+                    reviewLabel={home.chartReviewLabel}
+                    ariaLabel={home.chartCanvasAria}
+                    targetRetention={targetRetention}
+                    accentColor={activeTheme.darkAccent}
+                  />
+                  <div>
+                    <div className="chart-time" aria-hidden="true">
+                      {home.chartTime} <span aria-hidden="true">→</span>
+                    </div>
+                    <figcaption>{home.chartCaption}</figcaption>
+                  </div>
+                </figure>
+              </div>
+            </div>
           </div>
         </section>
 
@@ -349,16 +358,16 @@ export function HomePage({ content, locale, mode, activeThemeId, onSelectTheme, 
                   <figure className="m-0">
                     <div className="review-screen-pair">
                       <img
-                        src="/assets/review-home.webp"
-                        width={640}
-                        height={1391}
+                        src={`/assets/screens/${screenLang}/review-home.webp`}
+                        width={660}
+                        height={1434}
                         alt={home.reviewEnglishAlt}
                         loading="lazy"
                       />
                       <img
-                        src="/assets/review-card.webp"
-                        width={640}
-                        height={1391}
+                        src={`/assets/screens/${screenLang}/review-card.webp`}
+                        width={660}
+                        height={1434}
                         alt={home.reviewCardAlt}
                         loading="lazy"
                       />
@@ -380,19 +389,19 @@ export function HomePage({ content, locale, mode, activeThemeId, onSelectTheme, 
             <h2 id="tools-title">{home.toolsTitle}</h2>
             <p className="section-intro">{home.toolsIntro}</p>
             <div className="tools-grid">
-              {home.tools.map((tool) => (
+              {home.tools.map((tool, index) => (
                 <GlassCard
                   key={tool.title}
                   tint={prefersDark ? 0.56 : 0.76}
                   blur={4}
-                  className="tool-card overflow-hidden rounded-[22px] p-0"
+                  className="tool-card h-full overflow-hidden rounded-[22px] p-0"
                 >
                   <article className="flex h-full flex-col">
                     <figure className={`feature-media ${tool.mediaClass ?? ''}`}>
                       <img
-                        src={tool.image}
-                        width={tool.width}
-                        height={tool.height}
+                        src={`/assets/screens/${screenLang}/${toolScreenFiles[index] ?? 'today.webp'}`}
+                        width={660}
+                        height={1434}
                         alt={tool.alt}
                         loading="lazy"
                       />
@@ -455,25 +464,25 @@ export function HomePage({ content, locale, mode, activeThemeId, onSelectTheme, 
           <figure className="device-gallery reveal-target">
             <img
               className="device-mac"
-              src="/assets/mac.webp"
-              width={1500}
-              height={938}
+              src={`/assets/screens/${screenLang}/mac.webp`}
+              width={1440}
+              height={900}
               alt={home.deviceMacAlt}
               loading="lazy"
             />
             <img
               className="device-ipad"
-              src="/assets/ipad.webp"
-              width={900}
-              height={1200}
+              src={`/assets/screens/${screenLang}/ipad.webp`}
+              width={960}
+              height={1280}
               alt={home.deviceIpadAlt}
               loading="lazy"
             />
             <img
               className="device-iphone"
-              src="/assets/review-violet.webp"
-              width={640}
-              height={1391}
+              src={`/assets/screens/${screenLang}/review-home.webp`}
+              width={660}
+              height={1434}
               alt={home.deviceIphoneAlt}
               loading="lazy"
             />
@@ -503,7 +512,7 @@ export function HomePage({ content, locale, mode, activeThemeId, onSelectTheme, 
 
           <div className="mb-8 grid gap-4 md:grid-cols-3">
             {home.freeFirstCards.map((item) => (
-              <GlassCard key={item.title} tint={0.46} blur={4} className="rounded-[20px] p-5">
+              <GlassCard key={item.title} tint={0.46} blur={4} className="h-full rounded-[20px] p-5">
                 <div className="flex items-start gap-3">
                   <CheckCircle2 className="mt-0.5 size-5 shrink-0 text-[var(--accent)]" aria-hidden="true" />
                   <div>
@@ -568,7 +577,7 @@ export function HomePage({ content, locale, mode, activeThemeId, onSelectTheme, 
                   tint={isSelected ? 0.44 : 0.56}
                   blur={4}
                   onClick={() => setSelectedPlan(opt.id)}
-                  className={`cursor-pointer rounded-[20px] p-5 transition-colors ${
+                  className={`h-full cursor-pointer rounded-[20px] p-5 transition-colors ${
                     isSelected ? 'ring-1 ring-[var(--accent)]' : ''
                   }`}
                 >

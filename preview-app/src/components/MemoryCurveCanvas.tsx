@@ -59,7 +59,7 @@ export function MemoryCurveCanvas({
       // Target retention horizontal guide line
       context.save()
       context.strokeStyle = accent
-      context.globalAlpha = 0.35
+      context.globalAlpha = 0.45
       context.lineWidth = 1.5
       context.setLineDash([6, 6])
       context.beginPath()
@@ -67,11 +67,14 @@ export function MemoryCurveCanvas({
       context.lineTo(588, thresholdY)
       context.stroke()
       context.setLineDash([])
-      context.globalAlpha = 0.85
+      context.globalAlpha = 1
+      context.fillStyle = '#221e1a'
+      const labelY = Math.max(20, thresholdY - 8)
+      context.fillRect(14, labelY - 12, 36, 15)
       context.fillStyle = accent
-      context.font = '600 12px system-ui, -apple-system, sans-serif'
+      context.font = '700 12px system-ui, -apple-system, sans-serif'
       context.textAlign = 'left'
-      context.fillText(`${clamped}%`, 16, Math.max(18, thresholdY - 7))
+      context.fillText(`${clamped}%`, 16, labelY)
       context.restore()
 
       // Dashed unreviewed decay baseline

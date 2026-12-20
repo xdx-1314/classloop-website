@@ -31,6 +31,25 @@ export function ThemeIconStudio({
   const studioRef = useRef<HTMLDivElement>(null)
   const activeTheme = getThemeConfig(activeThemeId)
   const activeIcon = getAppIconConfig(activeIconId)
+  const isZh = locale === 'zh-CN' || locale === 'zh-Hant'
+  const localizedThemeScreens: Record<ThemeId, string> = isZh
+    ? {
+        clay: '/assets/screens/zh/today.webp',
+        sky: '/assets/plan-sky.webp',
+        violet: '/assets/review-violet.webp',
+        mint: '/assets/screens/zh/widgets.webp',
+        sunset: '/assets/feature-focus.webp',
+        obsidian: '/assets/screens/zh/review-card.webp',
+      }
+    : {
+        clay: '/assets/screens/en/today.webp',
+        sky: '/assets/screens/en/plan.webp',
+        violet: '/assets/screens/en/review-home.webp',
+        mint: '/assets/screens/en/widgets.webp',
+        sunset: '/assets/screens/en/review-card.webp',
+        obsidian: '/assets/screens/en/review-card.webp',
+      }
+  const previewScreenSrc = localizedThemeScreens[activeThemeId] ?? activeTheme.previewScreen
 
   useEffect(() => {
     if (studioRef.current) {
@@ -41,8 +60,8 @@ export function ThemeIconStudio({
   return (
     <div ref={studioRef} className="studio-grid mt-9">
       {/* Important: keep overflow visible around Switch so its glass lens canvas is never clipped */}
-      <GlassCard tint={0.52} blur={5} className="rounded-[26px] p-5 sm:p-7">
-        <div className="flex flex-col gap-7">
+      <GlassCard tint={0.52} blur={5} className="flex h-full flex-col justify-between rounded-[26px] p-5 sm:p-7">
+        <div className="flex h-full flex-col justify-between gap-7">
           <div>
             <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
               <span className="text-[13px] font-bold tracking-wide text-[var(--ink)]">{customize.themesLabel}</span>
@@ -152,8 +171,8 @@ export function ThemeIconStudio({
         </div>
       </GlassCard>
 
-      <GlassCard tint={0.48} blur={5} className="overflow-hidden rounded-[26px] p-5 sm:p-6">
-        <div className="flex flex-col gap-5">
+      <GlassCard tint={0.48} blur={5} className="flex h-full flex-col justify-between overflow-hidden rounded-[26px] p-5 sm:p-6">
+        <div className="flex h-full flex-col justify-between gap-5">
           <div className="flex items-center justify-between gap-3 rounded-[18px] border border-white/12 bg-black/25 px-4 py-3">
             <div className="flex items-center gap-3.5">
               <img
@@ -202,11 +221,12 @@ export function ThemeIconStudio({
             </div>
             <div className="studio-phone-frame">
               <img
-                src={activeTheme.previewScreen}
-                width={640}
-                height={1391}
+                src={previewScreenSrc}
+                width={660}
+                height={1434}
                 alt={`${activeTheme.name[locale]} UI`}
-                className="w-full rounded-[22px] border-[4px] border-[#272421] shadow-2xl"
+                style={{ borderColor: activeTheme.darkAccent }}
+                className="w-full rounded-[22px] border-[3px] shadow-2xl transition-colors duration-300"
               />
             </div>
           </div>
