@@ -7,7 +7,12 @@
       "title": {
         "en": "Curiosity & Mind",
         "zh-Hans": "好奇与思维",
-        "zh-Hant": "好奇與思維"
+        "zh-Hant": "好奇與思維",
+        "ja": "好奇心と思考",
+        "ko": "호기심과 사고",
+        "de": "Neugier & Geist",
+        "id": "Rasa Ingin Tahu & Pikiran",
+        "vi": "Tò Mò & Tư Duy"
       }
     },
     {
@@ -15,7 +20,12 @@
       "title": {
         "en": "Real-Life Languages",
         "zh-Hans": "地道外语",
-        "zh-Hant": "道地外語"
+        "zh-Hant": "道地外語",
+        "ja": "生きた外国語",
+        "ko": "실전 외국어",
+        "de": "Alltagssprachen",
+        "id": "Bahasa Sehari-hari",
+        "vi": "Ngoại Ngữ Thực Tế"
       }
     },
     {
@@ -23,7 +33,12 @@
       "title": {
         "en": "Art & Culture",
         "zh-Hans": "美学与人文",
-        "zh-Hant": "美學與人文"
+        "zh-Hant": "美學與人文",
+        "ja": "アートと教養",
+        "ko": "예술과 인문",
+        "de": "Kunst & Kultur",
+        "id": "Seni & Budaya",
+        "vi": "Nghệ Thuật & Văn Hóa"
       }
     },
     {
@@ -31,7 +46,12 @@
       "title": {
         "en": "Study & Essentials",
         "zh-Hans": "效率与核心知识",
-        "zh-Hant": "效率與核心知識"
+        "zh-Hant": "效率與核心知識",
+        "ja": "学習と必須知識",
+        "ko": "학습과 핵심 지식",
+        "de": "Lernen & Grundlagen",
+        "id": "Belajar & Esensial",
+        "vi": "Học Tập & Cốt Lõi"
       }
     }
   ],
@@ -41,20 +61,30 @@
       "version": 1,
       "category": "curiosity_mind",
       "download_url": "https://classloop.xindexin.top/packs/curiosity-psychology-effects-v1.clpack",
-      "sha256": "bf1eb0082fdb20af2e089fdc06150da99e8ac1d657688588fcace32734c80477",
-      "size_bytes": 18990,
+      "sha256": "3e5881da23402b8248b38c4887008031b3ccfe784bfb86b18f2aea98009b48c5",
+      "size_bytes": 19429,
       "card_count": 40,
       "estimated_daily_minutes": 3,
       "is_pro": false,
       "title": {
         "en": "40 Mind-Bending Psychology Effects",
         "zh-Hans": "40 个超有趣的心理学效应",
-        "zh-Hant": "40 個超有趣的心理學效應"
+        "zh-Hant": "40 個超有趣的心理學效應",
+        "ja": "面白い心理学効果 40 選",
+        "ko": "흥미로운 심리학 효과 40선",
+        "de": "40 verblüffende Psychologie-Effekte",
+        "id": "40 Efek Psikologi yang Menarik",
+        "vi": "40 Hiệu Ứng Tâm Lý Thú Vị"
       },
       "subtitle": {
         "en": "Everyday brain quirks explained playfully in 3 min a day.",
         "zh-Hans": "每天 3 分钟，看懂生活中的认知彩蛋与心理直觉",
-        "zh-Hant": "每天 3 分鐘，看懂生活中的認知彩蛋與心理直覺"
+        "zh-Hant": "每天 3 分鐘，看懂生活中的認知彩蛋與心理直覺",
+        "ja": "1日3分で日常の認知バイアスと心のクセを楽しく理解",
+        "ko": "하루 3분, 일상 속 인지 편향과 심리 직관을 가볍게 이해하기",
+        "de": "Alltägliche Denkfehler spielerisch in 3 Minuten pro Tag verstehen.",
+        "id": "Pahami bias kognitif sehari-hari dengan santai dalam 3 menit/hari.",
+        "vi": "Hiểu những thiên kiến nhận thức hằng ngày chỉ với 3 phút mỗi ngày."
       }
     },
     {
@@ -62,20 +92,30 @@
       "version": 1,
       "category": "curiosity_mind",
       "download_url": "https://classloop.xindexin.top/packs/curiosity-cosmos-facts-v1.clpack",
-      "sha256": "3d0bfec05774a84f9b159021358ad4e0fb43a38065249b579c04e57323b543a5",
-      "size_bytes": 14750,
+      "sha256": "33d63868702c625384ff652ab59c596a487159de58bd7d3b928962b762f1e237",
+      "size_bytes": 15153,
       "card_count": 30,
       "estimated_daily_minutes": 3,
       "is_pro": false,
       "title": {
         "en": "30 Cosmic & Astronomy Wonders",
         "zh-Hans": "30 个宇宙与天文冷知识",
-        "zh-Hant": "30 個宇宙與天文冷知識"
+        "zh-Hant": "30 個宇宙與天文冷知識",
+        "ja": "宇宙と天文のトリビア 30 選",
+        "ko": "우주와 천문학 상식 30선",
+        "de": "30 Wunder aus Kosmos & Astronomie",
+        "id": "30 Fakta Menarik Kosmos & Astronomi",
+        "vi": "30 Kỳ Quan Vũ Trụ & Thiên Văn"
       },
       "subtitle": {
         "en": "Black holes, neutron stars & weird planetary physics.",
         "zh-Hans": "黑洞、中子星与太阳系里的奇妙物理常识",
-        "zh-Hant": "黑洞、中子星與太陽系裡的奇妙物理常識"
+        "zh-Hant": "黑洞、中子星與太陽系裡的奇妙物理常識",
+        "ja": "ブラックホール・中性子星・太陽系のふしぎな物理",
+        "ko": "블랙홀, 중성자별, 태양계의 신비로운 물리 이야기",
+        "de": "Schwarze Löcher, Neutronensterne & verblüffende Planetenphysik.",
+        "id": "Lubang hitam, bintang neutron & fisika planet yang menakjubkan.",
+        "vi": "Hố đen, sao neutron và vật lý hành tinh kỳ thú."
       }
     },
     {
@@ -83,20 +123,30 @@
       "version": 1,
       "category": "languages_real_life",
       "download_url": "https://classloop.xindexin.top/packs/lang-everyday-english-50-v1.clpack",
-      "sha256": "f74dc952ebba1c367291524e2fc6494e3b8627d8a46ac684186e3c4a9e09e3a0",
-      "size_bytes": 18232,
+      "sha256": "dc931e135b4c09291f60ecd30faa527f83e23437eebdb233c207dbf018a6ee7f",
+      "size_bytes": 18716,
       "card_count": 50,
       "estimated_daily_minutes": 3,
       "is_pro": false,
       "title": {
         "en": "50 Real-Life Everyday English Expressions",
         "zh-Hans": "日常高频地道英语表达 50 句",
-        "zh-Hant": "日常高頻道地英語表達 50 句"
+        "zh-Hant": "日常高頻道地英語表達 50 句",
+        "ja": "ネイティブが使う日常英語フレーズ 50",
+        "ko": "원어민이 자주 쓰는 일상 영어 표현 50",
+        "de": "50 authentische englische Alltagsausdrücke",
+        "id": "50 Ungkapan Bahasa Inggris Sehari-hari",
+        "vi": "50 Cách Diễn Đạt Tiếng Anh Đời Thường"
       },
       "subtitle": {
         "en": "Natural phrases native speakers actually use—not textbook lines.",
         "zh-Hans": "摆脱教科书味，每天 3 分钟记住母语者真正在说的地道表达",
-        "zh-Hant": "擺脫教科書味，每天 3 分鐘記住母語者真正在說的道地表達"
+        "zh-Hant": "擺脫教科書味，每天 3 分鐘記住母語者真正在說的道地表達",
+        "ja": "教科書には載っていない自然な英語表現を1日3分で習得",
+        "ko": "교과서 대신 실제 회화에서 통하는 자연스러운 표현",
+        "de": "Natürliche Redewendungen statt steifem Schulbuch-Englisch.",
+        "id": "Frasa alami yang benar-benar dipakai penutur asli, bukan buku teks.",
+        "vi": "Cụm từ tự nhiên người bản xứ dùng hằng ngày, không khô khan sách vở."
       }
     },
     {
@@ -104,20 +154,30 @@
       "version": 1,
       "category": "culture_art",
       "download_url": "https://classloop.xindexin.top/packs/culture-art-movements-25-v1.clpack",
-      "sha256": "17de87d5e35441d85b56b869e5bbd7acd8d8f85cb62f43fbe614dd0c385afed2",
-      "size_bytes": 13349,
+      "sha256": "a5c04a7e60d1d0d49af2b1b2d5314ccaa13ea339194c23a6baa4636e0fb890a5",
+      "size_bytes": 13763,
       "card_count": 25,
       "estimated_daily_minutes": 3,
       "is_pro": true,
       "title": {
         "en": "25 Iconic Artworks & Movements",
         "zh-Hans": "名画与艺术流派速览 25 讲",
-        "zh-Hant": "名畫與藝術流派速覽 25 講"
+        "zh-Hant": "名畫與藝術流派速覽 25 講",
+        "ja": "名画と美術様式 25 の物語",
+        "ko": "명화와 미술 사조 25선",
+        "de": "25 ikonische Kunstwerke & Epochen",
+        "id": "25 Karya Seni & Aliran Ikonis",
+        "vi": "25 Kiệt Tác & Trường Phái Hội Họa"
       },
       "subtitle": {
         "en": "Recognize masterpieces, movements & hidden studio stories.",
         "zh-Hans": "快速认出经典名画、艺术流派与画布背后的隐秘彩蛋",
-        "zh-Hant": "快速認出經典名畫、藝術流派與畫布背後的隱秘彩蛋"
+        "zh-Hant": "快速認出經典名畫、藝術流派與畫布背後的隱秘彩蛋",
+        "ja": "名画・流派・アトリエの裏話をサクッと見分ける",
+        "ko": "대표작과 미술 사조, 캔버스 뒤 숨은 이야기를 한눈에",
+        "de": "Meisterwerke, Stilrichtungen und verborgene Geschichten erkennen.",
+        "id": "Kenali mahakarya, aliran seni & kisah menarik di balik kanvas.",
+        "vi": "Nhận diện kiệt tác, trường phái và câu chuyện ẩn sau khung tranh."
       }
     }
   ]

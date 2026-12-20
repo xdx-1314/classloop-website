@@ -32,6 +32,11 @@ export function SiteHeader({ content, locale, mode, page, onNavigate, onSelectLa
     { value: 'zh-CN', label: content.languageOptions['zh-CN'], langAttr: 'zh-CN' },
     { value: 'zh-Hant', label: content.languageOptions['zh-Hant'], langAttr: 'zh-Hant' },
     { value: 'en', label: content.languageOptions.en, langAttr: 'en' },
+    { value: 'ja', label: content.languageOptions.ja, langAttr: 'ja' },
+    { value: 'ko', label: content.languageOptions.ko, langAttr: 'ko' },
+    { value: 'de', label: content.languageOptions.de, langAttr: 'de' },
+    { value: 'id', label: content.languageOptions.id, langAttr: 'id' },
+    { value: 'vi', label: content.languageOptions.vi, langAttr: 'vi' },
   ]
 
   useEffect(() => {
@@ -181,7 +186,7 @@ export function SiteHeader({ content, locale, mode, page, onNavigate, onSelectLa
               <GlassSwap>{currentLangLabel}</GlassSwap>
               <ChevronDown className="size-3.5 opacity-65" />
             </GlassDropdownMenuTrigger>
-            <GlassDropdownMenuContent align="end" className="min-w-44 language-menu-panel">
+            <GlassDropdownMenuContent align="end" className="min-w-48 max-h-[72vh] overflow-y-auto language-menu-panel">
               <GlassDropdownMenuItem onSelect={() => onSelectLanguage('auto')} className="justify-between">
                 <span>{content.languageOptions.auto}</span>
                 {selectedMode === 'auto' && <Check className="size-4 opacity-80" />}
@@ -241,7 +246,7 @@ export function SiteHeader({ content, locale, mode, page, onNavigate, onSelectLa
               <Menu className="size-4 opacity-85" />
               <span>{content.nav.menu}</span>
             </GlassDropdownMenuTrigger>
-            <GlassDropdownMenuContent align="end" className="min-w-48 language-menu-panel">
+            <GlassDropdownMenuContent align="end" className="min-w-52 max-h-[75vh] overflow-y-auto language-menu-panel">
               {isHome && (
                 <>
                   <GlassDropdownMenuItem onSelect={() => onNavigate('home', '#features')}>

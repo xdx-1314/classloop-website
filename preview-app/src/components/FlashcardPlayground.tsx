@@ -12,6 +12,28 @@ interface FlashcardPlaygroundProps {
   onAccentHex: string
 }
 
+const MINUTE_UNIT: Record<Locale, string> = {
+  'zh-CN': ' 分钟',
+  'zh-Hant': ' 分鐘',
+  en: ' min',
+  ja: '分',
+  ko: '분',
+  de: ' Min.',
+  id: ' mnt',
+  vi: ' phút',
+}
+
+const DAY_UNIT: Record<Locale, string> = {
+  'zh-CN': ' 天',
+  'zh-Hant': ' 天',
+  en: 'd',
+  ja: '日',
+  ko: '일',
+  de: ' T.',
+  id: ' hr',
+  vi: ' ngày',
+}
+
 function formatInterval(
   ratingId: 'again' | 'hard' | 'good' | 'easy',
   retention: number,
@@ -20,18 +42,18 @@ function formatInterval(
   // Higher retention yields tighter FSRS intervals; lower retention stretches them
   const scale = 1.35 - ((Math.min(97, Math.max(80, retention)) - 80) / 17) * 0.55
   if (ratingId === 'again') {
-    return locale === 'en' ? '1 min' : locale === 'zh-CN' ? '1 分钟' : '1 分鐘'
+    return `1${MINUTE_UNIT[locale]}`
   }
   if (ratingId === 'hard') {
     const mins = Math.max(6, Math.round(10 * scale))
-    return locale === 'en' ? `${mins} min` : `${mins} ${locale === 'zh-CN' ? '分钟' : '分鐘'}`
+    return `${mins}${MINUTE_UNIT[locale]}`
   }
   if (ratingId === 'good') {
     const days = Math.max(2, Math.round(4 * scale))
-    return locale === 'en' ? `${days}d` : `${days} 天`
+    return `${days}${DAY_UNIT[locale]}`
   }
   const days = Math.max(5, Math.round(9 * scale))
-  return locale === 'en' ? `${days}d` : `${days} 天`
+  return `${days}${DAY_UNIT[locale]}`
 }
 
 export function FlashcardPlayground({

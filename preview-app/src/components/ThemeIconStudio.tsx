@@ -170,7 +170,16 @@ export function ThemeIconStudio({
                 <p className="text-[15px] font-bold text-[var(--ink)]">
                   <GlassSwap>
                     {`${activeIcon.name[locale]} · ${
-                      locale === 'en' ? (iconDarkMode ? 'Dark' : 'Light') : iconDarkMode ? '深色' : locale === 'zh-CN' ? '浅色' : '淺色'
+                      ({
+                        'zh-CN': iconDarkMode ? '深色' : '浅色',
+                        'zh-Hant': iconDarkMode ? '深色' : '淺色',
+                        en: iconDarkMode ? 'Dark' : 'Light',
+                        ja: iconDarkMode ? 'ダーク' : 'ライト',
+                        ko: iconDarkMode ? '다크' : '라이트',
+                        de: iconDarkMode ? 'Dunkel' : 'Hell',
+                        id: iconDarkMode ? 'Gelap' : 'Terang',
+                        vi: iconDarkMode ? 'Tối' : 'Sáng',
+                      })[locale]
                     }`}
                   </GlassSwap>
                 </p>

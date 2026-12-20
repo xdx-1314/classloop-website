@@ -1,8 +1,10 @@
-export type Locale = 'zh-CN' | 'zh-Hant' | 'en'
+import { EXTRA_LOCALES } from './locales-extra'
+
+export type Locale = 'zh-CN' | 'zh-Hant' | 'en' | 'ja' | 'ko' | 'de' | 'id' | 'vi'
 export type LanguageMode = 'auto' | Locale
 export type PageKind = 'home' | 'support' | 'privacy' | 'terms'
 
-export const SUPPORTED_LOCALES: readonly Locale[] = ['zh-CN', 'zh-Hant', 'en'] as const
+export const SUPPORTED_LOCALES: readonly Locale[] = ['zh-CN', 'zh-Hant', 'en', 'ja', 'ko', 'de', 'id', 'vi'] as const
 
 export const APP_STORE_URL = 'https://apps.apple.com/us/app/classloop-study-planner/id6762817263'
 export const APP_STORE_MAC_URL = 'https://apps.apple.com/us/app/classloop-study-planner/id6762817263?platform=mac'
@@ -37,6 +39,11 @@ export interface LocaleContent {
     'zh-CN': string
     'zh-Hant': string
     en: string
+    ja: string
+    ko: string
+    de: string
+    id: string
+    vi: string
   }
   nav: {
     features: string
@@ -261,6 +268,11 @@ export const LOCALES: Record<Locale, LocaleContent> = {
       'zh-CN': '简体中文',
       'zh-Hant': '繁體中文',
       en: 'English',
+      ja: '日本語',
+      ko: '한국어',
+      de: 'Deutsch',
+      id: 'Bahasa Indonesia',
+      vi: 'Tiếng Việt',
     },
     nav: {
       features: '记忆曲线',
@@ -620,6 +632,11 @@ export const LOCALES: Record<Locale, LocaleContent> = {
       'zh-CN': '简体中文',
       'zh-Hant': '繁體中文',
       en: 'English',
+      ja: '日本語',
+      ko: '한국어',
+      de: 'Deutsch',
+      id: 'Bahasa Indonesia',
+      vi: 'Tiếng Việt',
     },
     nav: {
       features: '記憶曲線',
@@ -979,6 +996,11 @@ export const LOCALES: Record<Locale, LocaleContent> = {
       'zh-CN': '简体中文',
       'zh-Hant': '繁體中文',
       en: 'English',
+      ja: '日本語',
+      ko: '한국어',
+      de: 'Deutsch',
+      id: 'Bahasa Indonesia',
+      vi: 'Tiếng Việt',
     },
     nav: {
       features: 'Memory',
@@ -1325,4 +1347,5 @@ export const LOCALES: Record<Locale, LocaleContent> = {
       privacySupportAfter: '.',
     },
   },
+  ...EXTRA_LOCALES,
 }

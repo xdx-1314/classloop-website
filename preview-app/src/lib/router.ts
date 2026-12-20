@@ -4,16 +4,21 @@ const STORAGE_KEY = 'classloop-language'
 
 export function detectDeviceLanguage(): Locale {
   if (typeof navigator === 'undefined') return 'zh-CN'
-  const prefs = navigator.languages?.length ? navigator.languages : [navigator.language || 'zh-CN']
+  const prefs = navigator.languages?.length ? navigator.languages : [navigator.language || 'en']
   for (const preference of prefs) {
     const tag = preference.toLowerCase()
     if (/^zh(?:-|$)/.test(tag)) {
       if (/(?:^|-)hans(?:-|$)/.test(tag)) return 'zh-CN'
       return /(?:^|-)(?:hant|tw|hk|mo)(?:-|$)/.test(tag) ? 'zh-Hant' : 'zh-CN'
     }
+    if (/^ja(?:-|$)/.test(tag)) return 'ja'
+    if (/^ko(?:-|$)/.test(tag)) return 'ko'
+    if (/^de(?:-|$)/.test(tag)) return 'de'
+    if (/^(?:id|in)(?:-|$)/.test(tag)) return 'id'
+    if (/^vi(?:-|$)/.test(tag)) return 'vi'
     if (/^en(?:-|$)/.test(tag)) return 'en'
   }
-  return 'zh-CN'
+  return 'en'
 }
 
 export function getSavedLanguage(): Locale | null {
@@ -52,8 +57,9 @@ export function parseLocation(loc: Location = window.location): RouteState {
   let pathLocale: Locale | null = null
   let rest = segments
 
-  if (segments[0] === 'en' || segments[0] === 'zh-Hant') {
-    pathLocale = segments[0]
+  const nonDefaultLocales = SUPPORTED_LOCALES.filter((l): l is Exclude<Locale, 'zh-CN'> => l !== 'zh-CN')
+  if (segments[0] && (nonDefaultLocales as readonly string[]).includes(segments[0])) {
+    pathLocale = segments[0] as Locale
     rest = segments.slice(1)
   }
 

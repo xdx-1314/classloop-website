@@ -79,7 +79,17 @@ export function HomePage({ content, locale, mode, activeThemeId, onSelectTheme, 
   const curveMetrics = useMemo(() => {
     const t = (Math.min(97, Math.max(80, targetRetention)) - 80) / 17
     const estDays = Math.round(32 - t * 18) // 80% -> ~32d, 90% -> ~21d, 97% -> ~14d
-    const intervalText = locale === 'en' ? `${estDays} days` : `${estDays} 天`
+    const daySuffix: Record<Locale, string> = {
+      'zh-CN': ' 天',
+      'zh-Hant': ' 天',
+      en: ' days',
+      ja: '日',
+      ko: '일',
+      de: ' Tage',
+      id: ' hari',
+      vi: ' ngày',
+    }
+    const intervalText = `${estDays}${daySuffix[locale]}`
     const paceText =
       targetRetention >= 93
         ? home.metricLoadIntensive
